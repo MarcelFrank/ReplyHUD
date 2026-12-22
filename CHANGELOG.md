@@ -2,6 +2,13 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.4.1
+
+- See a brief change beside the viewer count. Choose a threshold of ±1, 5, 10, 25, 50 or 100 and optional sounds for increases and decreases under **Audio → Viewers**. The first count is silent.
+- Choose **Classic**, **Messenger** or **Console** in dark or light mode. Older profiles open Cards as Messenger and Accent as Classic.
+- **Chat opacity** fades the whole overlay. **Background** adjusts the area behind the text. Profiles also remember your viewer alerts.
+- Find the latest changes in the app and the complete version history here.
+
 ## 0.4.0
 
 - Type or dictate in the same quick reply box. Choose a microphone and a local Microsoft speech recognizer in **Controls → Dictation**. Press **R** three times in an empty reply or use the microphone button. Change the key or choose the button alone.

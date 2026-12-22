@@ -1,200 +1,95 @@
-ReplyHUD – In-Game Chat Overlay
-Twitch chat & viewer count for Windows
+ReplyHUD | In-Game Chat Overlay
+Twitch chat, viewer count and quick replies on Windows x64
+English / Deutsch
 
-Use Windows 11 or a compatible Windows 10 desktop. Capture protection,
-account linking and replies need Windows capture exclusion, available
-since Windows 10 version 2004. Check a short recording before streaming.
+GET STARTED
 
-ReplyHUD.exe needs the Microsoft .NET 10 Desktop Runtime for Windows x64.
-If ReplyHUD opens, you have it. If Windows asks for .NET, go to
-https://dotnet.microsoft.com/en-us/download/dotnet/10.0 and choose
-.NET Desktop Runtime 10.0.x for Windows x64. Install it and reopen the EXE.
-This build is unsigned. Check the origin and verify the download before
-running it. Keep Windows security protections enabled.
+1. Check the source and SHA-256 before opening the unsigned EXE.
+   If Windows asks for .NET, install .NET Desktop Runtime 10.0.x
+   for Windows x64 and try again. No SDK needed.
+   https://dotnet.microsoft.com/en-us/download/dotnet/10.0
 
-The overlay does not support exclusive fullscreen. Choose borderless
-fullscreen or windowed mode in your game to see chat and viewer count.
-Pings and text-to-speech still work in exclusive fullscreen when enabled
-under Audio.
+2. Use borderless fullscreen or windowed mode in your game.
+   Exclusive fullscreen does not support the visual overlay.
+   Pings and read-aloud still work. In the offline demo, select
+   Show overlay, Position, then Done to let clicks pass through.
 
-First run
+3. Stop streaming and recording. Select Link account. Choose
+   Read only, or Read and write for replies. Select Connect to Twitch.
+   Enter your own code at https://www.twitch.tv/activate and verify
+   the app, account and permissions. Never share your code.
+   You only need your Twitch account.
 
-1. Open the downloaded EXE. English is the default. The language
-   selector at the lower left also offers Deutsch, Español, Français
-   and Italiano. The app remembers your choice.
-2. Select Show overlay for a local demo. The 128 viewers are simulated.
-   Turn off Emotes to see their names instead of pictures.
-3. Select Position to drag the frame and resize it from a bottom corner.
-   Select Done to let clicks pass through. Turn off Allow chat to overlap
-   the taskbar if you want to keep chat above the taskbar.
-4. To practice replying, go to Controls, Quick reply, Assign shortcut.
-   Press your preferred keys or select Use Ctrl + F6. The reply key
-   starts unassigned. Demo messages stay on this PC.
-5. Stop streaming and recording. Select Link account. ReplyHUD includes
-   the public client ID. Choose Read only for chat and viewer count.
-   Choose Read and write if you also want to post under your name.
-6. Select Connect to Twitch. On your phone open
-   https://www.twitch.tv/activate. Click Show code for 15 s in the app.
-   Enter your own code. Check the ReplyHUD name, account and permissions
-   on Twitch before approving. If you have configured a custom client ID
-   in Advanced, check your own registered name instead.
-   Keep the code and browser off stream. Never paste passwords, secrets
-   or tokens into the app.
-   Chat and the viewer count belong to the account that you authorize.
-   The app checks viewers about every 30 seconds.
+4. In Controls > Quick reply, assign a shortcut. Ctrl + F6 is a
+   suggestion. No shortcuts are set by default. Show the overlay
+   and press your shortcut. Tab cycles through recent reply targets.
+   Type, review and press Enter to post. Esc discards the draft.
+   ReplyHUD asks Windows to return focus to the game. A game may
+   block it. Live posts are public across Shared Chat channels.
 
-Appearance
+5. To dictate, choose a microphone and installed Windows recognizer
+   in Controls > Dictation. Click the mic or press R three times in
+   an empty reply. Speak, pause and check the draft. Only Enter sends.
 
-The sun or moon beside the language picker changes the app and overlay.
-Under Overlay, try Classic, Cards, Accent or Console. Set Background to
-0% for text over the game. Entire chat fades the text, viewer count,
-emotes and background together. Set both to 100% for a solid panel.
+DURING A STREAM
 
-Optional shortcuts
+Keep capture protection on. Verify a local recording before going live.
+Display Capture can include the desktop. Game Capture usually shows
+only the game. Check your browser, drafts, mic and desktop audio too.
+Capture exclusion requires compatible Windows 10 (2004+) or Windows 11.
 
-All shortcuts start unassigned. In Controls > Overlay shortcuts, choose
-Use shortcut on one row or select the pencil and press your own keys.
-Esc cancels. Remove clears an assignment. The app suggests these keys.
+Audio > Chat controls pings and speech separately. Under Audio > Viewers,
+try a threshold of ±5. A rise from 13 to 18 shows +5. The count updates
+about every 30 seconds. Rising and falling sounds start off.
 
-Ctrl + Shift + F6    Turn reading aloud on or off without changing pings
-Ctrl + Shift + F7    Open settings
-Ctrl + Shift + F8    Show or hide the overlay
-Ctrl + Shift + F9    Move or lock the overlay
-Ctrl + Shift + F10   Return to the center of the primary display
-Ctrl + Shift + F11   Mute or unmute sound and speech
+Settings save automatically. Controls > Profiles can export an INI.
+The tray icon brings chat back, opens settings and lets you quit.
+About checks GitHub on request. Quit before replacing the EXE.
+To revoke access, disconnect and check twitch.tv/settings/connections.
 
-In Controls, pause or resume your assigned keys with Keyboard shortcuts.
-Choose Ctrl + Alt for alternative suggestions. Existing keys stay as set.
-Closing settings with × leaves the app in the system tray. Open its icon
-or start the EXE again to return. Right-click the icon to see the current
-shortcuts or quit. Under Controls, Capture & startup, you can hide
-settings when opening ReplyHUD with a linked account.
+DEUTSCH
 
-About shows the app version, process architecture, WPF and .NET runtime.
-What’s new and License work offline. Use Save .NET notices on the License
-tab to export the runtime notices. Check for updates contacts GitHub on
-request. Installation is always manual. Find Windows builds
-at https://github.com/MarcelFrank/ReplyHUD/releases.
-The app is free to use on monetized streams. Share the official link.
-Reselling or re-uploading the software is not permitted.
+1. Prüfe Quelle und SHA-256 der unsignierten EXE. Fragt Windows nach
+   .NET, installiere die .NET Desktop Runtime 10.0.x für Windows x64.
+   https://dotnet.microsoft.com/de-de/download/dotnet/10.0
 
-For a quiet channel, messages fade after 45 seconds. The viewer count
-remains visible. Set Fade after to Never if you want to keep older lines.
-The default limit is six messages. If more people join at once, increase
-Visible messages and enlarge the overlay to give the chat more room.
+2. Wähle im Spiel randloses Vollbild oder Fenstermodus. Im exklusiven
+   Vollbild wird das Overlay nicht unterstützt. Ping und Vorlesen
+   funktionieren weiter. Wähle unten links Deutsch. Teste die Demo mit
+   „Overlay anzeigen“, „Positionieren“ und „Fertig“.
 
-Writing in chat
+3. Pausiere Stream und Aufnahme. Wähle „Konto verbinden“ und „Nur lesen“
+   oder zum Antworten „Lesen und schreiben“. Starte die Verbindung.
+   Gib deinen eigenen Code auf https://www.twitch.tv/activate ein.
+   Prüfe App, Konto und Rechte. Gib den Code niemandem weiter.
 
-To post, choose Read and write under Connection and approve both
-permissions on Twitch. Already connected? Disconnect, then link your
-account again with Read and write selected. In Controls, choose
-your own reply shortcut. It is global and may override keys in games or
-other apps. By default, hiding the overlay frees the reply shortcut.
+4. Lege unter „Steuerung > Schnellantwort“ ein freies Kürzel fest.
+   Strg + F6 ist ein Vorschlag. Alle Tasten sind anfangs frei.
+   Öffne das Feld bei sichtbarem Overlay. Tab wechselt das Antwortziel.
+   Enter sendet öffentlich, im Shared Chat auch an beteiligte Kanäle.
+   Esc verwirft den Text. ReplyHUD versucht sofort, den Fokus ans Spiel
+   zurückzugeben. Windows oder das Spiel können das verhindern.
 
-Show the overlay, press your shortcut and type a message.
-Tab cycles through recent reply targets and the new-message option.
-Enter sends once. Esc or switching away discards the draft. The message
-box temporarily takes focus and tries to return it to your game.
-Messages are public. Shared Chat reaches all participating channels.
-In the demo, all messages stay local.
+5. Wähle unter „Steuerung > Diktat“ ein Mikrofon und die lokale
+   Windows-Spracherkennung. Drücke im leeren Feld dreimal R oder
+   klicke aufs Mikrofon. Sprich kurz, prüfe den Text und sende mit Enter.
 
-Dictating a reply
+Teste vor dem Stream deine OBS-Szene samt Entwurf, Browser, Mikrofon
+und Desktop-Ton. Der Aufnahmeschutz ist anfangs aktiv. Eine
+Bildschirmaufnahme kann trotzdem den ganzen Desktop erfassen.
+Die Spielaufnahme zeigt meist nur das Spiel.
 
-Choose a microphone and language in Controls > Dictation. ReplyHUD uses
-local Windows recognition. A text-to-speech voice alone is not enough.
-If a language is missing, check the speech features in Windows language
-options, then refresh the list. You can always type.
+„Audio > Chat“ regelt Ping und Stimme getrennt. „Audio > Zuschauer“
+zeigt bei ±5 auch den Anstieg von 13 über 15 auf 18 als +5 an.
+Die Zahl wird etwa alle 30 Sekunden abgefragt. Beide Töne sind optional.
 
-Open quick reply and press R three times in the empty box, or click the
-microphone. You can change the key or use the button alone. Speak a short
-phrase and pause. Listening stops after at most 15 seconds. Check the
-words and press Enter to send. Esc discards the draft. No automatic posts.
-Pings and reading pause while listening. OBS can still broadcast your mic.
+Änderungen werden automatisch gespeichert. „Steuerung > Profile“ sichert
+eine INI-Datei. Über das Symbol neben der Uhr holst du das Overlay zurück
+oder beendest die App. Unter „Über“ kannst du nach Updates suchen.
+Beende ReplyHUD vor dem Austausch der EXE. Trenne zum Widerruf das Konto
+und prüfe https://www.twitch.tv/settings/connections.
 
-If you stream
-
-OBS Display Capture may include all desktop windows. Capturing just the
-game or its window usually omits the overlay. Capture protection starts
-on. Turning it off in Controls and confirming Allow capture
-can expose the chat and viewer count to your audience. The app always
-asks Windows to exclude settings and drafts from compatible captures.
-Verify the exact scene in a local recording. Other windows, the browser,
-desktop audio and speech can still be captured. External capture devices
-and some software can still show protected windows.
-Audio lets you set separate levels for the tone and the Windows voice.
-Mentions include @yourname and replies to you. Choose All messages
-for the rest of the incoming chat too. Your own posts stay silent.
-A burst produces at most one ping and one spoken line.
-Each filter uses the newest matching message.
-Sound can continue when the overlay is hidden. Mute stops both outputs
-and stays on after a restart. Choose a speech speed from about 0.9x to
-1.55x for both the sample and chat. The default is about 1.25x.
-Your reading shortcut restores the previous filter or All messages if
-you have never picked a filter.
-
-If the overlay disappears
-
-Check Controls for a capture warning. If Windows cannot exclude
-the window, the app keeps it hidden. Missing settings with a saved login
-also hide the window on startup. Review privacy, then show the overlay.
-Check Connection for the most recent chat signal and viewer check.
-Offline means the stream is offline. A dash means the count is unavailable.
-Use the recovery action in the tray menu. Try borderless fullscreen.
-
-Local data and permissions
-
-Your settings are saved automatically. Controls > Profiles lets you
-save an INI file for each game and preview it before applying it.
-Your account, client ID, capture protection, mute and dictation choices
-stay local. Existing profiles from 0.3.4 remain compatible.
-Choose files off stream to avoid showing folder names.
-
-%LOCALAPPDATA%\InGameChatOverlay holds settings and a sign-in encrypted
-for your Windows user. Disconnect Twitch removes the local session and
-tries to revoke the token. Check https://www.twitch.tv/settings/connections
-for remaining grants. The app keeps no chat history on disk.
-
-Independent project. Use at your own risk. See About > License for terms.
-
-Deutsch
-
-Falls Windows nach .NET fragt, installiere die .NET Desktop Runtime
-10.0.x für Windows x64 von Microsoft und öffne ReplyHUD erneut.
-https://dotnet.microsoft.com/de-de/download/dotnet/10.0
-
-Das Overlay unterstützt kein exklusives Vollbild. Wähle im Spiel
-„Randloses Vollbild“ oder „Fenstermodus“ für Chat und Zuschauerzahl.
-Ping und Vorlesen funktionieren auch im exklusiven Vollbild, wenn du
-sie unter „Audio“ aktivierst.
-
-Unten links kannst du von English auf Deutsch wechseln. Mit „Overlay
-anzeigen“ kannst du die Demo ohne Anmeldung ausprobieren. „Konto verbinden“
-führt dich zur Anmeldung. Die App bringt die Client-ID mit. Bestätige
-die Freigabe für ReplyHUD nur auf Twitch. Gib deinen Code nie weiter.
-Unter „Steuerung“ und „Schnellantwort“ wählst du dein Kürzel.
-Wähle beim Verbinden „Lesen und schreiben“, um öffentlich zu antworten.
-Tab wählt die Nachricht zum Antworten, Enter sendet öffentlich und Esc
-verwirft den Text. Der Aufnahmeschutz ist anfangs aktiv. Prüfe ihn
-vor dem Stream in einer Testaufnahme. Pausiere die Aufnahme bei der
-Anmeldung. Im Menü neben der Windows-Uhr kannst du das Overlay
-zurückholen. Alle Kürzel sind anfangs frei. Unter „Overlay-Kürzel“
-übernimmst du einen Vorschlag oder belegst mit dem Stift eigene Tasten.
-Für das Vorlesen schlägt die App Strg + Umschalt + F6 vor.
-Das Sprechtempo ist auf etwa 1,25× eingestellt. Änderungen speichert
-die App automatisch. Unter „Steuerung“ und „Profile“ kannst du deine
-Einstellungen zusätzlich als INI speichern und wieder laden.
-Sonne oder Mond neben der Sprache wechseln das Design von App und Chat.
-Unter „Overlay“ kannst du vier Chat-Stile wählen. „Hintergrund“ regelt
-die Fläche hinter dem Text. „Gesamter Chat“ regelt die gesamte Deckkraft.
-
-Wähle unter „Steuerung → Diktat“ ein Mikrofon und die Diktatsprache.
-Drücke im leeren Antwortfeld dreimal R oder klicke aufs Mikrofon.
-Die Taste lässt sich ändern. Sprich kurz und mach eine Pause. Prüfe den
-Text und sende ihn mit Enter. Esc bricht ab. OBS kann das Mikrofon
-weiter übertragen. Die lokale Erkennung erfordert ein passendes
-Windows-Sprachmodul. Das Diktat stoppt spätestens nach 15 Sekunden.
-
-Unter „Über“ findest du Version, „Was ist neu?“, Lizenz und Update-Suche.
-Die Suche fragt GitHub auf Klick ab. Die App installiert kein Update.
-Die Nutzung ist auch für monetarisierte Streams kostenlos. Verkauf
-und erneutes Hochladen der Anwendung sind nicht freigegeben.
+Freeware, including monetized streams. Use at your own risk.
+Auch für monetarisierte Streams kostenlos. Nutzung auf eigene Gefahr.
+No resale or redistribution. See About > License.
+https://github.com/MarcelFrank/ReplyHUD/releases
