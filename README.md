@@ -4,32 +4,40 @@
 
 > **The overlay does not support exclusive fullscreen.** Choose **borderless fullscreen** or **windowed mode** in your game to see chat and the viewer count. **Pings and text-to-speech still work in exclusive fullscreen** when enabled under **Audio**.
 
-[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD.exe)
+[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/ReplyHUD.exe)
 
-**Windows x64** · **v0.3.2 preview** · **Free for monetized streams** · **No installer**
+**Windows x64** · **v0.3.3 preview** · **One EXE, about 3 MB** · **Free for monetized streams**
+
+**Requires [Microsoft .NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).** If ReplyHUD opens, you’re ready. If Windows asks for .NET, choose **.NET Desktop Runtime 10.0.x → Windows → x64** on Microsoft’s page, run the installer and open ReplyHUD again.
 
 [How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Capture protection](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
 
 ## Download
 
-The main download includes .NET. Save **ReplyHUD.exe** in a folder you want to keep. You only need one executable. Try the demo before linking an account.
-
-> [!IMPORTANT]
-> Both downloads are **unsigned**. Windows may show **Unknown publisher** or a [SmartScreen warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). Check the origin and version. Keep security protections enabled and leave the file closed if you are unsure. The app needs no administrator privileges, drivers or antivirus exceptions.
+Save **ReplyHUD.exe** in a folder you want to keep. Quit any running copy before opening the new one. Your settings stay on this PC. You can try the demo without linking an account.
 
 <details>
-<summary>Other downloads and SHA-256 verification</summary>
+<summary>How can I check for .NET before I download?</summary>
 
-Already have the [x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)? [Download ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD-Slim.exe) for the same features in a smaller file. Both versions use the same local settings. Quit any running copy before switching.
+In **Windows Settings → Apps → Installed apps**, search for `Windows Desktop Runtime`. Look for **10.0.x (x64)**, for example **10.0.16 (x64)**. On Windows 10, use **Apps & features**. A different major version or the plain .NET Runtime alone won’t run this WPF app.
 
-Check the full SHA-256 value for your exact filename against [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/SHA256SUMS.txt). Run the matching line in PowerShell in your download folder.
+You can also run [`dotnet --list-runtimes`](https://learn.microsoft.com/en-us/dotnet/core/install/how-to-detect-installed-versions) in a terminal. Look for `Microsoft.WindowsDesktop.App 10.0.` followed by a patch number under `C:\Program Files\dotnet` on x64 Windows. You don’t need an SDK.
+
+</details>
+
+> [!IMPORTANT]
+> This preview is **unsigned**. Windows may show **Unknown publisher** or a [SmartScreen warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). Check the origin and version. Keep security protections enabled and leave the file closed if you are unsure. The app needs no administrator privileges, drivers or antivirus exceptions.
+
+<details>
+<summary>Verify the download with SHA-256</summary>
+
+Compare the entire SHA-256 value with [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/SHA256SUMS.txt). Open PowerShell in your download folder and run the following command.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ReplyHUD.exe
-Get-FileHash -Algorithm SHA256 .\ReplyHUD-Slim.exe
 ```
 
-A matching hash confirms that the bytes match the reference. It cannot verify the publisher. Someone who can replace both downloads and hashes could make them agree.
+A matching hash confirms that the bytes match the reference. It cannot verify the publisher. Someone who can replace the file and its hash could make them agree.
 
 [All releases](https://github.com/MarcelFrank/ReplyHUD/releases) · [Plain-text quick start](docs/Quickstart.txt) · [Security and privacy](SECURITY.md)
 
@@ -38,8 +46,8 @@ A matching hash confirms that the bytes match the reference. It cannot verify th
 ## How to use
 
 1. Open your downloaded EXE. The app starts in English. Choose Deutsch, Español, Français or Italiano at the bottom left.
-2. Select **Show overlay**. The first run uses sample messages and 128 simulated viewers. Use **Test message** to try alerts.
-3. Choose **Avoid taskbar** or **Full display** to set where the overlay can go. This leaves your game settings alone. Select **Position**, drag the frame from the top right and resize it from either bottom corner. Click **Done** to let clicks pass through to your game. Each area remembers its display, position and size.
+2. Select **Show overlay**. The first run uses sample messages and 128 simulated viewers. Switch **Emotes** off to see the text labels instead of the pictures. Use **Test message** to try alerts.
+3. Select **Position**, drag the frame and resize it from either bottom corner. Click **Done** to let clicks pass through to your game. Turn off **Allow chat to overlap the taskbar** to keep the overlay clear of the taskbar. ReplyHUD remembers the size and position for each setting. Your game’s display mode stays the same.
 4. Open **Controls → Quick reply**. Click **Assign shortcut** and press your preferred keys, or click **Use Ctrl + F6**. Try a reply in the demo. It stays on this PC.
 
 Use Windows 11 or a compatible Windows 10 desktop. Capture protection, account linking and the reply box require Windows 10 version 2004 or later and working [Windows capture exclusion](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity). Some games call their display mode “Fullscreen” even when [Windows Fullscreen Optimizations](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/) run them in a borderless window. This explains why the overlay can appear with that setting.
@@ -47,7 +55,7 @@ Use Windows 11 or a compatible Windows 10 desktop. Capture protection, account l
 <details>
 <summary>See the overlay settings and shortcut controls</summary>
 
-![Settings window with the display selector, preview and adjustable appearance](docs/Overlay.png)
+![Overlay preview with sample emotes, taskbar switch and appearance settings](docs/Overlay.png)
 
 ![Capture protection and startup options](docs/Controls.png)
 
@@ -61,14 +69,14 @@ Use Windows 11 or a compatible Windows 10 desktop. Capture protection, account l
 
 **Read-only by default.** Your PC connects directly to [Twitch’s official APIs](https://dev.twitch.tv/docs/chat/). You sign in on Twitch. The publisher runs no login server and receives neither your tokens nor a copy of your chat. Twitch registration does not certify the EXE or imply endorsement.
 
-1. Stop streaming and recording. Select **Link account**. Both downloads include the public ReplyHUD client ID. You can skip the developer console.
-2. Leave writing off to read chat and see your viewer count. To reply, enable **Allow chat replies with a hotkey**. Select **Connect to Twitch**.
-3. Open [twitch.tv/activate](https://www.twitch.tv/activate) on your phone. Click **Show for 15 s** in the overlay settings. Enter only the code from your own app. Check that Twitch shows **ReplyHUD**, your account and the permissions you chose before approving.
+1. Stop streaming and recording. Select **Link account**. ReplyHUD includes a public client ID, so you can skip the developer console.
+2. Choose **Read only** for chat and viewer count, or **Read and write** to post as your Twitch account. Select **Connect to Twitch**.
+3. Open [twitch.tv/activate](https://www.twitch.tv/activate) on your phone. Click **Show code for 15 s** in the overlay settings. Enter only the code from your own app. Check that Twitch shows **ReplyHUD**, your account and the permissions you chose before approving.
 
 <details>
 <summary>Advanced · using your own client ID</summary>
 
-The public client ID identifies a [registered application](https://dev.twitch.tv/docs/authentication/register-app/). Everyone using the same ID still approves access separately. ReplyHUD remembers a custom ID from an earlier version. To switch, disconnect first. Choose **Advanced** to enter a different ID or **Advanced → Use ReplyHUD** to return to the built-in registration. Link again to save your choice.
+The public client ID identifies a [registered application](https://dev.twitch.tv/docs/authentication/register-app/). Everyone using the same ID still approves access separately. ReplyHUD remembers a custom ID from an earlier version. To switch, disconnect first. Choose **Advanced** to enter a different ID or **Advanced → Back to ReplyHUD** to return to the built-in registration. Link again to save your choice.
 
 1. Open the [Twitch developer console](https://dev.twitch.tv/console/apps) with a verified email and two-factor authentication. Pick a unique name such as `ReplyHUD` followed by your channel name. You will see this name when you authorize access.
 2. Under **OAuth Redirect URLs**, enter `http://localhost:3000` and click **Add**. Choose a suitable category, select **Public** and click **Create**.
@@ -79,7 +87,7 @@ Twitch uses [this example URL](https://dev.twitch.tv/docs/api/get-started/) duri
 </details>
 
 <details>
-<summary>See the first-run guide with chat writing switched off</summary>
+<summary>See the two access options before you sign in</summary>
 
 ![ReplyHUD account linking with read-only access and the Connect to Twitch button](docs/Setup.png)
 
@@ -89,7 +97,7 @@ Twitch uses [this example URL](https://dev.twitch.tv/docs/api/get-started/) duri
 | --- | --- |
 | Read your chat | Default. [EventSub](https://dev.twitch.tv/docs/eventsub/reference/chat/) uses `user:read:chat` for messages, deletions and clears. |
 | See your audience | [Get Streams](https://dev.twitch.tv/docs/api/reference/streams#get-streams) checks viewer count for the signed-in broadcaster roughly every 30 seconds. No extra scope. |
-| Reply or post | Optional. Enable **Allow chat replies with a hotkey** before sign-in and approve `user:write:chat`. Already linked? Disconnect and link again to change the requested permissions. |
+| Reply or post | Choose **Read and write** and approve `user:write:chat`. To change access later, disconnect and link again. |
 
 **You can revoke access at any time**, even without the app. Open [Twitch Connections](https://www.twitch.tv/settings/connections) → **Other Connections**, find the name you authorized and select **Disconnect**. To clear the saved sign-in on your PC, use **Connection → Disconnect Twitch**. See [what happens offline](SECURITY.md#removing-access).
 
@@ -121,15 +129,15 @@ If a selected message is removed, explicitly pick a different target or switch b
 | **F10** | Center and lock the overlay on your primary display |
 | **F11** | Mute or unmute notification sounds and speech |
 
-In **Controls → Overlay shortcuts**, switch the five shortcuts above to Ctrl + Alt or use the **Global shortcuts** switch to turn all shortcuts off. You choose the reply key separately. By default, hiding the overlay frees that key for other apps. It also stays free while you type a reply and during a read-only session.
+Use **Keyboard shortcuts** at the top of **Controls** to turn all shortcuts on or off. Under **Overlay shortcuts**, you can change the five combinations above to Ctrl + Alt. You choose the reply key separately. By default, hiding the overlay frees that key for other apps. It also stays free while you type a reply and during a read-only session.
 
 **Ctrl + F6** is a suggestion. The app detects conflicts with other registered Windows hotkeys. In-game bindings and app-specific commands can still overlap. [Excel](https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel) uses Ctrl + F6 to switch between windows. [Path of Exile 2](https://www.poe2wiki.net/wiki/Chat_command) uses **Ctrl + Enter** and **Ctrl + Shift + Enter** for different chats. Test your key in the demo before you go live.
 
-The × button closes settings and leaves ReplyHUD running. Click its icon by the Windows clock or reopen the EXE to return. Right-click the icon to see the current shortcuts on the right, or choose **Quit**. A paused or unavailable shortcut is marked in the menu. Under **Controls → Capture & startup**, you can hide settings when launching ReplyHUD with a linked account. This leaves Windows startup unchanged. If you have an earlier version running, quit it before starting a new build.
+The × button closes settings and leaves ReplyHUD running. Click its icon by the Windows clock or reopen the EXE to return. Right-click the icon to see the current shortcuts on the right, or choose **Quit**. A paused or unavailable shortcut is marked in the menu. Under **Controls → Capture & startup**, enable **Start with the overlay only** to keep settings closed when launching ReplyHUD with a linked account. This leaves Windows startup unchanged. If you have an earlier version running, quit it before starting a new build.
 
 ## Quiet channels and raids
 
-The default overlay shows up to six messages. Each fades after 45 seconds. Set **Fade after** to **Never** to keep an occasional message in sight. For a busy chat, increase **Messages** and make the frame taller. Long messages can wrap and leave room for fewer lines.
+The default overlay shows up to six messages. Each fades after 45 seconds. Set **Fade after** to **Never** to keep an occasional message in sight. For a busy chat, increase **Visible messages** and make the frame taller. Long messages can wrap and leave room for fewer lines.
 
 Twitch pushes chat over a WebSocket. The chat timer stops when the inbox is empty. The app collects new events for about 95 ms and groups sustained traffic into roughly four updates per second. The viewer count stays visible during quiet periods. With the optional sound set to **All messages**, the default five-second gap helps keep a raid from triggering a string of alerts. Sounds and speech start off.
 
@@ -137,7 +145,7 @@ Twitch pushes chat over a WebSocket. The chat timer stops when the inbox is empt
 
 ![Matching filters, separate volume sliders and local voice selection](docs/Audio.png)
 
-In **Audio**, select a tone and a Windows voice. Test each at its own volume. Switching the interface language changes the sample sentence and the word “says”. Choose a voice that speaks the language of your chat. Restart ReplyHUD after installing a Windows voice.
+In **Audio**, select a tone and a Windows voice. Test each at its own volume. Switching the interface language changes the sample sentence and the word “says”. Choose a voice that speaks the language of your chat. Restart ReplyHUD after installing a Windows voice. Two entries with a similar name, such as Hedda and Hedda Desktop, can be separate Windows voices. Use the test button to compare them.
 
 - **Mentions only** covers @yourname and replies to your posts. **All messages** also covers the rest of the incoming chat. Your own posts stay silent.
 - Sound and speech use separate timers with the same minimum gap. For example, try a quiet ping for all messages and read only mentions aloud. When four messages arrive in one batch, only the newest match for each filter counts.
@@ -168,7 +176,7 @@ This repository provides [Windows releases](https://github.com/MarcelFrank/Reply
 
 Built in C# with .NET 10 and WPF. [Twitch EventSub](https://dev.twitch.tv/docs/chat/) delivers chat messages. The Helix API supplies the viewer count and accepts optional replies. A single Windows overlay draws chat and viewers without an embedded browser or separate widget URL.
 
-**About** shows the installed version, runtime and architecture. **Changelog** and **License** work offline. Select **Check for updates** to contact GitHub for the latest stable version. Nothing is downloaded or installed automatically. If a release is found, the **Open releases** button opens the project’s fixed [GitHub address](https://github.com/MarcelFrank/ReplyHUD/releases). Quit the running copy before opening another version.
+**About** shows the installed version, runtime and architecture. **What’s new** and **License** work offline. Select **Check for updates** to contact GitHub for the latest stable version. Nothing is downloaded or installed automatically. If a release is found, the **View on GitHub** button opens the project’s fixed [GitHub address](https://github.com/MarcelFrank/ReplyHUD/releases). Quit the running copy before opening another version.
 
 <details>
 <summary>See About and the update controls</summary>

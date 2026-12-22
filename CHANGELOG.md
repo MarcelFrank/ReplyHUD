@@ -2,6 +2,14 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.3.3
+
+- One Windows x64 download, about 3 MB. **ReplyHUD.exe** uses the [Microsoft .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) installed on your PC. If Windows asks for .NET, install **Desktop Runtime 10.0.x for Windows x64** and open the app again.
+- Choose **Read only** or **Read and write** when linking Twitch. The app shows the requested permission while you enter your code.
+- Preview sample emotes without signing in. The taskbar switch now describes where you can place the chat.
+- Manage all keyboard shortcuts with one switch in **Controls**. Check **Quick reply** for the keys to select a message, send or cancel.
+- Compare Windows voices by name and language. The list shows a region when accents differ.
+
 ## 0.3.2
 
 - The Overlay and Audio pages now explain the fullscreen limitation. The overlay supports windowed and borderless games. It does not support exclusive fullscreen. Pings and text-to-speech still work in that mode when enabled.
@@ -15,14 +23,14 @@ The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists publ
 
 ## 0.3.0
 
-- In-Game Chat Overlay is now **ReplyHUD**. Both Windows downloads keep your saved language, layout, hotkeys and existing account link.
-- Link your channel with **Connect to Twitch** and a device code. Both downloads include the public ReplyHUD client ID. Each user approves their own access on Twitch. Writing stays off by default.
+- In-Game Chat Overlay is now **ReplyHUD**. Upgrading preserves your saved language, layout, hotkeys and existing account link.
+- Link your channel with **Connect to Twitch** and a device code. ReplyHUD includes a public client ID. Each user approves their own access on Twitch. Writing stays off by default.
 - **Advanced** lets you use your own client ID or return to the built-in registration. Connection errors leave the normal sign-in screen available.
 - The manual update check and release links now point to `MarcelFrank/ReplyHUD`.
 
 ## 0.2.1
 
-- Download a single Windows EXE. The main download includes .NET. Slim uses the installed x64 .NET 10 Desktop Runtime. Both include notices you can export from **About → License**.
+- Introduced single-file builds and the option to export .NET notices from **About → License**.
 - Centered the language selector and button labels, balanced long paragraphs and added more space between controls on medium-sized windows.
 - Added **About** in five languages, including the app version, WPF and .NET details, local changelog and full freeware license.
 - Added a manual update check. It looks up the latest stable version on GitHub and never installs software.

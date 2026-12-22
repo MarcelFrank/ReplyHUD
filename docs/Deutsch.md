@@ -4,28 +4,34 @@ Die Windows-App zeigt den Chat deines eigenen Twitch-Kanals und die Zuschauerzah
 
 > **Das Overlay unterstützt kein exklusives Vollbild.** Wähle im Spiel **Randloses Vollbild** oder **Fenstermodus**, um Chat und Zuschauerzahl zu sehen. **Ping und Vorlesen funktionieren auch im exklusiven Vollbild**, wenn du sie unter **Audio** aktivierst.
 
-![Deutsche Oberfläche mit Beispielchat](Overlay-de.png)
+[**ReplyHUD.exe herunterladen**](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/ReplyHUD.exe) · Windows x64 · v0.3.3 · ca. 3 MB
+
+**Voraussetzung ist die [Microsoft .NET 10 Desktop Runtime für Windows x64](https://dotnet.microsoft.com/de-de/download/dotnet/10.0).** Öffnet sich ReplyHUD, hast du alles, was du brauchst. Fragt Windows nach .NET, wähle bei Microsoft **.NET Desktop Runtime 10.0.x → Windows → x64**. Installiere die Laufzeit und öffne ReplyHUD erneut.
+
+<details>
+<summary>Kann ich vorher prüfen, ob .NET installiert ist?</summary>
+
+Öffne **Einstellungen → Apps → Installierte Apps** und suche nach `Windows Desktop Runtime`. Unter Windows 10 heißt die Liste **Apps & Features**. Achte auf **10.0.x (x64)**, zum Beispiel **10.0.16 (x64)**. Die einfache .NET Runtime allein reicht für die grafische Oberfläche nicht aus.
+
+Alternativ zeigt [`dotnet --list-runtimes`](https://learn.microsoft.com/de-de/dotnet/core/install/how-to-detect-installed-versions) im Terminal die installierten Laufzeiten. Suche auf einem x64-PC nach `Microsoft.WindowsDesktop.App 10.0.` mit einer Versionsnummer dahinter und dem Pfad `C:\Program Files\dotnet`. Für ReplyHUD brauchst du kein Entwicklerpaket (SDK).
+
+</details>
+
+![Deutsche Oberfläche mit Beispielchat und Emotes](Overlay-de.png)
 
 ## Ausprobieren ohne Anmeldung
 
 Verwende eine aktuelle Windows-Version. Für den Aufnahmeschutz, die Anmeldung und das Antwortfenster muss Windows [Fenster von Aufnahmen ausnehmen](https://learn.microsoft.com/de-de/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity) können. Diese Funktion gibt es ab Windows 10 Version 2004.
 
-1. Lade [ReplyHUD.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD.exe) für Windows x64 herunter. Die Datei enthält die .NET-Laufzeit. Du brauchst nur diese eine Datei.
+1. Speichere **ReplyHUD.exe** dort, wo du sie behalten möchtest. Falls eine ältere Version läuft, beende sie über das Symbol neben der Uhr. Deine Einstellungen bleiben erhalten.
 2. Öffne die geprüfte EXE. Wähle unten links **English → Deutsch**. Die App speichert die Sprache.
-3. Klicke auf **Overlay anzeigen**. Ohne Anmeldung sind die Nachrichten und die 128 Zuschauer Beispiele. Über **Testnachricht** kannst du Ton und Darstellung ausprobieren.
-4. In ReplyHUD legst du mit **Taskleiste freihalten** oder **Ganzer Bildschirm** fest, wo der Chat liegen darf. Jede Auswahl merkt sich die Position und Größe. Unter **Positionieren** kannst du den Rahmen verschieben und die Größe an beiden unteren Ecken ändern. **Fertig** gibt die Maus wieder für das Spiel frei.
+3. Klicke auf **Overlay anzeigen**. Ohne Anmeldung sind die Nachrichten und die 128 Zuschauer Beispiele. Über **Testnachricht** kannst du Ton und Darstellung ausprobieren. Schaltest du **Emotes** aus, erscheinen ihre Namen als Text.
+4. Klicke auf **Positionieren**, verschiebe den Rahmen und ziehe an einer unteren Ecke, um die Größe zu ändern. Mit **Fertig** geht die Maus zurück ans Spiel. Soll der Chat oberhalb der Taskleiste bleiben, schalte **Chat darf die Taskleiste überdecken** aus. ReplyHUD merkt sich Größe und Position für beide Einstellungen. Die Anzeige im Spiel bleibt unverändert.
 5. Unter **Steuerung → Schnellantwort** ist anfangs kein Kürzel belegt. Klicke auf **Kürzel festlegen** und drücke die gewünschte Kombination. Oder wähle **Strg + F6 nutzen**. Bei sichtbarem Overlay kannst du damit die Eingabe ausprobieren. Deine Demoantwort bleibt lokal.
 
-Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. Du brauchst weder Administratorrechte noch eine Ausnahme im Virenschutz.
+Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. ReplyHUD selbst braucht weder Administratorrechte noch eine Ausnahme im Virenschutz.
 
-<details>
-<summary>Kleinere Datei für Rechner mit installierter .NET-Laufzeit</summary>
-
-Wenn bereits die [x64 Desktop Runtime für .NET 10](https://dotnet.microsoft.com/de-de/download/dotnet/10.0) installiert ist, kannst du [ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD-Slim.exe) verwenden. Beide Ausgaben haben dieselben Funktionen und nutzen dieselben Einstellungen. Die automatisch erzeugten Quellarchive bei GitHub enthalten nur die öffentliche Dokumentation.
-
-</details>
-
-Unter **Über** findest du die installierte Version, die Architektur, WPF, die verwendete .NET-Laufzeit sowie die Reiter **Änderungen** und **Lizenz**. Unter **Lizenz** kannst du die integrierten .NET-Hinweise als Textdatei speichern. Nur ein Klick auf **Nach Updates suchen** fragt die neueste stabile Version bei GitHub ab. Die App lädt kein Update automatisch herunter. **Releases öffnen** öffnet die feste Projektadresse im Browser. Beende eine ältere Version über **Steuerung** oder im Infobereich, bevor du eine neue EXE startest.
+Unter **Über** findest du die installierte Version, die Architektur, WPF, die verwendete .NET-Laufzeit sowie die Reiter **Was ist neu?** und **Lizenz**. Unter **Lizenz** kannst du die integrierten .NET-Hinweise als Textdatei speichern. Nur ein Klick auf **Nach Updates suchen** fragt die neueste stabile Version bei GitHub ab. Die App lädt kein Update automatisch herunter. **Auf GitHub ansehen** öffnet die feste Projektadresse im Browser. Beende eine ältere Version über **Steuerung** oder im Infobereich, bevor du eine neue EXE startest.
 
 <details>
 <summary>Wo sehe ich die Version und die Lizenz?</summary>
@@ -38,14 +44,21 @@ Unter **Über** findest du die installierte Version, die Architektur, WPF, die v
 
 **Du entscheidest, was die App darf.** Die App nutzt die [offiziellen Twitch-Schnittstellen](https://dev.twitch.tv/docs/chat/). Du meldest dich direkt bei Twitch an. Dein PC ruft Chat und Zuschauerzahl selbst ab. Der Herausgeber betreibt keinen Anmeldeserver und erhält von der App weder deine Zugangstokens noch eine Kopie deines Chats. Die Registrierung bei Twitch ist kein Prüfsiegel für die EXE.
 
-1. Stoppe Stream und Aufnahme. Wähle **Konto verbinden**. Beide Downloads enthalten die öffentliche Client-ID von ReplyHUD. Du brauchst keine eigene Entwicklerregistrierung.
-2. Zum Mitlesen reicht die Vorgabe `user:read:chat`. Für die [Zuschauerzahl](https://dev.twitch.tv/docs/api/reference/streams#get-streams) ist keine weitere Freigabe nötig. Nur wenn du **Schreiben per Tastenkürzel erlauben** aktivierst, fragt die App zusätzlich `user:write:chat` an. Damit kann sie in deinem Namen öffentlich schreiben.
-3. Klicke auf **Mit Twitch verbinden**. Öffne [twitch.tv/activate](https://www.twitch.tv/activate) möglichst auf deinem Handy. Klicke in der App auf **15 s anzeigen**. Gib nur den Code aus deiner eigenen App auf Twitch ein. Prüfe vor dem Bestätigen, ob Twitch **ReplyHUD**, dein Konto und die gewählten Rechte anzeigt. Gib den Code niemals weiter.
+1. Stoppe Stream und Aufnahme. Wähle **Konto verbinden**. ReplyHUD enthält bereits die öffentliche Client-ID. Du brauchst keine eigene Entwicklerregistrierung.
+2. Wähle **Nur lesen** für Chat und [Zuschauerzahl](https://dev.twitch.tv/docs/api/reference/streams#get-streams). Dafür reicht `user:read:chat`. Mit **Lesen und schreiben** erteilst du zusätzlich `user:write:chat` und kannst über ReplyHUD öffentlich in deinem Namen antworten.
+3. Klicke auf **Mit Twitch verbinden**. Öffne [twitch.tv/activate](https://www.twitch.tv/activate) möglichst auf deinem Handy. Klicke in der App auf **Code 15 s anzeigen**. Gib nur den Code aus deiner eigenen App auf Twitch ein. Prüfe vor dem Bestätigen, ob Twitch **ReplyHUD**, dein Konto und die gewählten Rechte anzeigt. Gib den Code niemals weiter.
+
+<details>
+<summary>So sieht die Auswahl vor der Anmeldung aus</summary>
+
+![Die Verbindung startet mit „Nur lesen“. „Lesen und schreiben“ ist freiwillig.](Setup-de.png)
+
+</details>
 
 <details>
 <summary>Erweitert · eigene Client-ID verwenden</summary>
 
-Eine eigene Client-ID aus einer früheren Version bleibt erhalten. Um die Registrierung zu wechseln, trenne zuerst die Verbindung. Wähle **Erweitert** für eine eigene ID oder **Erweitert → ReplyHUD verwenden** für die mitgelieferte ID. Nach der erfolgreichen Verknüpfung speichert die App die neue Auswahl.
+Eine eigene Client-ID aus einer früheren Version bleibt erhalten. Um die Registrierung zu wechseln, trenne zuerst die Verbindung. Wähle **Erweitert** für eine eigene ID oder **Erweitert → Zurück zu ReplyHUD** für die mitgelieferte ID. Nach der erfolgreichen Verknüpfung speichert die App die neue Auswahl.
 
 1. Melde dich auf der [Twitch-Entwicklerseite](https://dev.twitch.tv/console/apps) an. Bestätige deine E-Mail-Adresse und aktiviere die Zwei-Faktor-Anmeldung, falls das noch fehlt.
 2. Registriere eine Anwendung mit einem eindeutigen Namen, etwa `ReplyHUD` gefolgt von deinem Kanalnamen. Lass das Wort „Twitch“ weg. Diesen Namen siehst du später bei der Freigabe.
@@ -93,7 +106,9 @@ Das Antwortkürzel gilt systemweit. Es wird in der Grundeinstellung frei, sobald
 
 **Beiträge sind öffentlich.** Bei [Shared Chat](https://dev.twitch.tv/docs/api/reference/chat/#send-chat-message) erscheint die Nachricht in allen teilnehmenden Kanälen. Auch eine direkte Antwort mit Tab ist dort sichtbar. Bei unklarer Zustellung schau vor einem zweiten Sendeversuch im Chat nach.
 
-Unter **Steuerung → Overlay-Kürzel** kannst du die fünf Kürzel für F7 bis F11 auf Strg + Alt umstellen oder alle globalen Kürzel abschalten. Das × verbirgt die Einstellungen. Klicke auf das Symbol neben der Uhr oder öffne die EXE erneut. Ein Rechtsklick auf das Symbol zeigt rechts die aktuellen Kürzel und den Befehl **Beenden**. Unter **Steuerung → Aufnahme & Start** kannst du bei verbundenem Konto die Einstellungen beim App-Start ausblenden. Der Windows-Autostart bleibt unverändert.
+Mit dem Schalter **Tastenkürzel** oben in der **Steuerung** schaltest du alle Kürzel gemeinsam ein und aus. Unter **Overlay-Kürzel** kannst du die fünf Kombinationen mit F7 bis F11 auf Strg + Alt umstellen.
+
+Mit **×** schließt du die Einstellungen. ReplyHUD läuft weiter. Ein Klick auf das Symbol neben der Windows-Uhr öffnet die Einstellungen wieder. Per Rechtsklick siehst du die aktuellen Kürzel und kannst die App **beenden**. Wenn du unter **Aufnahme & Start** die Option **Beim Start nur den Chat anzeigen** einschaltest, bleiben die Einstellungen beim nächsten Start mit verbundenem Konto geschlossen. Der Windows-Autostart bleibt unverändert.
 
 ## Bei ruhigem Chat und Raids
 
@@ -115,7 +130,7 @@ Die Einstellungen und das Eingabefeld fordern unabhängig davon Aufnahmeschutz a
 
 ![Getrennte Lautstärken, Filter und Auswahl der Windows-Stimme](Audio-de.png)
 
-Unter **Audio** wählst und testest du Ton und Stimme getrennt. Wähle eine installierte Windows-Stimme, die zur Sprache deines Chats passt. Die Menüsprache bestimmt den Testsatz und Wörter wie „sagt“. Starte ReplyHUD nach der Installation einer neuen Stimme neu.
+Unter **Audio** wählst und testest du Ton und Stimme getrennt. Wähle eine installierte Windows-Stimme, die zur Sprache deines Chats passt. Die Menüsprache bestimmt den Testsatz und Wörter wie „sagt“. Starte ReplyHUD nach der Installation einer neuen Stimme neu. Ähnlich benannte Stimmen wie „Hedda“ und „Hedda Desktop“ sind getrennte Einträge in Windows. Über die Hörprobe kannst du sie vergleichen.
 
 - **Nur Erwähnungen** reagiert auf @deinName und direkte Antworten an dich. **Alle Nachrichten** erfasst den gesamten eingehenden Chat. Deine eigenen Beiträge bleiben stumm.
 - Für einen ruhigen Kanal mit gelegentlichen Raids kannst du einen leisen Ping für alle Beiträge wählen und nur Erwähnungen vorlesen lassen. Ton und Stimme zählen den Mindestabstand von anfangs fünf Sekunden getrennt.

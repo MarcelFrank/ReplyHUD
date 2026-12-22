@@ -4,13 +4,14 @@ body:
   - type: markdown
     attributes:
       value: |
+        If Windows asks for .NET at startup, install Microsoft .NET 10 Desktop Runtime for Windows x64 and try again.
         Try to reproduce the problem in the demo. Remove usernames, real chat text, tokens, profile data, device codes and activation links.
         For sensitive issues, follow SECURITY.md and request a private reporting channel.
   - type: input
     id: version
     attributes:
       label: Which build are you using?
-      placeholder: 0.3.2 for Windows x64, regular or Slim
+      placeholder: 0.3.3 for Windows x64
     validations:
       required: true
   - type: input

@@ -12,13 +12,13 @@ Keep OAuth codes, activation links, real chat messages, tokens, profile files an
 
 ## Before running a binary
 
-- Both Windows downloads are **unsigned**. [SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) may show an unfamiliar publisher or app warning. Review the origin, version and [download instructions](README.md#download). Leave an unexpected or suspicious file closed.
+- The Windows download is **unsigned**. [SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) may show an unfamiliar publisher or app warning. Review the origin, version and [download instructions](README.md#download). Leave an unexpected or suspicious file closed.
 - Check SHA-256 against a value obtained through a trusted channel. Someone who can replace both the EXE and its checksum can make them agree. The project does not claim that a checksum proves the identity or safety of the publisher.
-- The application runs with ordinary user permissions. It has no installer, driver, automatic updater, game injection or request for antivirus exclusions. Keep Windows security protections enabled.
+- The application runs with ordinary user permissions. It relies on the [Microsoft .NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). ReplyHUD never downloads or installs that runtime. It has no installer, driver, automatic updater, game injection or request for antivirus exclusions. Keep Windows security protections enabled.
 
 ## What you authorize
 
-**Who can access my account?** You authorize the desktop app on Twitch. Both downloads use the same [public client ID](https://dev.twitch.tv/docs/authentication/register-app/). Anyone can read or copy it. Possessing the ID grants no account access and cannot prove which EXE you downloaded. Each person grants their own permissions. Expect **ReplyHUD** on the consent page unless you deliberately use your own registration. In that case, verify your own application name.
+**Who can access my account?** You authorize the desktop app on Twitch. ReplyHUD uses a [public client ID](https://dev.twitch.tv/docs/authentication/register-app/). Anyone can read or copy it. Possessing the ID grants no account access and cannot prove which EXE you downloaded. Each person grants their own permissions. Expect **ReplyHUD** on the consent page unless you deliberately use your own registration. In that case, verify your own application name.
 
 **Who receives my sign-in?** You sign in on Twitch. After approval, Twitch returns tokens directly to the app on your PC. It uses them to make authenticated requests to Twitch and [encrypts the saved session](#local-data) for your Windows account. The publisher receives no tokens or chat feed from the app. The publisher’s PC can be offline.
 
