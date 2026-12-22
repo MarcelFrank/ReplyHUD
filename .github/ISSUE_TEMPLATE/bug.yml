@@ -10,7 +10,7 @@ body:
     id: version
     attributes:
       label: Which build are you using?
-      placeholder: 0.3.1 for Windows x64, regular or Slim
+      placeholder: 0.3.2 for Windows x64, regular or Slim
     validations:
       required: true
   - type: input

@@ -2,24 +2,26 @@
 
 Die Windows-App zeigt den Chat deines eigenen Twitch-Kanals und die Zuschauerzahl in einem verschiebbaren Fenster. Die erste Position ist oben rechts. Während du spielst, gelangen Mausklicks durch das Overlay zum Spiel.
 
+> **Das Overlay unterstützt kein exklusives Vollbild.** Wähle im Spiel **Randloses Vollbild** oder **Fenstermodus**, um Chat und Zuschauerzahl zu sehen. **Ping und Vorlesen funktionieren auch im exklusiven Vollbild**, wenn du sie unter **Audio** aktivierst.
+
 ![Deutsche Oberfläche mit Beispielchat](Overlay-de.png)
 
 ## Ausprobieren ohne Anmeldung
 
 Verwende eine aktuelle Windows-Version. Für den Aufnahmeschutz, die Anmeldung und das Antwortfenster muss Windows [Fenster von Aufnahmen ausnehmen](https://learn.microsoft.com/de-de/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity) können. Diese Funktion gibt es ab Windows 10 Version 2004.
 
-1. Lade [ReplyHUD.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/ReplyHUD.exe) für Windows x64 herunter. Die Datei enthält die .NET-Laufzeit. Du brauchst nur diese eine Datei.
+1. Lade [ReplyHUD.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD.exe) für Windows x64 herunter. Die Datei enthält die .NET-Laufzeit. Du brauchst nur diese eine Datei.
 2. Öffne die geprüfte EXE. Wähle unten links **English → Deutsch**. Die App speichert die Sprache.
 3. Klicke auf **Overlay anzeigen**. Ohne Anmeldung sind die Nachrichten und die 128 Zuschauer Beispiele. Über **Testnachricht** kannst du Ton und Darstellung ausprobieren.
-4. Wähle im Spiel **Randloses Vollbild** oder **Fenstermodus**. In ReplyHUD legst du mit **Taskleiste freihalten** oder **Ganzer Bildschirm** fest, wo der Chat liegen darf. Jede Auswahl merkt sich die Position und Größe. Unter **Positionieren** kannst du den Rahmen verschieben und die Größe an beiden unteren Ecken ändern. **Fertig** gibt die Maus wieder für das Spiel frei.
+4. In ReplyHUD legst du mit **Taskleiste freihalten** oder **Ganzer Bildschirm** fest, wo der Chat liegen darf. Jede Auswahl merkt sich die Position und Größe. Unter **Positionieren** kannst du den Rahmen verschieben und die Größe an beiden unteren Ecken ändern. **Fertig** gibt die Maus wieder für das Spiel frei.
 5. Unter **Steuerung → Schnellantwort** ist anfangs kein Kürzel belegt. Klicke auf **Kürzel festlegen** und drücke die gewünschte Kombination. Oder wähle **Strg + F6 nutzen**. Bei sichtbarem Overlay kannst du damit die Eingabe ausprobieren. Deine Demoantwort bleibt lokal.
 
-Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. Du brauchst weder Administratorrechte noch eine Ausnahme im Virenschutz.
+Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. Du brauchst weder Administratorrechte noch eine Ausnahme im Virenschutz.
 
 <details>
 <summary>Kleinere Datei für Rechner mit installierter .NET-Laufzeit</summary>
 
-Wenn bereits die [x64 Desktop Runtime für .NET 10](https://dotnet.microsoft.com/de-de/download/dotnet/10.0) installiert ist, kannst du [ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/ReplyHUD-Slim.exe) verwenden. Beide Ausgaben haben dieselben Funktionen und nutzen dieselben Einstellungen. Die automatisch erzeugten Quellarchive bei GitHub enthalten nur die öffentliche Dokumentation.
+Wenn bereits die [x64 Desktop Runtime für .NET 10](https://dotnet.microsoft.com/de-de/download/dotnet/10.0) installiert ist, kannst du [ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD-Slim.exe) verwenden. Beide Ausgaben haben dieselben Funktionen und nutzen dieselben Einstellungen. Die automatisch erzeugten Quellarchive bei GitHub enthalten nur die öffentliche Dokumentation.
 
 </details>
 
@@ -123,7 +125,7 @@ Unter **Audio** wählst und testest du Ton und Stimme getrennt. Wähle eine inst
 ## Wenn der Chat verschwindet
 
 - **Fenster weg** – Drücke Strg + Umschalt + F10. Prüfe unter **Steuerung**, ob ein Kürzel belegt ist oder Windows den Aufnahmeschutz abgelehnt hat. Bei einer gespeicherten Anmeldung mit fehlenden oder beschädigten Einstellungen bleibt das Overlay vorsichtshalber verborgen. Prüfe die Option vor dem Einblenden.
-- **Nur im Spiel unsichtbar** – Wähle im Spiel randloses Vollbild. Ein exklusives Vollbild kann Desktop-Fenster verdecken. Prüfe bei Bedarf die Spielregeln und den Einfluss von HDR. Die App greift nicht in den Spielprozess ein.
+- **Nur im Spiel unsichtbar** – Das Overlay unterstützt kein exklusives Vollbild. Wähle im Spiel „Randloses Vollbild“ oder „Fenstermodus“. Ping und Vorlesen funktionieren auch im exklusiven Vollbild. Manche Spiele zeigen „Vollbild“ an, obwohl die [Windows-Vollbildoptimierung](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/) sie intern in einem randlosen Fenster ausführt. Dann kann das Overlay sichtbar sein.
 - **Keine neuen Zeilen** – Probiere **Testnachricht** aus. Unter **Verbindung** siehst du das letzte Lebenszeichen und die letzte Zuschauerabfrage. **Offline** bezieht sich auf den Stream. Eine Null ist ein gemeldeter Livewert. Ein Strich steht für einen fehlgeschlagenen Abruf.
 - **Nur ältere Zeilen verschwinden** – Stelle **Ausblenden nach** ganz nach links auf **Nie**. Die Höchstzahl sichtbarer Nachrichten gilt weiterhin. Die Zuschauerzahl bleibt bei ruhigem Chat stehen.
 

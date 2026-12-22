@@ -2,9 +2,11 @@
 
 **ReplyHUD** shows Twitch chat and your viewer count on the screen you play on. Press your shortcut to reply. As soon as you hit **Enter**, the app asks Windows to return focus to your game, even while Twitch is still processing the message.
 
-[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/ReplyHUD.exe)
+> **The overlay does not support exclusive fullscreen.** Choose **borderless fullscreen** or **windowed mode** in your game to see chat and the viewer count. **Pings and text-to-speech still work in exclusive fullscreen** when enabled under **Audio**.
 
-**Windows x64** · **v0.3.1 preview** · **Free for monetized streams** · **No installer**
+[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD.exe)
+
+**Windows x64** · **v0.3.2 preview** · **Free for monetized streams** · **No installer**
 
 [How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Capture protection](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
 
@@ -18,9 +20,9 @@ The main download includes .NET. Save **ReplyHUD.exe** in a folder you want to k
 <details>
 <summary>Other downloads and SHA-256 verification</summary>
 
-Already have the [x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)? [Download ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/ReplyHUD-Slim.exe) for the same features in a smaller file. Both versions use the same local settings. Quit any running copy before switching.
+Already have the [x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)? [Download ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/ReplyHUD-Slim.exe) for the same features in a smaller file. Both versions use the same local settings. Quit any running copy before switching.
 
-Check the full SHA-256 value for your exact filename against [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/SHA256SUMS.txt). Run the matching line in PowerShell in your download folder.
+Check the full SHA-256 value for your exact filename against [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.2/SHA256SUMS.txt). Run the matching line in PowerShell in your download folder.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ReplyHUD.exe
@@ -40,7 +42,7 @@ A matching hash confirms that the bytes match the reference. It cannot verify th
 3. Choose **Avoid taskbar** or **Full display** to set where the overlay can go. This leaves your game settings alone. Select **Position**, drag the frame from the top right and resize it from either bottom corner. Click **Done** to let clicks pass through to your game. Each area remembers its display, position and size.
 4. Open **Controls → Quick reply**. Click **Assign shortcut** and press your preferred keys, or click **Use Ctrl + F6**. Try a reply in the demo. It stays on this PC.
 
-Use Windows 11 or a compatible Windows 10 desktop. Capture protection, account linking and the reply box require Windows 10 version 2004 or later and working [Windows capture exclusion](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity). If exclusive fullscreen hides chat, select borderless fullscreen or windowed mode in the game.
+Use Windows 11 or a compatible Windows 10 desktop. Capture protection, account linking and the reply box require Windows 10 version 2004 or later and working [Windows capture exclusion](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity). Some games call their display mode “Fullscreen” even when [Windows Fullscreen Optimizations](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/) run them in a borderless window. This explains why the overlay can appear with that setting.
 
 <details>
 <summary>See the overlay settings and shortcut controls</summary>
@@ -153,7 +155,7 @@ In **Audio**, select a tone and a Windows voice. Test each at its own volume. Sw
 
 | Symptom | First check |
 | --- | --- |
-| Visible on the desktop only | Switch the game itself to windowed or borderless mode. Exclusive fullscreen can cover desktop windows. |
+| Visible on the desktop only | The overlay does not support exclusive fullscreen. In the game, choose borderless fullscreen or windowed mode. You can still use pings and text-to-speech in exclusive fullscreen. |
 | Missing after a monitor change | Press **Ctrl + Shift + F10**. Check **Controls** for a shortcut conflict or a capture protection warning. |
 | No new messages | Check the last signal in **Connection**. Try **Test message** to distinguish display problems from connection problems. Reconnect if needed. |
 | No viewer count | Enable **Viewer count**. A dash means unavailable. **Offline** means the stream is offline. Zero is a live count. |

@@ -2,6 +2,10 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.3.2
+
+- The Overlay and Audio pages now explain the fullscreen limitation. The overlay supports windowed and borderless games. It does not support exclusive fullscreen. Pings and text-to-speech still work in that mode when enabled.
+
 ## 0.3.1
 
 - Set different volumes for alerts and speech. Pick an installed Windows voice and test it separately. Existing profiles keep their previous level for both outputs.

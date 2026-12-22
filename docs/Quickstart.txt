@@ -10,14 +10,18 @@ if you have the x64 .NET 10 Desktop Runtime. You only need one file.
 This build is unsigned. Check the origin and verify the download before
 running it. Keep Windows security protections enabled.
 
+The overlay does not support exclusive fullscreen. Choose borderless
+fullscreen or windowed mode in your game to see chat and viewer count.
+Pings and text-to-speech still work in exclusive fullscreen when enabled
+under Audio.
+
 First run
 
 1. Open the downloaded EXE. English is the default. The language
    selector at the lower left also offers Deutsch, Español, Français
    and Italiano. The app remembers your choice.
 2. Select Show overlay for a local demo. The 128 viewers are simulated.
-   Choose Avoid taskbar or Full display for overlay placement. In your
-   game, try borderless mode if exclusive fullscreen hides chat.
+   Choose Avoid taskbar or Full display for overlay placement.
 3. Select Position to drag the frame and resize it from a bottom corner.
    Select Done to send clicks through to your game again. Each area
    saves its own size and position.
@@ -115,6 +119,11 @@ for remaining grants. The app keeps no chat history on disk.
 Independent project. Use at your own risk. See About > License for terms.
 
 Deutsch
+
+Das Overlay unterstützt kein exklusives Vollbild. Wähle im Spiel
+„Randloses Vollbild“ oder „Fenstermodus“ für Chat und Zuschauerzahl.
+Ping und Vorlesen funktionieren auch im exklusiven Vollbild, wenn du
+sie unter „Audio“ aktivierst.
 
 Unten links kannst du von English auf Deutsch wechseln. Mit „Overlay
 anzeigen“ kannst du die Demo ohne Anmeldung ausprobieren. „Konto verbinden“
