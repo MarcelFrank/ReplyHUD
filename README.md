@@ -6,7 +6,7 @@ Read your Twitch chat and see how many people are watching on the same screen yo
 
 **Windows x64** · **v0.2.1 preview** · **Free for monetized streams** · **No installer**
 
-[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Private display](#streaming-and-privacy) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
+[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Private display](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
 
 ## Download
 
@@ -53,9 +53,24 @@ Use Windows 11 or a compatible Windows 10 desktop. Private display, account link
 
 ## Link your channel
 
-1. Stop broadcasting and pause recording before setup. Select **Link account**.
-2. If the build has no public client ID, register an application once in the [Twitch developer console](https://dev.twitch.tv/console/apps). Twitch [requires a verified email and two-factor authentication](https://dev.twitch.tv/docs/authentication/register-app/). Pick a unique name such as `InGameChatOverlay` followed by your channel name. Add `http://localhost:3000` as a redirect URL, select a category and choose **Public** as the client type. Open **Manage** and paste only the **client ID** into the app.
-3. Choose your permissions, then **Connect to Twitch**. Open [twitch.tv/activate](https://www.twitch.tv/activate) on your phone, click **Show for 15 s** in the app and enter the code on Twitch. Check the account, application name and permissions before approving.
+**Read-only by default.** Your PC connects directly to [Twitch’s official APIs](https://dev.twitch.tv/docs/chat/). You sign in on Twitch. The publisher runs no login server and receives neither your tokens nor a copy of your chat. Twitch registration does not certify the EXE or imply endorsement.
+
+1. Stop streaming and recording. Select **Link account**. If the app asks for a client ID, follow the one-time setup below. A preconfigured copy skips that step.
+2. Leave writing off to read chat and see your viewer count. To reply, enable **Allow chat replies with a hotkey**. Select **Connect to Twitch**.
+3. Open [twitch.tv/activate](https://www.twitch.tv/activate) on your phone. Click **Show for 15 s** in the overlay settings. Enter only the code from your own app, never one sent by someone else. Check the Twitch account, app name and permissions before approving.
+
+<details>
+<summary>One-time setup if the app asks for a client ID</summary>
+
+The public client ID identifies a [registered application](https://dev.twitch.tv/docs/authentication/register-app/). Everyone using the same ID still approves access separately. In a compact window, choose **One-time setup** for the guide, then **Link your account**.
+
+1. Open the [Twitch developer console](https://dev.twitch.tv/console/apps) with a verified email and two-factor authentication. Pick a unique name such as `InGameChatOverlay` followed by your channel name. You will see this name when you authorize access.
+2. Under **OAuth Redirect URLs**, enter `http://localhost:3000` and click **Add**. Choose a suitable category, select **Public** and click **Create**.
+3. Open **Manage** and copy only the **client ID** into the app. Keep passwords, client secrets and tokens out of the setup form.
+
+Twitch uses [this example URL](https://dev.twitch.tv/docs/api/get-started/) during registration. The [device code flow](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#device-code-grant-flow) works without a redirect. The overlay never opens port 3000. You can leave your firewall settings alone.
+
+</details>
 
 <details>
 <summary>See the first-run guide with chat writing switched off</summary>
@@ -64,17 +79,13 @@ Use Windows 11 or a compatible Windows 10 desktop. Private display, account link
 
 </details>
 
-Twitch’s [device code flow](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#device-code-grant-flow) requires no local web server. You enter the localhost URL only during registration. The app never asks for a password, token or client secret.
-
 | Feature | Access and behavior |
 | --- | --- |
 | Read your chat | Default. [EventSub](https://dev.twitch.tv/docs/eventsub/reference/chat/) uses `user:read:chat` for messages, deletions and clears. |
 | See your audience | [Get Streams](https://dev.twitch.tv/docs/api/reference/streams#get-streams) checks viewer count for the signed-in broadcaster roughly every 30 seconds. No extra scope. |
 | Reply or post | Optional. Enable **Allow chat replies with a hotkey** before sign-in and approve `user:write:chat`. Already linked? Disconnect and link again to change the requested permissions. |
 
-A client ID identifies a registered application. Only the account holder can authorize access. Builds with a public client ID go straight to consent. In a compact window, choose **One-time setup** for the guide, then **Link your account** to enter the ID and choose permissions.
-
-To remove access, select **Connection → Disconnect Twitch** and check your [Twitch connections](https://www.twitch.tv/settings/connections). See [removing access](SECURITY.md#removing-access) if you disconnected while offline.
+**You can revoke access at any time**, even without the app. Open [Twitch Connections](https://www.twitch.tv/settings/connections) → **Other Connections**, find the name you authorized and select **Disconnect**. To clear the saved sign-in on your PC, use **Connection → Disconnect Twitch**. See [what happens offline](SECURITY.md#removing-access).
 
 ## Reply from a game
 
@@ -120,7 +131,7 @@ Twitch pushes chat over a WebSocket. The chat timer stops when the inbox is empt
 
 - **Private display is on by default.** To share the overlay, switch it off under **Controls** and confirm **Allow capture**. Settings and the draft window request separate protection even when the overlay is public.
 - Check the OBS preview **and a short recording** with the exact scene you will use. Windows capture exclusion is best effort. Browsers, tray menus, unsupported capture tools, cameras, capture cards and audio can still reveal information.
-- **Audio** can play a tone or use a Windows voice for mentions, replies or all incoming messages. Both start off. Hiding the overlay keeps alerts active. Mute stops them.
+- **Audio** can play a tone or read messages aloud. Both start off. Speech uses the default Windows desktop voice (SAPI). Changing the interface language changes the test phrase and words like “says” while keeping the same voice. Hiding the overlay keeps alerts active. Mute stops them.
 - Settings and the public client ID live under `%LOCALAPPDATA%\InGameChatOverlay`. Windows DPAPI protects the session for your Windows user. The app keeps no chat history on disk and sends no analytics. See [data flows and account removal](SECURITY.md).
 
 ## If the chat disappears

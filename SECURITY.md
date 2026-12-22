@@ -1,6 +1,8 @@
 # Security and privacy
 
-This project is a Windows client for the broadcaster’s own channel. These notes describe the Windows preview. The source code is private. No long-term support policy has been promised for historical builds.
+In-Game Chat Overlay is an independent Windows client for the broadcaster’s own channel. It uses [Twitch’s official APIs](https://dev.twitch.tv/docs/chat/). The source code is private. Twitch registration and the consent screen provide no security certification of the Windows download. Check the file before you open it.
+
+[Account access](#what-you-authorize) · [Network connections](#network-destinations) · [Local data](#local-data) · [Recording](#capture-and-audio) · [Revoke access](#removing-access)
 
 ## Reporting a problem
 
@@ -16,7 +18,17 @@ Keep OAuth codes, activation links, real chat messages, tokens, profile files an
 
 ## What you authorize
 
-The public client ID identifies a particular registration. A build may include one. Otherwise, the registration guide asks for the public ID only. Review the application name, account and scopes on Twitch before approving. Only authorize a sign-in you started yourself. Stop recording before opening the developer console, displaying a code or using a browser on the streaming PC.
+**Who can access my account?** You authorize the desktop app on Twitch. The [public client ID](https://dev.twitch.tv/docs/authentication/register-app/) identifies an application registration. Anyone can read or copy it. Possessing the ID grants no account access and cannot prove which EXE you downloaded. A copy with a built-in ID skips the registration form. Each person still grants their own permissions.
+
+**Who receives my sign-in?** You sign in on Twitch. After approval, Twitch returns tokens directly to the app on your PC. It uses them to make authenticated requests to Twitch and [encrypts the saved session](#local-data) for your Windows account. The publisher receives no tokens or chat feed from the app. The publisher’s PC can be offline.
+
+**What can Twitch see?** Twitch associates the authorization with the registered client ID, your account and the permissions you granted. You can revoke your own grant independently. Twitch can also [restrict an entire registration](https://dev.twitch.tv/docs/authentication/validate-tokens/). That can interrupt live features for everyone using that ID. The local demo needs no Twitch access.
+
+**Why does setup mention localhost?** The registration form asks for a redirect URL. [Twitch’s example](https://dev.twitch.tv/docs/api/get-started/) uses `http://localhost:3000`. The current [device code flow](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#device-code-grant-flow) checks for approval directly with Twitch. It never uses that redirect or listens on port 3000.
+
+### Before you approve
+
+Stop streaming and recording. Start the connection yourself. Only enter the code shown by your own copy of the app. On Twitch, verify the website, your account, the name you expect and the requested permissions. Cancel if something is unfamiliar. Never send anyone a code, token or screenshot of the sign-in.
 
 The app never opens a browser automatically. Prefer a phone and enter the code directly at [twitch.tv/activate](https://www.twitch.tv/activate). The on-screen code starts masked. Revealing it requires a deliberate click and a successful Windows capture exclusion check. It hides after 15 seconds, on navigation, on loss of focus, when opening the browser or when settings are hidden. The browser button opens only a fixed Twitch URL. The app never appends the device code or copies it to the clipboard.
 
@@ -25,7 +37,9 @@ The app never opens a browser automatically. Prefer a phone and enter the code d
 | `user:read:chat` | Always for a linked account | Display messages and apply deletions and clears on the signed-in channel. |
 | `user:write:chat` | Only if enabled before sign-in | Send a message or threaded reply to the signed-in broadcaster’s channel on your behalf. |
 
-A default or older local session cannot post. Validation checks the client ID, user ID and scopes. The app enables writing only when the grant contains the write scope **and** the local account link explicitly requested it. Reconnect with the desired option to change permissions. A separate [viewer count request](https://dev.twitch.tv/docs/api/reference/streams#get-streams) needs no additional scope.
+Read-only is the default. The overlay uses these [Twitch permissions](https://dev.twitch.tv/docs/authentication/scopes/) on your own channel. This channel selection is enforced by the app. Treat a token with write access as permission to post as you. Keep it private.
+
+The app validates the token at connection time and every 55 minutes during a live session. It checks the client ID, user ID and scopes. Writing requires both the write permission from Twitch and your local choice to enable it. Disconnect and link again to change permissions. A separate [viewer count request](https://dev.twitch.tv/docs/api/reference/streams#get-streams) needs no additional scope.
 
 The composer sends only on an explicit Enter or Send action. Its selected parent must still be in the local feed. Posts are public. Twitch delivers user-token messages to **all participating channels** in [Shared Chat](https://dev.twitch.tv/docs/api/reference/chat/#send-chat-message). A lost response can leave the outcome unknown. The sender never retries a submission automatically.
 
@@ -61,4 +75,6 @@ Check a **short local recording** of the exact scene before going live. Include 
 
 ## Removing access
 
-Choose **Connection → Disconnect Twitch**. This stops local processing, deletes the saved sign-in and attempts token revocation. Confirm remaining grants on [Twitch](https://www.twitch.tv/settings/connections), especially if the network was down. Quit completely before removing the settings directory. Deleting the EXE alone leaves preferences, sign-in files and the remote grant in place.
+1. **On Twitch, even if the app is gone**, open [Settings → Connections](https://www.twitch.tv/settings/connections). Under **Other Connections**, find the application name you approved and choose **Disconnect**. Twitch [invalidates the associated access tokens](https://dev.twitch.tv/docs/authentication/validate-tokens/) for your account. Other installations linked to the same account and registration may need to sign in again.
+2. **On each PC**, choose **Connection → Disconnect Twitch** to stop the session and delete the saved sign-in. The app also tries to revoke the access token. If you did this offline, check Twitch Connections when you are back online.
+3. **To remove preferences too**, quit the app from the tray and remove its [local data folder](#local-data). Deleting the EXE alone leaves the local files and the Twitch authorization in place.

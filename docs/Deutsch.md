@@ -34,16 +34,29 @@ Unter **Über** findest du die installierte Version, die Architektur, WPF, die v
 
 ## Deinen Twitch-Kanal verknüpfen
 
-Pausiere die Aufnahme. Wähle **Konto verbinden**. Die Anleitung steht auch direkt in der App. Im kompakten Fenster wechselst du von **Einmalige Einrichtung** zu **Dein Konto verknüpfen**. Enthält eine künftige Ausgabe schon eine öffentliche Client-ID, entfällt die Registrierung.
+**Du entscheidest, was die App darf.** Die App nutzt die [offiziellen Twitch-Schnittstellen](https://dev.twitch.tv/docs/chat/). Du meldest dich direkt bei Twitch an. Dein PC ruft Chat und Zuschauerzahl selbst ab. Der Herausgeber betreibt keinen Anmeldeserver und erhält von der App weder deine Zugangstokens noch eine Kopie deines Chats. Die Registrierung bei Twitch ist kein Prüfsiegel für die EXE.
+
+1. Stoppe Stream und Aufnahme. Wähle **Konto verbinden**. Fragt die App nach einer Client-ID, öffne die einmalige Einrichtung unten. Bei einer voreingestellten ID entfällt dieser Schritt.
+2. Zum Mitlesen reicht die Vorgabe `user:read:chat`. Für die [Zuschauerzahl](https://dev.twitch.tv/docs/api/reference/streams#get-streams) ist keine weitere Freigabe nötig. Nur wenn du **Schreiben per Tastenkürzel erlauben** aktivierst, fragt die App zusätzlich `user:write:chat` an. Damit kann sie in deinem Namen öffentlich schreiben.
+3. Klicke auf **Mit Twitch verbinden**. Öffne [twitch.tv/activate](https://www.twitch.tv/activate) möglichst auf deinem Handy. Klicke in der App auf **15 s anzeigen**. Gib nur den Code aus deiner eigenen App auf Twitch ein. Prüfe vor dem Bestätigen Konto, App-Namen und Rechte. Gib den Code niemals weiter.
+
+<details>
+<summary>Einmalige Einrichtung, falls die App nach einer Client-ID fragt</summary>
+
+Im kompakten Fenster wechselst du von **Einmalige Einrichtung** zu **Dein Konto verknüpfen**.
 
 1. Melde dich auf der [Twitch-Entwicklerseite](https://dev.twitch.tv/console/apps) an. Bestätige deine E-Mail-Adresse und aktiviere die Zwei-Faktor-Anmeldung, falls das noch fehlt.
-2. Wähle **Register Your Application**. Verwende einen eindeutigen Namen, etwa `InGameChatOverlay` gefolgt von deinem Kanalnamen. Lasse das Wort „Twitch“ im Registrierungsnamen weg.
-3. Trage unter **OAuth Redirect URLs** den Wert `http://localhost:3000` ein und klicke auf **Add**. Wähle eine passende Kategorie und den Client-Typ **Public**. Klicke auf **Create**.
-4. Öffne **Manage**. Kopiere ausschließlich die **Client-ID** in die App. Passwörter, Client Secrets, Gerätecodes und Tokens gehören weder in dieses Feld noch in einen Fehlerbericht.
-5. Entscheide vor der Verbindung, ob du schreiben möchtest. Standardmäßig fragt die App `user:read:chat` an. Wenn du **Schreiben per Tastenkürzel erlauben** einschaltest, kommt `user:write:chat` dazu. Die [Zuschauerzahl](https://dev.twitch.tv/docs/api/reference/streams#get-streams) benötigt keine weitere Berechtigung.
-6. Klicke auf **Mit Twitch verbinden**. Öffne [twitch.tv/activate](https://www.twitch.tv/activate) möglichst auf deinem Handy. Klicke in der App auf **15 s anzeigen** und gib den Code auf Twitch ein. Kontrolliere Konto, App-Name und Rechte vor der Bestätigung. Der Browser öffnet sich auf dem PC nur auf deinen Wunsch.
+2. Registriere eine Anwendung mit einem eindeutigen Namen, etwa `InGameChatOverlay` gefolgt von deinem Kanalnamen. Lass das Wort „Twitch“ weg. Diesen Namen siehst du später bei der Freigabe.
+3. Trage unter **OAuth Redirect URLs** den Wert `http://localhost:3000` ein und klicke auf **Hinzufügen**. Wähle eine passende Kategorie und den Client-Typ **Öffentlich**. Klicke auf **Erstellen**.
+4. Öffne **Verwalten** und kopiere ausschließlich die **Client-ID** in die App. Passwörter, Client Secrets, Gerätecodes und Tokens gehören weder in dieses Feld noch in einen Fehlerbericht.
 
-Die Client-ID kennzeichnet die Anwendung. Zugriff auf deinen Kanal erteilst du selbst im Browser. Der [Gerätecode-Ablauf](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#device-code-grant-flow) benötigt keinen lokalen Server. Für einen späteren Wechsel der Schreibrechte trennst du die Verbindung und verknüpfst dein Konto mit der gewünschten Option neu.
+**Warum localhost?** [Twitch nennt diese Adresse als Beispiel](https://dev.twitch.tv/docs/api/get-started/). `localhost` bezeichnet den jeweiligen Rechner. Bei der [Anmeldung per Gerätecode](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#device-code-grant-flow) fragt die App Twitch direkt nach der Freigabe. Die Weiterleitung bleibt ungenutzt. Du brauchst keinen Server und musst keinen Port freigeben.
+
+</details>
+
+**Wer kann auf mein Konto zugreifen?** Die öffentliche Client-ID kennzeichnet die Registrierung. Sie allein gewährt keinen Zugriff. Auch bei einer gemeinsamen ID erteilt jeder Nutzer seine eigene Freigabe. Twitch ordnet sie dem Konto, der Anwendung und den erlaubten Aktionen zu. [Sperrt Twitch eine Registrierung](https://dev.twitch.tv/docs/authentication/validate-tokens/), können die Live-Funktionen für alle Nutzer dieser ID ausfallen. Die Demo funktioniert weiterhin.
+
+Du kannst deine [Freigabe jederzeit widerrufen](#abmelden). Für einen Wechsel der Schreibrechte trennst du die Verbindung und verknüpfst dein Konto mit der gewünschten Option neu.
 
 ## Im Spiel
 
@@ -90,7 +103,7 @@ Für einen FPS-Vergleich wiederholst du denselben Benchmark im Spiel mit identis
 
 Die Einstellungen und das Eingabefeld fordern unabhängig davon Aufnahmeschutz an. Schlägt das fehl, bleiben die Kontodetails verborgen und die Eingabe gesperrt. Prüfe mit einer kurzen OBS-Testaufnahme dein Bild **und** den Ton. Browser, Systemmenüs, Sprache und andere Töne können im Stream landen. Manche Aufnahmeverfahren, Kameras und Capture-Karten können auch geschützte Inhalte zeigen. Richte das Konto ohne laufende Aufnahme ein.
 
-Unter **Audio** kannst du Hinweise oder eine Windows-Stimme für alle eingehenden Nachrichten oder nur für Erwähnungen und Antworten wählen. Eigene Nachrichten lösen keinen Hinweis aus. Beim Ausblenden des Overlays laufen aktivierte Hinweise weiter. Mit **Strg + Umschalt + F11** schaltest du beides stumm.
+Unter **Audio** kannst du Hinweise oder eine Windows-Stimme für alle eingehenden Nachrichten oder nur für Erwähnungen und Antworten wählen. Die App verwendet die Windows-Standardstimme für Desktop-Anwendungen (SAPI). Die Menüsprache bestimmt den Testsatz und Wörter wie „sagt“. Die Stimme bleibt beim Sprachwechsel gleich. Eigene Nachrichten lösen keinen Hinweis aus. Beim Ausblenden des Overlays laufen aktivierte Hinweise weiter. Mit **Strg + Umschalt + F11** schaltest du beides stumm.
 
 ## Wenn der Chat verschwindet
 
@@ -101,7 +114,10 @@ Unter **Audio** kannst du Hinweise oder eine Windows-Stimme für alle eingehende
 
 ## Abmelden
 
-**Twitch trennen** löscht die lokale Anmeldung und fordert bei Twitch den Widerruf an. Prüfe bei Bedarf die [aktiven Verbindungen](https://www.twitch.tv/settings/connections). Einstellungen, öffentliche Client-ID und die für dein Windows-Konto verschlüsselte Sitzung liegen in `%LOCALAPPDATA%\InGameChatOverlay`. Die App speichert keinen Chatverlauf auf der Festplatte.
+1. **Bei Twitch** kannst du die Freigabe auch ohne die App widerrufen. Öffne [Einstellungen → Verbindungen](https://www.twitch.tv/settings/connections). Suche unter **Andere Verbindungen** den Namen, den du bestätigt hast, und klicke auf **Trennen**. Das kann auch weitere Anmeldungen desselben Kontos für diese App beenden.
+2. **Auf jedem PC** entfernt **Verbindung → Twitch trennen** die lokale Anmeldung und versucht, den Zugangstoken bei Twitch zu widerrufen. Warst du dabei offline, prüfe die Verbindung anschließend bei Twitch.
+
+Das Löschen der EXE allein lässt die Freigabe und lokale Daten bestehen. In `%LOCALAPPDATA%\InGameChatOverlay` liegen die Einstellungen, die öffentliche Client-ID und die für dein Windows-Konto verschlüsselte Sitzung. Programme, die unter demselben Konto laufen, können die Sitzung unter Umständen entschlüsseln. Die App speichert keinen Chatverlauf auf der Festplatte.
 
 ## Nutzung
 
