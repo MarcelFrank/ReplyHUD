@@ -1,6 +1,6 @@
 # Security and privacy
 
-In-Game Chat Overlay is an independent Windows client for the broadcaster’s own channel. It uses [Twitch’s official APIs](https://dev.twitch.tv/docs/chat/). The source code is private. Twitch registration and the consent screen provide no security certification of the Windows download. Check the file before you open it.
+ReplyHUD is an independent Windows client for the broadcaster’s own channel. It uses [Twitch’s official APIs](https://dev.twitch.tv/docs/chat/). The source code is private. Twitch registration and the consent screen provide no security certification of the Windows download. Check the file before you open it.
 
 [Account access](#what-you-authorize) · [Network connections](#network-destinations) · [Local data](#local-data) · [Recording](#capture-and-audio) · [Revoke access](#removing-access)
 
@@ -18,7 +18,7 @@ Keep OAuth codes, activation links, real chat messages, tokens, profile files an
 
 ## What you authorize
 
-**Who can access my account?** You authorize the desktop app on Twitch. The [public client ID](https://dev.twitch.tv/docs/authentication/register-app/) identifies an application registration. Anyone can read or copy it. Possessing the ID grants no account access and cannot prove which EXE you downloaded. A copy with a built-in ID skips the registration form. Each person still grants their own permissions.
+**Who can access my account?** You authorize the desktop app on Twitch. Both downloads use the same [public client ID](https://dev.twitch.tv/docs/authentication/register-app/). Anyone can read or copy it. Possessing the ID grants no account access and cannot prove which EXE you downloaded. Each person grants their own permissions. Expect **ReplyHUD** on the consent page unless you deliberately use your own registration. In that case, verify your own application name.
 
 **Who receives my sign-in?** You sign in on Twitch. After approval, Twitch returns tokens directly to the app on your PC. It uses them to make authenticated requests to Twitch and [encrypts the saved session](#local-data) for your Windows account. The publisher receives no tokens or chat feed from the app. The publisher’s PC can be offline.
 
@@ -51,7 +51,7 @@ The composer sends only on an explicit Enter or Send action. Its selected parent
 | `api.twitch.tv/helix` over HTTPS | Authenticated subscriptions, account-specific stream information and optional chat sends. A send contains the broadcaster and sender IDs, text and optional parent message ID. |
 | `eventsub.wss.twitch.tv` over WSS | Receive messages, moderation events and session signals. Server handovers accept secure WebSocket addresses under `.twitch.tv` on the default port. |
 | `static-cdn.jtvnw.net` over HTTPS | Optional static emote images, fetched by ID without an authorization header. Disable **Emotes** to keep text only. |
-| `api.github.com` over HTTPS | Only **About → Check for updates** requests the latest public release for `MarcelFrank/InGameChatOverlay`. A separate client sends a fixed app name without Twitch credentials, the installed version, account ID, chat or telemetry. GitHub receives normal network information such as your IP address. |
+| `api.github.com` over HTTPS | Only **About → Check for updates** requests the latest public release for `MarcelFrank/ReplyHUD`. A separate client sends a fixed app name without Twitch credentials, the installed version, account ID, chat or telemetry. GitHub receives normal network information such as your IP address. |
 | Default browser | Explicit clicks can open the Twitch registration console, the fixed activation page or the fixed GitHub releases page. Browser history and privacy settings apply. |
 
 There is no project backend, analytics service, local listener, background update poll or automatic upload. The [GitHub release lookup](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) follows no redirects and accepts only stable three-part version numbers. The app ignores links and files in the server response. Downloads and installations are manual.

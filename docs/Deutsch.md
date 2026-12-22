@@ -1,4 +1,4 @@
-# In-Game Chat Overlay auf Deutsch
+# ReplyHUD – In-Game Chat Overlay auf Deutsch
 
 Die Windows-App zeigt den Chat deines eigenen Twitch-Kanals und die Zuschauerzahl in einem verschiebbaren Fenster. Die erste Position ist oben rechts. Während du spielst, gelangen Mausklicks durch das Overlay zum Spiel.
 
@@ -8,18 +8,18 @@ Die Windows-App zeigt den Chat deines eigenen Twitch-Kanals und die Zuschauerzah
 
 Verwende eine aktuelle Windows-Version. Für die private Anzeige, die Anmeldung und das Antwortfenster muss Windows [Fenster von Aufnahmen ausnehmen](https://learn.microsoft.com/de-de/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity) können. Diese Funktion gibt es ab Windows 10 Version 2004.
 
-1. Lade [InGameChatOverlay.exe](https://github.com/MarcelFrank/InGameChatOverlay/releases/download/v0.2.1/InGameChatOverlay.exe) für Windows x64 herunter. Die Datei enthält die .NET-Laufzeit. Du brauchst nur diese eine Datei.
+1. Lade [ReplyHUD.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/ReplyHUD.exe) für Windows x64 herunter. Die Datei enthält die .NET-Laufzeit. Du brauchst nur diese eine Datei.
 2. Öffne die geprüfte EXE. Wähle unten links **English → Deutsch**. Die App speichert die Sprache.
 3. Klicke auf **Overlay anzeigen**. Ohne Anmeldung sind die Nachrichten und die 128 Zuschauer Beispiele. Über **Testnachricht** kannst du Ton und Darstellung ausprobieren.
 4. Wähle im Spiel **Randloses Vollbild** oder **Fenster** und in der App das passende Profil. Unter **Positionieren** kannst du den Rahmen verschieben und die Größe an beiden unteren Ecken ändern. **Fertig** gibt die Maus wieder für das Spiel frei.
 5. Unter **Steuerung → Tastenkürzel für Chatantworten** ist anfangs kein Kürzel belegt. Klicke auf **Nicht belegt · Wählen** und drücke die gewünschte Kombination. Oder wähle **Strg + F6 verwenden**. Bei sichtbarem Overlay kannst du damit die Eingabe ausprobieren. Deine Demoantwort bleibt lokal.
 
-Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/InGameChatOverlay/releases/download/v0.2.1/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. Du brauchst weder Administratorrechte noch eine Ausnahme im Virenschutz.
+Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. Du brauchst weder Administratorrechte noch eine Ausnahme im Virenschutz.
 
 <details>
 <summary>Kleinere Datei für Rechner mit installierter .NET-Laufzeit</summary>
 
-Wenn bereits die [x64 Desktop Runtime für .NET 10](https://dotnet.microsoft.com/de-de/download/dotnet/10.0) installiert ist, kannst du [InGameChatOverlay-Slim.exe](https://github.com/MarcelFrank/InGameChatOverlay/releases/download/v0.2.1/InGameChatOverlay-Slim.exe) verwenden. Beide Ausgaben haben dieselben Funktionen und nutzen dieselben Einstellungen. Die automatisch erzeugten Quellarchive bei GitHub enthalten nur die öffentliche Dokumentation.
+Wenn bereits die [x64 Desktop Runtime für .NET 10](https://dotnet.microsoft.com/de-de/download/dotnet/10.0) installiert ist, kannst du [ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/ReplyHUD-Slim.exe) verwenden. Beide Ausgaben haben dieselben Funktionen und nutzen dieselben Einstellungen. Die automatisch erzeugten Quellarchive bei GitHub enthalten nur die öffentliche Dokumentation.
 
 </details>
 
@@ -36,17 +36,17 @@ Unter **Über** findest du die installierte Version, die Architektur, WPF, die v
 
 **Du entscheidest, was die App darf.** Die App nutzt die [offiziellen Twitch-Schnittstellen](https://dev.twitch.tv/docs/chat/). Du meldest dich direkt bei Twitch an. Dein PC ruft Chat und Zuschauerzahl selbst ab. Der Herausgeber betreibt keinen Anmeldeserver und erhält von der App weder deine Zugangstokens noch eine Kopie deines Chats. Die Registrierung bei Twitch ist kein Prüfsiegel für die EXE.
 
-1. Stoppe Stream und Aufnahme. Wähle **Konto verbinden**. Fragt die App nach einer Client-ID, öffne die einmalige Einrichtung unten. Bei einer voreingestellten ID entfällt dieser Schritt.
+1. Stoppe Stream und Aufnahme. Wähle **Konto verbinden**. Beide Downloads enthalten die öffentliche Client-ID von ReplyHUD. Du brauchst keine eigene Entwicklerregistrierung.
 2. Zum Mitlesen reicht die Vorgabe `user:read:chat`. Für die [Zuschauerzahl](https://dev.twitch.tv/docs/api/reference/streams#get-streams) ist keine weitere Freigabe nötig. Nur wenn du **Schreiben per Tastenkürzel erlauben** aktivierst, fragt die App zusätzlich `user:write:chat` an. Damit kann sie in deinem Namen öffentlich schreiben.
-3. Klicke auf **Mit Twitch verbinden**. Öffne [twitch.tv/activate](https://www.twitch.tv/activate) möglichst auf deinem Handy. Klicke in der App auf **15 s anzeigen**. Gib nur den Code aus deiner eigenen App auf Twitch ein. Prüfe vor dem Bestätigen Konto, App-Namen und Rechte. Gib den Code niemals weiter.
+3. Klicke auf **Mit Twitch verbinden**. Öffne [twitch.tv/activate](https://www.twitch.tv/activate) möglichst auf deinem Handy. Klicke in der App auf **15 s anzeigen**. Gib nur den Code aus deiner eigenen App auf Twitch ein. Prüfe vor dem Bestätigen, ob Twitch **ReplyHUD**, dein Konto und die gewählten Rechte anzeigt. Gib den Code niemals weiter.
 
 <details>
-<summary>Einmalige Einrichtung, falls die App nach einer Client-ID fragt</summary>
+<summary>Erweitert · eigene Client-ID verwenden</summary>
 
-Im kompakten Fenster wechselst du von **Einmalige Einrichtung** zu **Dein Konto verknüpfen**.
+Eine eigene Client-ID aus einer früheren Version bleibt erhalten. Um die Registrierung zu wechseln, trenne zuerst die Verbindung. Wähle **Erweitert** für eine eigene ID oder **Erweitert → ReplyHUD verwenden** für die mitgelieferte ID. Nach der erfolgreichen Verknüpfung speichert die App die neue Auswahl.
 
 1. Melde dich auf der [Twitch-Entwicklerseite](https://dev.twitch.tv/console/apps) an. Bestätige deine E-Mail-Adresse und aktiviere die Zwei-Faktor-Anmeldung, falls das noch fehlt.
-2. Registriere eine Anwendung mit einem eindeutigen Namen, etwa `InGameChatOverlay` gefolgt von deinem Kanalnamen. Lass das Wort „Twitch“ weg. Diesen Namen siehst du später bei der Freigabe.
+2. Registriere eine Anwendung mit einem eindeutigen Namen, etwa `ReplyHUD` gefolgt von deinem Kanalnamen. Lass das Wort „Twitch“ weg. Diesen Namen siehst du später bei der Freigabe.
 3. Trage unter **OAuth Redirect URLs** den Wert `http://localhost:3000` ein und klicke auf **Hinzufügen**. Wähle eine passende Kategorie und den Client-Typ **Öffentlich**. Klicke auf **Erstellen**.
 4. Öffne **Verwalten** und kopiere ausschließlich die **Client-ID** in die App. Passwörter, Client Secrets, Gerätecodes und Tokens gehören weder in dieses Feld noch in einen Fehlerbericht.
 
@@ -100,6 +100,8 @@ Für einen FPS-Vergleich wiederholst du denselben Benchmark im Spiel mit identis
 ## Wenn du streamst
 
 **Private Anzeige ist anfangs aktiv.** Windows soll das Chatfenster in kompatiblen Aufnahmen ausblenden. Erst wenn du den Schalter unter **Steuerung** ausschaltest und **Aufnahme erlauben** bestätigst, gibst du Chat und Zuschauerzahl für Aufnahmen frei. Die App speichert diese Wahl.
+
+**Das Einstellungsfenster fehlt im Screenshot?** Das ist bei kompatiblen Aufnahmeprogrammen beabsichtigt. Für einen Fehlerbericht reichen meist die App-Version, der Name der Seite und der Wortlaut der Meldung. Lass Anmeldecodes und Kontodaten weg.
 
 Die Einstellungen und das Eingabefeld fordern unabhängig davon Aufnahmeschutz an. Schlägt das fehl, bleiben die Kontodetails verborgen und die Eingabe gesperrt. Prüfe mit einer kurzen OBS-Testaufnahme dein Bild **und** den Ton. Browser, Systemmenüs, Sprache und andere Töne können im Stream landen. Manche Aufnahmeverfahren, Kameras und Capture-Karten können auch geschützte Inhalte zeigen. Richte das Konto ohne laufende Aufnahme ein.
 

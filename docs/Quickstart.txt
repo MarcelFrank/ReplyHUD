@@ -1,11 +1,11 @@
-In-Game Chat Overlay
+ReplyHUD – In-Game Chat Overlay
 Twitch chat & viewer count for Windows
 
 Use Windows 11 or a compatible Windows 10 desktop. Private display,
 account linking and replies need Windows capture exclusion, available
 since Windows 10 version 2004. Check a short recording before streaming.
 
-InGameChatOverlay.exe includes .NET. Only choose InGameChatOverlay-Slim.exe
+ReplyHUD.exe includes .NET. Only choose ReplyHUD-Slim.exe
 if you have the x64 .NET 10 Desktop Runtime. You only need one file.
 This build is unsigned. Check the origin and verify the download before
 running it. Keep Windows security protections enabled.
@@ -24,14 +24,14 @@ First run
 4. To practice replying, go to Controls and select Not set · Assign.
    Press your preferred keys or select Use Ctrl + F6. The reply key
    starts unassigned. Demo messages stay on this PC.
-5. Stop capture. Select Link account. The setup page guides you through
-   registration if your build needs a public ID. In compact mode, switch
-   from One-time setup to Link your account. Choose a unique name
-   without the word Twitch, http://localhost:3000 and the Public client
-   type. Only paste your client ID into the app. No local server runs.
-6. Choose read-only access or allow writing before connecting. On your
-   phone open https://www.twitch.tv/activate. Click Show for 15 s in
-   the app. Enter the code on Twitch, check the permissions and approve.
+5. Stop streaming and recording. Select Link account. Both downloads
+   include the public ReplyHUD client ID. No developer setup is needed.
+   Leave writing off for read-only access or enable it to post.
+6. Select Connect to Twitch. On your phone open
+   https://www.twitch.tv/activate. Click Show for 15 s in the app.
+   Enter your own code. Check the ReplyHUD name, account and permissions
+   on Twitch before approving. If you have configured a custom client ID
+   in Advanced, check your own registered name instead.
    Keep the code and browser off stream. Never paste passwords, secrets
    or tokens into the app.
    Chat and the viewer count belong to the account that you authorize.
@@ -53,7 +53,7 @@ About shows the app version, process architecture, WPF and .NET runtime.
 Changelog and License work offline. Use Save .NET notices on the License
 tab to export the runtime notices. Check for updates contacts GitHub on
 request. Installation is always manual. Find Windows builds
-at https://github.com/MarcelFrank/InGameChatOverlay/releases.
+at https://github.com/MarcelFrank/ReplyHUD/releases.
 The app is free to use on monetized streams. Share the official link.
 Reselling or re-uploading the software is not permitted.
 
@@ -110,7 +110,8 @@ Deutsch
 
 Unten links kannst du von English auf Deutsch wechseln. Mit „Overlay
 anzeigen“ kannst du die Demo ohne Anmeldung ausprobieren. „Konto verbinden“
-führt dich durch die Einrichtung. Bestätige die Freigabe nur auf Twitch.
+führt dich zur Anmeldung. Die App bringt die Client-ID mit. Bestätige
+die Freigabe für ReplyHUD nur auf Twitch. Gib deinen Code nie weiter.
 Unter „Steuerung“ belegst du das Antwortkürzel. Es ist anfangs frei.
 Zum Schreiben braucht die App deine zusätzliche Freigabe auf Twitch.
 Tab wählt die Nachricht zum Antworten, Enter sendet öffentlich und Esc

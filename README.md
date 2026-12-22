@@ -1,16 +1,16 @@
-# ![In-Game Chat Overlay for Windows with sample Twitch messages and 128 simulated viewers](docs/Showcase.jpg)
+# ![ReplyHUD – In-Game Chat Overlay for Windows with sample Twitch messages and 128 simulated viewers](docs/Showcase.jpg)
 
-Read your Twitch chat and see how many people are watching on the same screen you play on. Press your shortcut to reply. As soon as you hit **Enter**, the app asks Windows to return focus to your game, even while Twitch is still processing the message.
+**ReplyHUD** shows Twitch chat and your viewer count on the screen you play on. Press your shortcut to reply. As soon as you hit **Enter**, the app asks Windows to return focus to your game, even while Twitch is still processing the message.
 
-[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/InGameChatOverlay/releases/download/v0.2.1/InGameChatOverlay.exe)
+[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/ReplyHUD.exe)
 
-**Windows x64** · **v0.2.1 preview** · **Free for monetized streams** · **No installer**
+**Windows x64** · **v0.3.0 preview** · **Free for monetized streams** · **No installer**
 
 [How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Private display](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
 
 ## Download
 
-The main download includes .NET. Save **InGameChatOverlay.exe** in a folder you want to keep. You only need one executable. Try the demo before linking an account.
+The main download includes .NET. Save **ReplyHUD.exe** in a folder you want to keep. You only need one executable. Try the demo before linking an account.
 
 > [!IMPORTANT]
 > Both downloads are **unsigned**. Windows may show **Unknown publisher** or a [SmartScreen warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). Check the origin and version. Keep security protections enabled and leave the file closed if you are unsure. The app needs no administrator privileges, drivers or antivirus exceptions.
@@ -18,18 +18,18 @@ The main download includes .NET. Save **InGameChatOverlay.exe** in a folder you 
 <details>
 <summary>Other downloads and SHA-256 verification</summary>
 
-Already have the [x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)? [Download InGameChatOverlay-Slim.exe](https://github.com/MarcelFrank/InGameChatOverlay/releases/download/v0.2.1/InGameChatOverlay-Slim.exe) for the same features in a smaller file. Both versions use the same local settings. Quit any running copy before switching.
+Already have the [x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)? [Download ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/ReplyHUD-Slim.exe) for the same features in a smaller file. Both versions use the same local settings. Quit any running copy before switching.
 
-Check the full SHA-256 value for your exact filename against [SHA256SUMS.txt](https://github.com/MarcelFrank/InGameChatOverlay/releases/download/v0.2.1/SHA256SUMS.txt). Run the matching line in PowerShell in your download folder.
+Check the full SHA-256 value for your exact filename against [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/SHA256SUMS.txt). Run the matching line in PowerShell in your download folder.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\InGameChatOverlay.exe
-Get-FileHash -Algorithm SHA256 .\InGameChatOverlay-Slim.exe
+Get-FileHash -Algorithm SHA256 .\ReplyHUD.exe
+Get-FileHash -Algorithm SHA256 .\ReplyHUD-Slim.exe
 ```
 
 A matching hash confirms that the bytes match the reference. It cannot verify the publisher. Someone who can replace both downloads and hashes could make them agree.
 
-[All releases](https://github.com/MarcelFrank/InGameChatOverlay/releases) · [Plain-text quick start](docs/Quickstart.txt) · [Security and privacy](SECURITY.md)
+[All releases](https://github.com/MarcelFrank/ReplyHUD/releases) · [Plain-text quick start](docs/Quickstart.txt) · [Security and privacy](SECURITY.md)
 
 </details>
 
@@ -55,16 +55,16 @@ Use Windows 11 or a compatible Windows 10 desktop. Private display, account link
 
 **Read-only by default.** Your PC connects directly to [Twitch’s official APIs](https://dev.twitch.tv/docs/chat/). You sign in on Twitch. The publisher runs no login server and receives neither your tokens nor a copy of your chat. Twitch registration does not certify the EXE or imply endorsement.
 
-1. Stop streaming and recording. Select **Link account**. If the app asks for a client ID, follow the one-time setup below. A preconfigured copy skips that step.
+1. Stop streaming and recording. Select **Link account**. Both downloads include the public ReplyHUD client ID. You can skip the developer console.
 2. Leave writing off to read chat and see your viewer count. To reply, enable **Allow chat replies with a hotkey**. Select **Connect to Twitch**.
-3. Open [twitch.tv/activate](https://www.twitch.tv/activate) on your phone. Click **Show for 15 s** in the overlay settings. Enter only the code from your own app, never one sent by someone else. Check the Twitch account, app name and permissions before approving.
+3. Open [twitch.tv/activate](https://www.twitch.tv/activate) on your phone. Click **Show for 15 s** in the overlay settings. Enter only the code from your own app. Check that Twitch shows **ReplyHUD**, your account and the permissions you chose before approving.
 
 <details>
-<summary>One-time setup if the app asks for a client ID</summary>
+<summary>Advanced · using your own client ID</summary>
 
-The public client ID identifies a [registered application](https://dev.twitch.tv/docs/authentication/register-app/). Everyone using the same ID still approves access separately. In a compact window, choose **One-time setup** for the guide, then **Link your account**.
+The public client ID identifies a [registered application](https://dev.twitch.tv/docs/authentication/register-app/). Everyone using the same ID still approves access separately. ReplyHUD remembers a custom ID from an earlier version. To switch, disconnect first. Choose **Advanced** to enter a different ID or **Advanced → Use ReplyHUD** to return to the built-in registration. Link again to save your choice.
 
-1. Open the [Twitch developer console](https://dev.twitch.tv/console/apps) with a verified email and two-factor authentication. Pick a unique name such as `InGameChatOverlay` followed by your channel name. You will see this name when you authorize access.
+1. Open the [Twitch developer console](https://dev.twitch.tv/console/apps) with a verified email and two-factor authentication. Pick a unique name such as `ReplyHUD` followed by your channel name. You will see this name when you authorize access.
 2. Under **OAuth Redirect URLs**, enter `http://localhost:3000` and click **Add**. Choose a suitable category, select **Public** and click **Create**.
 3. Open **Manage** and copy only the **client ID** into the app. Keep passwords, client secrets and tokens out of the setup form.
 
@@ -75,7 +75,7 @@ Twitch uses [this example URL](https://dev.twitch.tv/docs/api/get-started/) duri
 <details>
 <summary>See the first-run guide with chat writing switched off</summary>
 
-![Connection setup with registration instructions, a blank public client ID and read-only access](docs/Setup.png)
+![ReplyHUD account linking with read-only access and the Connect to Twitch button](docs/Setup.png)
 
 </details>
 
@@ -130,6 +130,7 @@ Twitch pushes chat over a WebSocket. The chat timer stops when the inbox is empt
 ## Streaming and privacy
 
 - **Private display is on by default.** To share the overlay, switch it off under **Controls** and confirm **Allow capture**. Settings and the draft window request separate protection even when the overlay is public.
+- A blank or missing settings window in a screenshot is expected with compatible capture tools. For help, describe the page, app version and error in words. Keep codes and account details private.
 - Check the OBS preview **and a short recording** with the exact scene you will use. Windows capture exclusion is best effort. Browsers, tray menus, unsupported capture tools, cameras, capture cards and audio can still reveal information.
 - **Audio** can play a tone or read messages aloud. Both start off. Speech uses the default Windows desktop voice (SAPI). Changing the interface language changes the test phrase and words like “says” while keeping the same voice. Hiding the overlay keeps alerts active. Mute stops them.
 - Settings and the public client ID live under `%LOCALAPPDATA%\InGameChatOverlay`. Windows DPAPI protects the session for your Windows user. The app keeps no chat history on disk and sends no analytics. See [data flows and account removal](SECURITY.md).
@@ -147,11 +148,11 @@ The app draws a separate Windows window. It does not inject code into a game or 
 
 ## About
 
-This repository provides [Windows releases](https://github.com/MarcelFrank/InGameChatOverlay/releases), user guides and issue tracking. The application source is private. GitHub’s automatic **Source code** archives contain the documentation repository only.
+This repository provides [Windows releases](https://github.com/MarcelFrank/ReplyHUD/releases), user guides and issue tracking. The application source is private. GitHub’s automatic **Source code** archives contain the documentation repository only.
 
 Built in C# with .NET 10 and WPF. [Twitch EventSub](https://dev.twitch.tv/docs/chat/) delivers chat messages. The Helix API supplies the viewer count and accepts optional replies. A single Windows overlay draws chat and viewers without an embedded browser or separate widget URL.
 
-**About** shows the installed version, runtime and architecture. **Changelog** and **License** work offline. Select **Check for updates** to contact GitHub for the latest stable version. Nothing is downloaded or installed automatically. If a release is found, the **Open releases** button opens the project’s fixed [GitHub address](https://github.com/MarcelFrank/InGameChatOverlay/releases). Quit the running copy before opening another version.
+**About** shows the installed version, runtime and architecture. **Changelog** and **License** work offline. Select **Check for updates** to contact GitHub for the latest stable version. Nothing is downloaded or installed automatically. If a release is found, the **Open releases** button opens the project’s fixed [GitHub address](https://github.com/MarcelFrank/ReplyHUD/releases). Quit the running copy before opening another version.
 
 <details>
 <summary>See About and the update controls</summary>

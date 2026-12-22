@@ -1,6 +1,13 @@
 # Changelog
 
-The [Releases page](https://github.com/MarcelFrank/InGameChatOverlay/releases) lists public Windows downloads. Earlier development versions are included here for context.
+The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
+
+## 0.3.0
+
+- In-Game Chat Overlay is now **ReplyHUD**. Both Windows downloads keep your saved language, layout, hotkeys and existing account link.
+- Link your channel with **Connect to Twitch** and a device code. Both downloads include the public ReplyHUD client ID. Each user approves their own access on Twitch. Writing stays off by default.
+- **Advanced** lets you use your own client ID or return to the built-in registration. Connection errors leave the normal sign-in screen available.
+- The manual update check and release links now point to `MarcelFrank/ReplyHUD`.
 
 ## 0.2.1
 
