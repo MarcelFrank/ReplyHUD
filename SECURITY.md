@@ -60,14 +60,14 @@ There is no project backend, analytics service, local listener, background updat
 
 - `%LOCALAPPDATA%\InGameChatOverlay\settings.json` contains preferences, language and the public client ID in plain text.
 - `%LOCALAPPDATA%\InGameChatOverlay\session.dat` contains the token pair and the write preference protected with [Windows DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) for the current Windows user. Software running as that user can potentially decrypt it. The app encrypts the session before writing its temporary file.
-- The app keeps recent messages, drafts and the emote cache in memory. It never writes a chat history or opens links from chat. Speech passes text to the installed Windows SAPI voice. Check the privacy policy of any third-party voice you install.
+- The app keeps recent messages, drafts and the emote cache in memory. It never writes a chat history or opens links from chat. Speech passes plain text to the Windows voice you select. ReplyHUD lists installed SAPI and Windows OneCore voices and stores your voice selection locally. Check the privacy policy of any third-party voice you install.
 - Shortcuts use [Windows hotkey registration](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerhotkey). A reply shortcut is optional and starts unset. The assignment button listens only while focused. Only the focused message box accepts typed chat. No game memory access, global keyboard logging or simulated game input is used. Focus restoration checks window ownership and respects a switch to another application.
 
 ## Capture and audio
 
-**Private display** starts enabled. Windows 10 version 2004 or later is required for [capture exclusion](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity). When the setting is on, a rejected request hides the overlay. Missing or unreadable preferences with an existing sign-in start hidden with private display selected. Review the setting before showing the overlay.
+**Hide overlay from screen capture** starts enabled in **Controls → Capture & startup**. Windows 10 version 2004 or later is required for [capture exclusion](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity). When the setting is on, a rejected request hides the overlay. Missing or unreadable preferences with an existing sign-in start hidden with capture protection enabled. Review the setting before showing the overlay.
 
-- The only control that allows capture of the overlay is the explicit **Allow capture** confirmation under **Controls**. This choice is saved. Turn private display back on before your next private session.
+- The only control that allows capture of the overlay is the explicit **Allow capture** confirmation under **Controls**. This choice is saved. Turn protection back on before your next private session.
 - Settings and the draft window request protection independently, including while the overlay is public. If protection is unavailable, the settings page hides account details and uses sample chat. The reply window refuses to open or closes.
 - A successful Windows response means that the operating system accepted a request. Capture cards, cameras and incompatible capture methods can still reveal pixels. Other windows, tray menus, browsers, clipboard history, system sounds, speech and the game itself can also appear in a recording. Anyone with access to your desktop session may still see or interact with the app.
 

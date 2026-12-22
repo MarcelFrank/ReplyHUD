@@ -2,6 +2,13 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.3.1
+
+- Set different volumes for alerts and speech. Pick an installed Windows voice and test it separately. Existing profiles keep their previous level for both outputs.
+- During bursts, a ping no longer blocks a simultaneous spoken mention. New chat lines no longer cut off an active sentence or build up in a queue.
+- Choose where the overlay can go and see when to change fullscreen settings in the game. Viewer count, timestamps and emotes now sit beside their switches.
+- Find capture and startup options, quick reply and the other shortcuts on separate pages. Right-click the tray icon to see current shortcuts and their availability.
+
 ## 0.3.0
 
 - In-Game Chat Overlay is now **ReplyHUD**. Both Windows downloads keep your saved language, layout, hotkeys and existing account link.

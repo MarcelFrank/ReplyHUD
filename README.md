@@ -2,11 +2,11 @@
 
 **ReplyHUD** shows Twitch chat and your viewer count on the screen you play on. Press your shortcut to reply. As soon as you hit **Enter**, the app asks Windows to return focus to your game, even while Twitch is still processing the message.
 
-[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/ReplyHUD.exe)
+[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/ReplyHUD.exe)
 
-**Windows x64** · **v0.3.0 preview** · **Free for monetized streams** · **No installer**
+**Windows x64** · **v0.3.1 preview** · **Free for monetized streams** · **No installer**
 
-[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Private display](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
+[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Capture protection](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
 
 ## Download
 
@@ -18,9 +18,9 @@ The main download includes .NET. Save **ReplyHUD.exe** in a folder you want to k
 <details>
 <summary>Other downloads and SHA-256 verification</summary>
 
-Already have the [x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)? [Download ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/ReplyHUD-Slim.exe) for the same features in a smaller file. Both versions use the same local settings. Quit any running copy before switching.
+Already have the [x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)? [Download ReplyHUD-Slim.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/ReplyHUD-Slim.exe) for the same features in a smaller file. Both versions use the same local settings. Quit any running copy before switching.
 
-Check the full SHA-256 value for your exact filename against [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.0/SHA256SUMS.txt). Run the matching line in PowerShell in your download folder.
+Check the full SHA-256 value for your exact filename against [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.1/SHA256SUMS.txt). Run the matching line in PowerShell in your download folder.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ReplyHUD.exe
@@ -37,17 +37,21 @@ A matching hash confirms that the bytes match the reference. It cannot verify th
 
 1. Open your downloaded EXE. The app starts in English. Choose Deutsch, Español, Français or Italiano at the bottom left.
 2. Select **Show overlay**. The first run uses sample messages and 128 simulated viewers. Use **Test message** to try alerts.
-3. Choose **Window** or **Borderless fullscreen** to match your game. Select **Position**, drag the frame from the top right and resize it from either bottom corner. Click **Done** to let clicks pass through to your game. Each mode remembers its display, position and size.
-4. Open **Controls → Chat reply shortcut**. Click **Not set · Assign** and press your preferred keys, or click **Use Ctrl + F6**. Try a reply in the demo. It stays on this PC.
+3. Choose **Avoid taskbar** or **Full display** to set where the overlay can go. This leaves your game settings alone. Select **Position**, drag the frame from the top right and resize it from either bottom corner. Click **Done** to let clicks pass through to your game. Each area remembers its display, position and size.
+4. Open **Controls → Quick reply**. Click **Assign shortcut** and press your preferred keys, or click **Use Ctrl + F6**. Try a reply in the demo. It stays on this PC.
 
-Use Windows 11 or a compatible Windows 10 desktop. Private display, account linking and the reply box require Windows 10 version 2004 or later and working [Windows capture exclusion](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity). Exclusive fullscreen can hide the overlay.
+Use Windows 11 or a compatible Windows 10 desktop. Capture protection, account linking and the reply box require Windows 10 version 2004 or later and working [Windows capture exclusion](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity). If exclusive fullscreen hides chat, select borderless fullscreen or windowed mode in the game.
 
 <details>
 <summary>See the overlay settings and shortcut controls</summary>
 
 ![Settings window with the display selector, preview and adjustable appearance](docs/Overlay.png)
 
-![Controls with private display on and the reply key unassigned](docs/Controls.png)
+![Capture protection and startup options](docs/Controls.png)
+
+![Quick reply with the shortcut unassigned](docs/QuickReply.png)
+
+![Overlay shortcut groups](docs/Shortcuts.png)
 
 </details>
 
@@ -103,7 +107,7 @@ The reply key starts **unassigned**. With the overlay visible, press the key you
 If a selected message is removed, explicitly pick a different target or switch back to a new message. The input temporarily takes keyboard focus. It requests focus for the original game window before contacting Twitch. [Windows](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setforegroundwindow) can deny the change and a game may pause. If delivery is uncertain, check chat before sending again.
 
 > [!WARNING]
-> Posts and threaded replies are public. In [Shared Chat](https://dev.twitch.tv/docs/api/reference/chat/#send-chat-message), messages sent with a user token reach every participating channel. Private display affects recording only.
+> Posts and threaded replies are public. In [Shared Chat](https://dev.twitch.tv/docs/api/reference/chat/#send-chat-message), messages sent with a user token reach every participating channel. Capture protection affects recording only.
 
 ## Shortcuts
 
@@ -115,11 +119,11 @@ If a selected message is removed, explicitly pick a different target or switch b
 | **F10** | Center and lock the overlay on your primary display |
 | **F11** | Mute or unmute notification sounds and speech |
 
-In **Controls → Other shortcuts**, switch the five shortcuts above to Ctrl + Alt or use the **Global shortcuts** switch to turn all shortcuts off. You choose the reply key separately. By default, hiding the overlay frees that key for other apps. It also stays free while you type a reply and during a read-only session.
+In **Controls → Overlay shortcuts**, switch the five shortcuts above to Ctrl + Alt or use the **Global shortcuts** switch to turn all shortcuts off. You choose the reply key separately. By default, hiding the overlay frees that key for other apps. It also stays free while you type a reply and during a read-only session.
 
 **Ctrl + F6** is a suggestion. The app detects conflicts with other registered Windows hotkeys. In-game bindings and app-specific commands can still overlap. [Excel](https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel) uses Ctrl + F6 to switch between windows. [Path of Exile 2](https://www.poe2wiki.net/wiki/Chat_command) uses **Ctrl + Enter** and **Ctrl + Shift + Enter** for different chats. Test your key in the demo before you go live.
 
-The × button hides settings in the system tray. Open the tray icon or launch the EXE again to return. Use **Quit** in the tray menu to exit. If you have an earlier version running, quit it before starting a new build.
+The × button closes settings and leaves ReplyHUD running. Click its icon by the Windows clock or reopen the EXE to return. Right-click the icon to see the current shortcuts on the right, or choose **Quit**. A paused or unavailable shortcut is marked in the menu. Under **Controls → Capture & startup**, you can hide settings when launching ReplyHUD with a linked account. This leaves Windows startup unchanged. If you have an earlier version running, quit it before starting a new build.
 
 ## Quiet channels and raids
 
@@ -127,12 +131,22 @@ The default overlay shows up to six messages. Each fades after 45 seconds. Set *
 
 Twitch pushes chat over a WebSocket. The chat timer stops when the inbox is empty. The app collects new events for about 95 ms and groups sustained traffic into roughly four updates per second. The viewer count stays visible during quiet periods. With the optional sound set to **All messages**, the default five-second gap helps keep a raid from triggering a string of alerts. Sounds and speech start off.
 
+### Sound and speech
+
+![Matching filters, separate volume sliders and local voice selection](docs/Audio.png)
+
+In **Audio**, select a tone and a Windows voice. Test each at its own volume. Switching the interface language changes the sample sentence and the word “says”. Choose a voice that speaks the language of your chat. Restart ReplyHUD after installing a Windows voice.
+
+- **Mentions only** covers @yourname and replies to your posts. **All messages** also covers the rest of the incoming chat. Your own posts stay silent.
+- Sound and speech use separate timers with the same minimum gap. For example, try a quiet ping for all messages and read only mentions aloud. When four messages arrive in one batch, only the newest match for each filter counts.
+- While the voice is speaking, new lines are skipped. There is no speech backlog. Moderation can stop speech. Muting stops both outputs. Hiding chat leaves audio on.
+
 ## Streaming and privacy
 
-- **Private display is on by default.** To share the overlay, switch it off under **Controls** and confirm **Allow capture**. Settings and the draft window request separate protection even when the overlay is public.
+- **Hide overlay from screen capture** starts on under **Controls → Capture & startup**. [OBS Game Capture](https://obsproject.com/kb/game-capture-source) and [Window Capture](https://obsproject.com/kb/window-capture-sources) usually show only the selected game. Display Capture can include the whole desktop. To share the overlay, turn off the setting and confirm **Allow capture**. Settings and the draft window request separate protection even when the overlay is public.
 - A blank or missing settings window in a screenshot is expected with compatible capture tools. For help, describe the page, app version and error in words. Keep codes and account details private.
 - Check the OBS preview **and a short recording** with the exact scene you will use. Windows capture exclusion is best effort. Browsers, tray menus, unsupported capture tools, cameras, capture cards and audio can still reveal information.
-- **Audio** can play a tone or read messages aloud. Both start off. Speech uses the default Windows desktop voice (SAPI). Changing the interface language changes the test phrase and words like “says” while keeping the same voice. Hiding the overlay keeps alerts active. Mute stops them.
+- OBS Desktop Audio can transmit speech and tones even when the overlay is hidden.
 - Settings and the public client ID live under `%LOCALAPPDATA%\InGameChatOverlay`. Windows DPAPI protects the session for your Windows user. The app keeps no chat history on disk and sends no analytics. See [data flows and account removal](SECURITY.md).
 
 ## If the chat disappears
@@ -140,7 +154,7 @@ Twitch pushes chat over a WebSocket. The chat timer stops when the inbox is empt
 | Symptom | First check |
 | --- | --- |
 | Visible on the desktop only | Switch the game itself to windowed or borderless mode. Exclusive fullscreen can cover desktop windows. |
-| Missing after a monitor change | Press **Ctrl + Shift + F10**. Check **Controls** for a shortcut conflict or a private display warning. |
+| Missing after a monitor change | Press **Ctrl + Shift + F10**. Check **Controls** for a shortcut conflict or a capture protection warning. |
 | No new messages | Check the last signal in **Connection**. Try **Test message** to distinguish display problems from connection problems. Reconnect if needed. |
 | No viewer count | Enable **Viewer count**. A dash means unavailable. **Offline** means the stream is offline. Zero is a live count. |
 

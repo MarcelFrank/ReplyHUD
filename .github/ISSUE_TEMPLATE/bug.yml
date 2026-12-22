@@ -10,7 +10,7 @@ body:
     id: version
     attributes:
       label: Which build are you using?
-      placeholder: 0.3.0 for Windows x64, regular or Slim
+      placeholder: 0.3.1 for Windows x64, regular or Slim
     validations:
       required: true
   - type: input
@@ -45,5 +45,5 @@ body:
       description: |
         Does Test message appear? Does Ctrl + Shift + F10 bring the overlay back?
         Are the signal and viewer check updating on the Connection page?
-        Is private display on? Which capture source do you use?
+        Is capture protection on? Which capture source do you use?
         For reply problems, what is your shortcut and does the demo restore game focus?

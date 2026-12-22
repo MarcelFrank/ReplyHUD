@@ -1,7 +1,7 @@
 ReplyHUD – In-Game Chat Overlay
 Twitch chat & viewer count for Windows
 
-Use Windows 11 or a compatible Windows 10 desktop. Private display,
+Use Windows 11 or a compatible Windows 10 desktop. Capture protection,
 account linking and replies need Windows capture exclusion, available
 since Windows 10 version 2004. Check a short recording before streaming.
 
@@ -16,12 +16,12 @@ First run
    selector at the lower left also offers Deutsch, Español, Français
    and Italiano. The app remembers your choice.
 2. Select Show overlay for a local demo. The 128 viewers are simulated.
-   Choose Window or Borderless fullscreen to match your game. Exclusive
-   fullscreen can cover desktop windows.
+   Choose Avoid taskbar or Full display for overlay placement. In your
+   game, try borderless mode if exclusive fullscreen hides chat.
 3. Select Position to drag the frame and resize it from a bottom corner.
-   Select Done to send clicks through to your game again. Each mode
+   Select Done to send clicks through to your game again. Each area
    saves its own size and position.
-4. To practice replying, go to Controls and select Not set · Assign.
+4. To practice replying, go to Controls, Quick reply, Assign shortcut.
    Press your preferred keys or select Use Ctrl + F6. The reply key
    starts unassigned. Demo messages stay on this PC.
 5. Stop streaming and recording. Select Link account. Both downloads
@@ -45,9 +45,11 @@ Ctrl + Shift + F9    Move or lock the overlay
 Ctrl + Shift + F10   Return to the center of the primary display
 Ctrl + Shift + F11   Mute or unmute sound and speech
 
-To change Ctrl + Shift to Ctrl + Alt, open Controls and Other shortcuts.
+To change Ctrl + Shift to Ctrl + Alt, open Controls and Overlay shortcuts.
 Closing settings with × leaves the app in the system tray. Open its icon
-or start the EXE again to return. Quit from Controls or the tray menu.
+or start the EXE again to return. Right-click the icon to see the current
+shortcuts or quit. Under Controls, Capture & startup, you can hide
+settings when opening ReplyHUD with a linked account.
 
 About shows the app version, process architecture, WPF and .NET runtime.
 Changelog and License work offline. Use Save .NET notices on the License
@@ -79,18 +81,24 @@ In the demo, all messages stay local.
 
 If you stream
 
-Private display starts on. Switching it off and confirming Allow capture
+OBS Display Capture may include all desktop windows. Capturing just the
+game or its window usually omits the overlay. Capture protection starts
+on. Turning it off in Controls and confirming Allow capture
 can expose the chat and viewer count to your audience. The app always
 asks Windows to exclude settings and drafts from compatible captures.
 Verify the exact scene in a local recording. Other windows, the browser,
 desktop audio and speech can still be captured. External capture devices
 and some software can still show protected windows.
+Audio lets you set separate levels for the tone and the Windows voice.
+Mentions include @yourname and replies to you. Choose All messages
+for the rest of the incoming chat too. Your own posts stay silent. A burst produces
+at most one ping and one spoken line, the latest matching each filter.
 Sound can continue when the overlay is hidden. Use F11 with the modifiers
 to mute both sound and speech.
 
 If the overlay disappears
 
-Check Controls for a private display warning. If Windows cannot exclude
+Check Controls for a capture warning. If Windows cannot exclude
 the window, the app keeps it hidden. Missing settings with a saved login
 also hide the window on startup. Review privacy, then show the overlay.
 Check Connection for the most recent chat signal and viewer check.
@@ -112,10 +120,10 @@ Unten links kannst du von English auf Deutsch wechseln. Mit „Overlay
 anzeigen“ kannst du die Demo ohne Anmeldung ausprobieren. „Konto verbinden“
 führt dich zur Anmeldung. Die App bringt die Client-ID mit. Bestätige
 die Freigabe für ReplyHUD nur auf Twitch. Gib deinen Code nie weiter.
-Unter „Steuerung“ belegst du das Antwortkürzel. Es ist anfangs frei.
+Unter „Steuerung“ und „Schnellantwort“ wählst du dein Kürzel.
 Zum Schreiben braucht die App deine zusätzliche Freigabe auf Twitch.
 Tab wählt die Nachricht zum Antworten, Enter sendet öffentlich und Esc
-verwirft den Text. Die private Anzeige ist anfangs aktiv. Prüfe sie
+verwirft den Text. Der Aufnahmeschutz ist anfangs aktiv. Prüfe ihn
 vor dem Stream in einer Testaufnahme. Pausiere die Aufnahme bei der
 Anmeldung. Strg + Umschalt + F10 holt das Fenster zurück.
 Unter „Über“ findest du Version, Änderungen, Lizenz und Update-Suche.
