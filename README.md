@@ -1,16 +1,16 @@
 # ![ReplyHUD – In-Game Chat Overlay for Windows with sample Twitch messages and 128 simulated viewers](docs/Showcase.jpg)
 
-**ReplyHUD** shows Twitch chat and your viewer count on the screen you play on. Press your shortcut to reply. As soon as you hit **Enter**, the app asks Windows to return focus to your game, even while Twitch is still processing the message.
+**ReplyHUD** shows Twitch chat and your viewer count on the screen you play on. Press your shortcut to type or dictate a reply. As soon as you hit **Enter**, the app asks Windows to return focus to your game, even while Twitch is still processing the message.
 
 > **The overlay does not support exclusive fullscreen.** Choose **borderless fullscreen** or **windowed mode** in your game to see chat and the viewer count. **Pings and text-to-speech still work in exclusive fullscreen** when enabled under **Audio**.
 
-[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.4/ReplyHUD.exe)
+[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.4.0/ReplyHUD.exe)
 
-**Windows x64** · **v0.3.4 preview** · **One EXE, about 3 MB** · **Free for monetized streams**
+**Windows x64** · **v0.4.0 preview** · **One EXE, about 3 MB** · **Free for monetized streams**
 
 **Requires [Microsoft .NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).** If ReplyHUD opens, you’re ready. If Windows asks for .NET, choose **.NET Desktop Runtime 10.0.x → Windows → x64** on Microsoft’s page, run the installer and open ReplyHUD again.
 
-[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Audio](#sound-and-speech) · [Profiles](#profiles) · [Capture protection](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
+[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Chat styles](#make-the-chat-yours) · [Quick replies](#reply-from-a-game) · [Dictation](#dictate-a-reply) · [Audio](#sound-and-speech) · [Profiles](#profiles) · [Capture protection](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
 
 ## Download
 
@@ -31,7 +31,7 @@ You can also run [`dotnet --list-runtimes`](https://learn.microsoft.com/en-us/do
 <details>
 <summary>Verify the download with SHA-256</summary>
 
-Compare the entire SHA-256 value with [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.4/SHA256SUMS.txt). Open PowerShell in your download folder and run the following command.
+Compare the entire SHA-256 value with [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.4.0/SHA256SUMS.txt). Open PowerShell in your download folder and run the following command.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ReplyHUD.exe
@@ -62,6 +62,22 @@ Use Windows 11 or a compatible Windows 10 desktop. Capture protection, account l
 ![Quick reply with the shortcut unassigned](docs/QuickReply.png)
 
 ![Overlay shortcut groups](docs/Shortcuts.png)
+
+</details>
+
+## Make the chat yours
+
+Use the **sun or moon beside the language menu** to switch between dark and light mode. The settings, reply box and overlay change together. In **Overlay**, choose a **Chat style**. Try **Classic** for a single panel, **Cards** for individual messages, **Accent** for colored bars or **Console** for compact, fixed-width text. Each works in both modes.
+
+- **Background** adjusts the surface behind the messages. At **0%** the text sits directly over the game. For a solid surface, set both sliders to **100%**.
+- **Entire chat** fades everything together, including usernames, emotes and the viewer count, from **100% to 5%**. The reply box and positioning controls stay readable.
+
+![Four in-game styles on the same demo scene](docs/Styles.png)
+
+<details>
+<summary>See the light interface</summary>
+
+![Light mode with the Cards style and both opacity sliders](docs/Light.png)
 
 </details>
 
@@ -103,7 +119,7 @@ Twitch uses [this example URL](https://dev.twitch.tv/docs/api/get-started/) duri
 
 ## Reply from a game
 
-![The quick reply window with a selected sample parent message](docs/Reply.png)
+![Quick reply with a sample message selected and the microphone shortcut enabled](docs/Reply.png)
 
 The reply key starts **unassigned**. With the overlay visible, press the key you chose in **Controls**. You can also click **Write** in **Connection** after authorizing chat writing.
 
@@ -118,6 +134,29 @@ If a selected message is removed, explicitly pick a different target or switch b
 
 > [!WARNING]
 > Posts and threaded replies are public. In [Shared Chat](https://dev.twitch.tv/docs/api/reference/chat/#send-chat-message), messages sent with a user token reach every participating channel. Capture protection affects recording only.
+
+## Dictate a reply
+
+Try this in the demo before going live. Dictation is **off until you choose a microphone**. It uses a compatible local Microsoft speech recognizer. The language you speak can differ from the interface and the chat.
+
+1. In **Controls → Dictation**, choose a microphone and your spoken language. If there is only one supported language, it is already selected.
+2. Open quick reply with your own shortcut. Use **Tab** first if you want to reply to a particular message.
+3. Press **R** three times in the empty field or click the **microphone**. You can pick another letter or digit, or use the button alone. Clicking the microphone with text already in the field adds speech to the end of that draft.
+4. Speak a short message and pause. Read the result and correct any names or punctuation. **Enter** sends once and requests focus for the game. **Esc** discards the reply. Recognition never posts a message by itself.
+
+The microphone stops after a recognized phrase and a pause, or after 15 seconds at the latest. Click the square to stop early and keep completed phrases. Switching windows cancels the draft. Pings and read-aloud pause while dictating. OBS can still broadcast the microphone. Changing ReplyHUD’s audio volume, mute or capture settings does not mute your mic in OBS.
+
+<details>
+<summary>Setup, microphone access and missing languages</summary>
+
+![Microphone, Windows recognition language and local triple-key gesture](docs/Dictation.png)
+
+- **No microphone?** Connect the device and choose **Refresh list**. Check [Windows microphone access for desktop apps](https://support.microsoft.com/en-us/windows/privacy/turn-on-app-permissions-for-your-microphone-in-windows). A disconnected input will never be replaced with a different microphone automatically.
+- **Missing language?** Check the speech features under [Windows language options](https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows), then refresh. A read-aloud voice or online voice typing alone cannot provide this local recognition. Available desktop recognizers vary by Windows installation. If yours is unavailable, you can still type.
+- **No response to R?** Check the selected key, empty the field and press the key three separate times. Holding it down or pasting text won’t start dictation. The gesture works only inside the reply box.
+- To disable dictation again, choose **Off** in the microphone list. ReplyHUD saves no audio files. Read [how speech and drafts are handled](SECURITY.md#dictation).
+
+</details>
 
 ## Shortcuts
 
@@ -162,11 +201,11 @@ In **Audio**, select a tone and a Windows voice. Test each at its own volume. Sw
 
 ReplyHUD saves changes automatically on this PC. To keep different settings for different games, open **Controls → Profiles**.
 
-1. Choose **Save INI as…** and name the file after the game. It stores both overlay positions and sizes, appearance, sound, voice, shortcuts, language and startup settings.
+1. Choose **Save INI as…** and name the file after the game. It stores both overlay positions and sizes, theme, chat style, both opacity values, sound, voice, shortcuts, language and startup settings.
 2. Select **Load INI…** to review another profile. Check the audio and click the number beside **Overlay shortcuts** to review each binding before choosing **Apply profile**. **Cancel** leaves your current settings in place.
 3. Save a new copy to update a profile. Later changes are saved locally and leave the INI file untouched. A missing voice falls back to the Windows default.
 
-Your Twitch login, client ID, capture protection and master mute stay on the current PC. File dialogs can reveal folder names on stream. Choose files before going live.
+Profiles from 0.3.4 keep your current theme, chat style and entire-chat opacity. Use 0.4.0 or later to open the new profiles. Your Twitch login, client ID, capture protection, master mute and dictation choices stay on this PC. File dialogs can reveal folder names on stream. Choose files before going live.
 
 <details>
 <summary>See the profile controls</summary>

@@ -43,6 +43,13 @@ First run
    Chat and the viewer count belong to the account that you authorize.
    The app checks viewers about every 30 seconds.
 
+Appearance
+
+The sun or moon beside the language picker changes the app and overlay.
+Under Overlay, try Classic, Cards, Accent or Console. Set Background to
+0% for text over the game. Entire chat fades the text, viewer count,
+emotes and background together. Set both to 100% for a solid panel.
+
 Optional shortcuts
 
 All shortcuts start unassigned. In Controls > Overlay shortcuts, choose
@@ -91,6 +98,19 @@ box temporarily takes focus and tries to return it to your game.
 Messages are public. Shared Chat reaches all participating channels.
 In the demo, all messages stay local.
 
+Dictating a reply
+
+Choose a microphone and language in Controls > Dictation. ReplyHUD uses
+local Windows recognition. A text-to-speech voice alone is not enough.
+If a language is missing, check the speech features in Windows language
+options, then refresh the list. You can always type.
+
+Open quick reply and press R three times in the empty box, or click the
+microphone. You can change the key or use the button alone. Speak a short
+phrase and pause. Listening stops after at most 15 seconds. Check the
+words and press Enter to send. Esc discards the draft. No automatic posts.
+Pings and reading pause while listening. OBS can still broadcast your mic.
+
 If you stream
 
 OBS Display Capture may include all desktop windows. Capturing just the
@@ -125,7 +145,8 @@ Local data and permissions
 
 Your settings are saved automatically. Controls > Profiles lets you
 save an INI file for each game and preview it before applying it.
-Your account, client ID, capture protection and master mute stay local.
+Your account, client ID, capture protection, mute and dictation choices
+stay local. Existing profiles from 0.3.4 remain compatible.
 Choose files off stream to avoid showing folder names.
 
 %LOCALAPPDATA%\InGameChatOverlay holds settings and a sign-in encrypted
@@ -162,6 +183,17 @@ Für das Vorlesen schlägt die App Strg + Umschalt + F6 vor.
 Das Sprechtempo ist auf etwa 1,25× eingestellt. Änderungen speichert
 die App automatisch. Unter „Steuerung“ und „Profile“ kannst du deine
 Einstellungen zusätzlich als INI speichern und wieder laden.
+Sonne oder Mond neben der Sprache wechseln das Design von App und Chat.
+Unter „Overlay“ kannst du vier Chat-Stile wählen. „Hintergrund“ regelt
+die Fläche hinter dem Text. „Gesamter Chat“ regelt die gesamte Deckkraft.
+
+Wähle unter „Steuerung → Diktat“ ein Mikrofon und die Diktatsprache.
+Drücke im leeren Antwortfeld dreimal R oder klicke aufs Mikrofon.
+Die Taste lässt sich ändern. Sprich kurz und mach eine Pause. Prüfe den
+Text und sende ihn mit Enter. Esc bricht ab. OBS kann das Mikrofon
+weiter übertragen. Die lokale Erkennung erfordert ein passendes
+Windows-Sprachmodul. Das Diktat stoppt spätestens nach 15 Sekunden.
+
 Unter „Über“ findest du Version, „Was ist neu?“, Lizenz und Update-Suche.
 Die Suche fragt GitHub auf Klick ab. Die App installiert kein Update.
 Die Nutzung ist auch für monetarisierte Streams kostenlos. Verkauf

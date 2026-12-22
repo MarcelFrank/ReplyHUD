@@ -2,6 +2,14 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.4.0
+
+- Type or dictate in the same quick reply box. Choose a microphone and a local Microsoft speech recognizer in **Controls → Dictation**. Press **R** three times in an empty reply or use the microphone button. Change the key or choose the button alone.
+- Review the draft before sending. Pings and read-aloud pause while listening. Dictation never sends automatically and turns off when the reply closes.
+- Select the sun or moon beside the language menu to switch the entire app and overlay between dark and light mode. **Classic**, **Cards**, **Accent** and **Console** affect only the in-game chat.
+- Adjust background opacity from 0% to 100% and the entire chat from 5% to 100%. The editor and reply box remain readable.
+- New game profiles include the theme, style and both opacity values. Existing 0.3.4 profiles still load. Your microphone, dictation language and trigger stay local.
+
 ## 0.3.4
 
 - All global shortcuts start unassigned. Accept a suggestion, record a different combination or remove one action in **Controls**. Upgrading keeps a reply key you chose. The old F7–F11 defaults are now optional.

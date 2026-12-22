@@ -58,11 +58,18 @@ There is no project backend, analytics service, local listener, background updat
 
 ## Local data
 
-- `%LOCALAPPDATA%\InGameChatOverlay\settings.json` contains preferences, language and the public client ID in plain text. Changes are saved automatically.
-- **Controls → Profiles** lets you export a plain-text INI to a location you choose. This includes the selected voice and display identifiers, appearance, shortcuts, audio, language and startup options. It excludes your client ID, account, tokens, capture setting and master mute. Review the audio and shortcuts before applying a profile. The file picker can show private folder names in a recording. Deleting the app leaves exported profiles in place.
+- `%LOCALAPPDATA%\InGameChatOverlay\settings.json` contains preferences, language and the public client ID in plain text. If you configure dictation, this includes your selected Windows input identifier, speech language and trigger. Changes are saved automatically.
+- **Controls → Profiles** lets you export a plain-text INI to a location you choose. This includes the selected voice and display identifiers, appearance, shortcuts, audio, language and startup options. It excludes your client ID, account, tokens, capture setting, master mute and dictation settings. Review the audio and shortcuts before applying a profile. The file picker can show private folder names in a recording. Deleting the app leaves exported profiles in place.
 - `%LOCALAPPDATA%\InGameChatOverlay\session.dat` contains the token pair and the write preference protected with [Windows DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) for the current Windows user. Software running as that user can potentially decrypt it. The app encrypts the session before writing its temporary file.
 - The app keeps recent messages, drafts and the emote cache in memory. It never writes a chat history or opens links from chat. Speech passes plain text to the Windows voice you select. ReplyHUD lists installed SAPI and Windows OneCore voices and stores your voice selection locally. Check the privacy policy of any third-party voice you install.
 - Shortcuts use [Windows hotkey registration](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerhotkey). A reply shortcut is optional and starts unset. The assignment button listens only while focused. Only the focused message box accepts typed chat. No game memory access, global keyboard logging or simulated game input is used. Focus restoration checks window ownership and respects a switch to another application.
+
+## Dictation
+
+- **Off by default.** Choosing a microphone and a local speech language enables the feature. Opening settings or a reply box does not start recording. Only the microphone button or three separate presses of your chosen key in the empty, focused reply box can start a session. Choose **Microphone button only** to disable the gesture.
+- ReplyHUD looks up your chosen input among [Windows audio devices](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ee125450%28v%3Dvs.85%29). It uses the installed Microsoft [desktop dictation engine](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ee125477%28v%3Dvs.85%29) in its own process. If the device or language is missing, type your reply or change the selection. ReplyHUD has no cloud transcription fallback. It does not record audio files or send audio to Twitch, GitHub or the developer.
+- The microphone stops after a recognized phrase and a pause, on stop, when the reply closes or after 15 seconds. Only completed phrases enter the editable draft. **Read the text before sending.** A new Enter press or the send button is required. Twitch receives the confirmed text under the same permissions as a typed reply. The demo stays local.
+- The capture setting covers windows. Muting ReplyHUD stops its own audio output. Neither setting mutes your microphone in OBS, Discord or a game. Check your audio sources before dictating anything private.
 
 ## Capture and audio
 
