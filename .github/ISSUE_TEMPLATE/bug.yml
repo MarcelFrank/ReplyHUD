@@ -1,0 +1,49 @@
+name: Report a bug
+description: Help isolate a display, account, sound or startup problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Try to reproduce the problem in the demo. Remove usernames, real chat text, tokens, profile data, device codes and activation links.
+        For sensitive issues, follow SECURITY.md and request a private reporting channel.
+  - type: input
+    id: version
+    attributes:
+      label: Which build are you using?
+      placeholder: 0.2.1 for Windows x64, regular or Slim
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows, language and display setup
+      placeholder: Windows 11, English, 2560 × 1440 at 125%, two displays, HDR off
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did this happen?
+      options:
+        - Desktop or settings
+        - Windowed game
+        - Borderless fullscreen game
+        - Exclusive fullscreen game
+        - Capture or streaming
+        - Unsure
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this?
+      description: Include the steps, what you expected and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnosis
+    attributes:
+      label: What have you tried?
+      description: |
+        Does Test message appear? Does Ctrl + Shift + F10 bring the overlay back?
+        Are the signal and viewer check updating on the Connection page?
+        Is private display on? Which capture source do you use?
+        For reply problems, what is your shortcut and does the demo restore game focus?

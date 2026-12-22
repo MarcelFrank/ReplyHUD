@@ -1,0 +1,123 @@
+In-Game Chat Overlay
+Twitch chat & viewer count for Windows
+
+Use Windows 11 or a compatible Windows 10 desktop. Private display,
+account linking and replies need Windows capture exclusion, available
+since Windows 10 version 2004. Check a short recording before streaming.
+
+InGameChatOverlay.exe includes .NET. Only choose InGameChatOverlay-Slim.exe
+if you have the x64 .NET 10 Desktop Runtime. You only need one file.
+This build is unsigned. Check the origin and verify the download before
+running it. Keep Windows security protections enabled.
+
+First run
+
+1. Open the downloaded EXE. English is the default. The language
+   selector at the lower left also offers Deutsch, Español, Français
+   and Italiano. The app remembers your choice.
+2. Select Show overlay for a local demo. The 128 viewers are simulated.
+   Choose Window or Borderless fullscreen to match your game. Exclusive
+   fullscreen can cover desktop windows.
+3. Select Position to drag the frame and resize it from a bottom corner.
+   Select Done to send clicks through to your game again. Each mode
+   saves its own size and position.
+4. To practice replying, go to Controls and select Not set · Assign.
+   Press your preferred keys or select Use Ctrl + F6. The reply key
+   starts unassigned. Demo messages stay on this PC.
+5. Stop capture. Select Link account. The setup page guides you through
+   registration if your build needs a public ID. In compact mode, switch
+   from One-time setup to Link your account. Choose a unique name
+   without the word Twitch, http://localhost:3000 and the Public client
+   type. Only paste your client ID into the app. No local server runs.
+6. Choose read-only access or allow writing before connecting. On your
+   phone open https://www.twitch.tv/activate. Click Show for 15 s in
+   the app. Enter the code on Twitch, check the permissions and approve.
+   Keep the code and browser off stream. Never paste passwords, secrets
+   or tokens into the app.
+   Chat and the viewer count belong to the account that you authorize.
+   The app checks viewers about every 30 seconds.
+
+Shortcuts
+
+Ctrl + Shift + F7    Open settings
+Ctrl + Shift + F8    Show or hide the overlay
+Ctrl + Shift + F9    Move or lock the overlay
+Ctrl + Shift + F10   Return to the center of the primary display
+Ctrl + Shift + F11   Mute or unmute sound and speech
+
+To change Ctrl + Shift to Ctrl + Alt, open Controls and Other shortcuts.
+Closing settings with × leaves the app in the system tray. Open its icon
+or start the EXE again to return. Quit from Controls or the tray menu.
+
+About shows the app version, process architecture, WPF and .NET runtime.
+Changelog and License work offline. Use Save .NET notices on the License
+tab to export the runtime notices. Check for updates contacts GitHub on
+request. Installation is always manual. Find Windows builds
+at https://github.com/MarcelFrank/InGameChatOverlay/releases.
+The app is free to use on monetized streams. Share the official link.
+Reselling or re-uploading the software is not permitted.
+
+For a quiet channel, messages fade after 45 seconds. The viewer count
+remains visible. Set Fade after to Never if you want to keep older lines.
+The default limit is six messages. If more people join at once, increase
+Messages and enlarge the overlay to give their messages more room.
+
+Writing in chat
+
+Read-only access is the default. To write, enable the option on Connection
+before linking and approve both permissions on Twitch. If already linked,
+disconnect and reconnect with the option enabled. In Controls, choose
+your own reply shortcut. It is global and may override keys in games or
+other apps. By default, hiding the overlay frees the reply shortcut.
+
+Show the overlay, press your shortcut and type a message.
+Tab cycles through recent reply targets and the new-message option.
+Enter sends once. Esc or switching away discards the draft. The message
+box temporarily takes focus and tries to return it to your game.
+Messages are public. Shared Chat reaches all participating channels.
+In the demo, all messages stay local.
+
+If you stream
+
+Private display starts on. Switching it off and confirming Allow capture
+can expose the chat and viewer count to your audience. The app always
+asks Windows to exclude settings and drafts from compatible captures.
+Verify the exact scene in a local recording. Other windows, the browser,
+desktop audio and speech can still be captured. External capture devices
+and some software can still show protected windows.
+Sound can continue when the overlay is hidden. Use F11 with the modifiers
+to mute both sound and speech.
+
+If the overlay disappears
+
+Check Controls for a private display warning. If Windows cannot exclude
+the window, the app keeps it hidden. Missing settings with a saved login
+also hide the window on startup. Review privacy, then show the overlay.
+Check Connection for the most recent chat signal and viewer check.
+Offline means the stream is offline. A dash means the count is unavailable.
+Use Ctrl + Shift + F10 to recover the window. Try borderless fullscreen.
+
+Local data and permissions
+
+%LOCALAPPDATA%\InGameChatOverlay holds settings and a sign-in encrypted
+for your Windows user. Disconnect Twitch removes the local session and
+tries to revoke the token. Check https://www.twitch.tv/settings/connections
+for remaining grants. The app keeps no chat history on disk.
+
+Independent project. Use at your own risk. See About > License for terms.
+
+Deutsch
+
+Unten links kannst du von English auf Deutsch wechseln. Mit „Overlay
+anzeigen“ kannst du die Demo ohne Anmeldung ausprobieren. „Konto verbinden“
+führt dich durch die Einrichtung. Bestätige die Freigabe nur auf Twitch.
+Unter „Steuerung“ belegst du das Antwortkürzel. Es ist anfangs frei.
+Zum Schreiben braucht die App deine zusätzliche Freigabe auf Twitch.
+Tab wählt die Nachricht zum Antworten, Enter sendet öffentlich und Esc
+verwirft den Text. Die private Anzeige ist anfangs aktiv. Prüfe sie
+vor dem Stream in einer Testaufnahme. Pausiere die Aufnahme bei der
+Anmeldung. Strg + Umschalt + F10 holt das Fenster zurück.
+Unter „Über“ findest du Version, Änderungen, Lizenz und Update-Suche.
+Die Suche fragt GitHub auf Klick ab. Die App installiert kein Update.
+Die Nutzung ist auch für monetarisierte Streams kostenlos. Verkauf
+und erneutes Hochladen der Anwendung sind nicht freigegeben.

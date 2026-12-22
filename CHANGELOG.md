@@ -1,0 +1,37 @@
+# Changelog
+
+The [Releases page](https://github.com/MarcelFrank/InGameChatOverlay/releases) lists public Windows downloads. Earlier development versions are included here for context.
+
+## 0.2.1
+
+- Download a single Windows EXE. The main download includes .NET. Slim uses the installed x64 .NET 10 Desktop Runtime. Both include notices you can export from **About → License**.
+- Centered the language selector and button labels, balanced long paragraphs and added more space between controls on medium-sized windows.
+- Added **About** in five languages, including the app version, WPF and .NET details, local changelog and full freeware license.
+- Added a manual update check. It looks up the latest stable version on GitHub and never installs software.
+- Reworked the settings window to use the available width. Controls, setup, changelog and license fit in a compact layout. Reply keys and other shortcuts have their own tabs.
+- Made the app free to use on monetized streams. Please share the official link instead of re-uploading the software.
+- Removed the repeated inbox check during quiet chat. Incoming events now schedule a single batch. Busy chat is grouped to reduce redraws. Reply submission still checks moderation changes immediately.
+- Stopped repainting the hidden settings preview, released its illustration when leaving that page and avoided repainting the overlay for an unchanged viewer count.
+- Added a small-channel test with a simulated raid and repeatable Windows process measurements.
+
+## 0.2.0
+
+- Named the project In-Game Chat Overlay and added an English interface with German, Spanish, French and Italian translations. Changing languages keeps the current account and any pending sign-in.
+- Added optional chat writing with a user-assigned shortcut. No reply key is bound by default. Hiding the overlay normally releases it. Tab chooses a reply target, Enter sends once and Esc cancels. The input attempts to return focus before waiting for a network response.
+- Added explicit write consent and scope validation. Existing read-only sessions stay read-only. Deleted reply targets and ambiguous delivery are handled without an automatic send.
+- Enabled private display by default. Allowing capture takes a second confirmation. Settings and drafts request their own protection. Sign-in codes start hidden and the browser opens only on request.
+- Added real Windows hotkey and foreground checks with a separate test process, simulated Twitch delivery, compact layout checks and language coverage.
+- Updated the portable packages, setup guide, unsigned download notice and .NET license notices.
+
+## 0.1.1
+
+- Preserved intentional hiding across reconnects. Missing settings with an existing sign-in now start hidden with private display selected.
+- Checked capture exclusion while dragging. Applied deletions before selecting messages for audio and reset audio cooldown on channel changes.
+- Separated authentication, session state, message handling, layout, drawing and Windows integration. Dropped late callbacks from old accounts.
+- Added strict build checks, a manual CI workflow and package validation.
+
+## 0.1.0
+
+- Introduced a Windows overlay for a broadcaster’s own Twitch chat, static emotes and viewer count.
+- Added local setup, a demo, separate display profiles, optional sound and speech, global shortcuts, tray controls and private display.
+- Added Windows DPAPI storage, EventSub recovery and independent stream polling.
