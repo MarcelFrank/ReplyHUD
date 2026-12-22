@@ -4,7 +4,7 @@ Die Windows-App zeigt den Chat deines eigenen Twitch-Kanals und die Zuschauerzah
 
 > **Das Overlay unterstützt kein exklusives Vollbild.** Wähle im Spiel **Randloses Vollbild** oder **Fenstermodus**, um Chat und Zuschauerzahl zu sehen. **Ping und Vorlesen funktionieren auch im exklusiven Vollbild**, wenn du sie unter **Audio** aktivierst.
 
-[**ReplyHUD.exe herunterladen**](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/ReplyHUD.exe) · Windows x64 · v0.3.3 · ca. 3 MB
+[**ReplyHUD.exe herunterladen**](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.4/ReplyHUD.exe) · Windows x64 · v0.3.4 · ca. 3 MB
 
 **Voraussetzung ist die [Microsoft .NET 10 Desktop Runtime für Windows x64](https://dotnet.microsoft.com/de-de/download/dotnet/10.0).** Öffnet sich ReplyHUD, hast du alles, was du brauchst. Fragt Windows nach .NET, wähle bei Microsoft **.NET Desktop Runtime 10.0.x → Windows → x64**. Installiere die Laufzeit und öffne ReplyHUD erneut.
 
@@ -29,7 +29,7 @@ Verwende eine aktuelle Windows-Version. Für den Aufnahmeschutz, die Anmeldung u
 4. Klicke auf **Positionieren**, verschiebe den Rahmen und ziehe an einer unteren Ecke, um die Größe zu ändern. Mit **Fertig** geht die Maus zurück ans Spiel. Soll der Chat oberhalb der Taskleiste bleiben, schalte **Chat darf die Taskleiste überdecken** aus. ReplyHUD merkt sich Größe und Position für beide Einstellungen. Die Anzeige im Spiel bleibt unverändert.
 5. Unter **Steuerung → Schnellantwort** ist anfangs kein Kürzel belegt. Klicke auf **Kürzel festlegen** und drücke die gewünschte Kombination. Oder wähle **Strg + F6 nutzen**. Bei sichtbarem Overlay kannst du damit die Eingabe ausprobieren. Deine Demoantwort bleibt lokal.
 
-Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. ReplyHUD selbst braucht weder Administratorrechte noch eine Ausnahme im Virenschutz.
+Die Vorschauversion ist unsigniert. [Microsoft Defender SmartScreen](https://learn.microsoft.com/de-de/windows/apps/package-and-deploy/smartscreen-reputation) kann vor einer unbekannten App warnen. Lass bei Zweifeln die Datei geschlossen. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag für deine Datei in [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.4/SHA256SUMS.txt). Eine Prüfsumme allein bestätigt keine Herausgeberidentität. ReplyHUD selbst braucht weder Administratorrechte noch eine Ausnahme im Virenschutz.
 
 Unter **Über** findest du die installierte Version, die Architektur, WPF, die verwendete .NET-Laufzeit sowie die Reiter **Was ist neu?** und **Lizenz**. Unter **Lizenz** kannst du die integrierten .NET-Hinweise als Textdatei speichern. Nur ein Klick auf **Nach Updates suchen** fragt die neueste stabile Version bei GitHub ab. Die App lädt kein Update automatisch herunter. **Auf GitHub ansehen** öffnet die feste Projektadresse im Browser. Beende eine ältere Version über **Steuerung** oder im Infobereich, bevor du eine neue EXE startest.
 
@@ -86,8 +86,11 @@ Du kannst deine [Freigabe jederzeit widerrufen](#abmelden). Für einen Wechsel d
 
 </details>
 
-| Strg + Umschalt | Funktion |
+**Alle globalen Kürzel sind anfangs frei.** Unter **Steuerung → Overlay-Kürzel** aktivierst du mit **Übernehmen** genau eine vorgeschlagene Kombination. Für eigene Tasten klickst du auf den Stift und drückst dein Wunschkürzel. **Esc** bricht ab. Ein Häkchen zeigt aktive Kürzel an. Mit **Entfernen** gibst du die Tasten wieder frei.
+
+| Vorschlag mit Strg + Umschalt | Funktion |
 | --- | --- |
+| **F6** | Vorlesen ein- oder ausschalten. Der Ping bleibt unverändert. |
 | **F7** | Einstellungen öffnen |
 | **F8** | Overlay zeigen oder verbergen |
 | **F9** | Positionieren oder wieder sperren |
@@ -106,9 +109,9 @@ Das Antwortkürzel gilt systemweit. Es wird in der Grundeinstellung frei, sobald
 
 **Beiträge sind öffentlich.** Bei [Shared Chat](https://dev.twitch.tv/docs/api/reference/chat/#send-chat-message) erscheint die Nachricht in allen teilnehmenden Kanälen. Auch eine direkte Antwort mit Tab ist dort sichtbar. Bei unklarer Zustellung schau vor einem zweiten Sendeversuch im Chat nach.
 
-Mit dem Schalter **Tastenkürzel** oben in der **Steuerung** schaltest du alle Kürzel gemeinsam ein und aus. Unter **Overlay-Kürzel** kannst du die fünf Kombinationen mit F7 bis F11 auf Strg + Alt umstellen.
+Mit **Strg + Alt** änderst du die Vorschläge. Deine bisherigen Belegungen bleiben erhalten. Über **Tastenkürzel** oben in der **Steuerung** kannst du alle gewählten Kürzel gemeinsam pausieren und wieder aktivieren. Auch während einer Pause kannst du sie bearbeiten.
 
-Mit **×** schließt du die Einstellungen. ReplyHUD läuft weiter. Ein Klick auf das Symbol neben der Windows-Uhr öffnet die Einstellungen wieder. Per Rechtsklick siehst du die aktuellen Kürzel und kannst die App **beenden**. Wenn du unter **Aufnahme & Start** die Option **Beim Start nur den Chat anzeigen** einschaltest, bleiben die Einstellungen beim nächsten Start mit verbundenem Konto geschlossen. Der Windows-Autostart bleibt unverändert.
+Mit **×** schließt du die Einstellungen. ReplyHUD läuft weiter. Ein Klick auf das Symbol neben der Windows-Uhr öffnet die Einstellungen wieder. Per Rechtsklick siehst du die aktiven Kürzel und kannst die App **beenden**. Wenn du unter **Aufnahme & Start** die Option **Beim Start nur den Chat anzeigen** einschaltest, bleiben die Einstellungen beim nächsten Start mit verbundenem Konto geschlossen. Der Windows-Autostart bleibt unverändert.
 
 ## Bei ruhigem Chat und Raids
 
@@ -128,18 +131,37 @@ Die Einstellungen und das Eingabefeld fordern unabhängig davon Aufnahmeschutz a
 
 ### Hinweiston und Vorlesen
 
-![Getrennte Lautstärken, Filter und Auswahl der Windows-Stimme](Audio-de.png)
+![Filter, Lautstärken, Sprechtempo und Zugang zur Kürzelwahl](Audio-de.png)
 
 Unter **Audio** wählst und testest du Ton und Stimme getrennt. Wähle eine installierte Windows-Stimme, die zur Sprache deines Chats passt. Die Menüsprache bestimmt den Testsatz und Wörter wie „sagt“. Starte ReplyHUD nach der Installation einer neuen Stimme neu. Ähnlich benannte Stimmen wie „Hedda“ und „Hedda Desktop“ sind getrennte Einträge in Windows. Über die Hörprobe kannst du sie vergleichen.
 
+- Klicke unter **Vorlesen** auf **Kürzel festlegen**. Übernimm den Vorschlag **Strg + Umschalt + F6** oder wähle mit dem Stift eigene Tasten. Dein Kürzel stoppt das Vorlesen sofort und lässt den Ping unverändert. Beim nächsten Tastendruck gilt wieder dein letzter Filter. Beim ersten Start ist das Vorlesen aus. Hast du noch keinen Filter gewählt, schaltet das Kürzel **Alle Nachrichten** ein. Das Overlay zeigt den Wechsel kurz an. Der Fokus bleibt beim Spiel.
+- **Sprechtempo** gilt für die Hörprobe und für den Chat. Voreingestellt ist etwa **1,25×**. Das genaue Tempo hängt von der Stimme ab. Mit **1×** hörst du die normale Geschwindigkeit.
 - **Nur Erwähnungen** reagiert auf @deinName und direkte Antworten an dich. **Alle Nachrichten** erfasst den gesamten eingehenden Chat. Deine eigenen Beiträge bleiben stumm.
 - Für einen ruhigen Kanal mit gelegentlichen Raids kannst du einen leisen Ping für alle Beiträge wählen und nur Erwähnungen vorlesen lassen. Ton und Stimme zählen den Mindestabstand von anfangs fünf Sekunden getrennt.
 - Kommen vier Nachrichten gleichzeitig an, zählt pro Filter die neueste passende. Während die Stimme spricht, überspringt sie weitere Beiträge. Es entsteht keine Warteschlange. Moderationsaktionen können das Vorlesen stoppen.
-- Beim Ausblenden des Overlays laufen aktivierte Hinweise weiter. Mit **Strg + Umschalt + F11** schaltest du beides stumm. OBS kann über Desktop-Audio auch den Ton und die Stimme übertragen.
+- Beim Ausblenden des Overlays laufen aktivierte Hinweise weiter. **Stummschalten** stoppt Ton und Stimme gemeinsam. Auch dafür kannst du ein Kürzel belegen. Die Stummschaltung bleibt auch nach einem Neustart aktiv und hat Vorrang vor dem Vorlesekürzel. OBS kann über Desktop-Audio auch den Ton und die Stimme übertragen.
+
+## Profile für deine Spiele
+
+ReplyHUD speichert Änderungen automatisch auf diesem PC. Möchtest du für verschiedene Spiele eigene Einstellungen behalten, öffne **Steuerung → Profile**.
+
+1. Klicke auf **INI speichern unter …** und gib der Datei den Namen des Spiels. Die Datei enthält beide Overlay-Positionen und -Größen, Aussehen, Ton, Stimme, Kürzel, Sprache und Startverhalten.
+2. Wähle **INI laden …** und prüfe in der Vorschau vor allem Ton und Kürzel. Mit einem Klick auf die Zahl neben **Overlay-Kürzel** siehst du jede Belegung. Erst **Übernehmen** ändert deine Einstellungen. Mit **Abbrechen** bleibt alles wie zuvor.
+3. Um eine INI zu aktualisieren, speichere sie erneut. Sonst bleiben spätere Änderungen nur auf diesem PC. Fehlt auf einem anderen PC die gewählte Stimme, verwendet ReplyHUD die Windows-Standardstimme.
+
+Deine Anmeldung, die Twitch-Client-ID, der Aufnahmeschutz und die Stummschaltung bleiben beim Profilwechsel erhalten. Die Windows-Dateiauswahl kann Ordnernamen im Stream zeigen. Wähle das Profil am besten vor dem Stream.
+
+<details>
+<summary>So sieht die Profilverwaltung aus</summary>
+
+![Automatische Speicherung und Schaltflächen für INI-Dateien](Profiles-de.png)
+
+</details>
 
 ## Wenn der Chat verschwindet
 
-- **Fenster weg** – Drücke Strg + Umschalt + F10. Prüfe unter **Steuerung**, ob ein Kürzel belegt ist oder Windows den Aufnahmeschutz abgelehnt hat. Bei einer gespeicherten Anmeldung mit fehlenden oder beschädigten Einstellungen bleibt das Overlay vorsichtshalber verborgen. Prüfe die Option vor dem Einblenden.
+- **Fenster weg** – Klicke mit der rechten Maustaste auf das Symbol neben der Uhr und wähle **Auf Hauptbildschirm zurückholen**. Alternativ nutze das dafür belegte Kürzel. Prüfe unter **Steuerung**, ob ein Kürzel belegt ist oder Windows den Aufnahmeschutz abgelehnt hat. Bei einer gespeicherten Anmeldung mit fehlenden oder beschädigten Einstellungen bleibt das Overlay vorsichtshalber verborgen. Prüfe die Option vor dem Einblenden.
 - **Nur im Spiel unsichtbar** – Das Overlay unterstützt kein exklusives Vollbild. Wähle im Spiel „Randloses Vollbild“ oder „Fenstermodus“. Ping und Vorlesen funktionieren auch im exklusiven Vollbild. Manche Spiele zeigen „Vollbild“ an, obwohl die [Windows-Vollbildoptimierung](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/) sie intern in einem randlosen Fenster ausführt. Dann kann das Overlay sichtbar sein.
 - **Keine neuen Zeilen** – Probiere **Testnachricht** aus. Unter **Verbindung** siehst du das letzte Lebenszeichen und die letzte Zuschauerabfrage. **Offline** bezieht sich auf den Stream. Eine Null ist ein gemeldeter Livewert. Ein Strich steht für einen fehlgeschlagenen Abruf.
 - **Nur ältere Zeilen verschwinden** – Stelle **Ausblenden nach** ganz nach links auf **Nie**. Die Höchstzahl sichtbarer Nachrichten gilt weiterhin. Die Zuschauerzahl bleibt bei ruhigem Chat stehen.

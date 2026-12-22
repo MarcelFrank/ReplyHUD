@@ -4,13 +4,13 @@
 
 > **The overlay does not support exclusive fullscreen.** Choose **borderless fullscreen** or **windowed mode** in your game to see chat and the viewer count. **Pings and text-to-speech still work in exclusive fullscreen** when enabled under **Audio**.
 
-[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/ReplyHUD.exe)
+[![Download for Windows](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.4/ReplyHUD.exe)
 
-**Windows x64** · **v0.3.3 preview** · **One EXE, about 3 MB** · **Free for monetized streams**
+**Windows x64** · **v0.3.4 preview** · **One EXE, about 3 MB** · **Free for monetized streams**
 
 **Requires [Microsoft .NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).** If ReplyHUD opens, you’re ready. If Windows asks for .NET, choose **.NET Desktop Runtime 10.0.x → Windows → x64** on Microsoft’s page, run the installer and open ReplyHUD again.
 
-[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Capture protection](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
+[How to use](#how-to-use) · [Link Twitch](#link-your-channel) · [Quick replies](#reply-from-a-game) · [Audio](#sound-and-speech) · [Profiles](#profiles) · [Capture protection](#streaming-and-privacy) · [Account access](SECURITY.md#what-you-authorize) · [Deutsch](docs/Deutsch.md) · [Changelog](CHANGELOG.md)
 
 ## Download
 
@@ -31,7 +31,7 @@ You can also run [`dotnet --list-runtimes`](https://learn.microsoft.com/en-us/do
 <details>
 <summary>Verify the download with SHA-256</summary>
 
-Compare the entire SHA-256 value with [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.3/SHA256SUMS.txt). Open PowerShell in your download folder and run the following command.
+Compare the entire SHA-256 value with [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.3.4/SHA256SUMS.txt). Open PowerShell in your download folder and run the following command.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ReplyHUD.exe
@@ -121,19 +121,24 @@ If a selected message is removed, explicitly pick a different target or switch b
 
 ## Shortcuts
 
-| Ctrl + Shift | Action |
+**All global shortcuts start unassigned.** In **Controls → Overlay shortcuts**, select **Use shortcut** beside one action or choose the pencil and press your preferred keys. **Esc** cancels. The check mark shows an active binding. **Remove** releases it.
+
+| Suggested keys with Ctrl + Shift | Action |
 | --- | --- |
+| **F6** | Turn reading aloud on or off. Pings keep their own setting. |
 | **F7** | Open settings |
 | **F8** | Show or hide the overlay |
 | **F9** | Move and resize, or lock the overlay |
 | **F10** | Center and lock the overlay on your primary display |
 | **F11** | Mute or unmute notification sounds and speech |
 
-Use **Keyboard shortcuts** at the top of **Controls** to turn all shortcuts on or off. Under **Overlay shortcuts**, you can change the five combinations above to Ctrl + Alt. You choose the reply key separately. By default, hiding the overlay frees that key for other apps. It also stays free while you type a reply and during a read-only session.
+Select **Ctrl + Alt** to change the suggestions. Existing assignments stay the same. The **Keyboard shortcuts** switch pauses or resumes the keys you have chosen. You can still edit them while paused.
+
+Set your reply key separately in **Quick reply**. By default, hiding the overlay frees that key for other apps. It also stays free while you type a reply and during a read-only session.
 
 **Ctrl + F6** is a suggestion. The app detects conflicts with other registered Windows hotkeys. In-game bindings and app-specific commands can still overlap. [Excel](https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel) uses Ctrl + F6 to switch between windows. [Path of Exile 2](https://www.poe2wiki.net/wiki/Chat_command) uses **Ctrl + Enter** and **Ctrl + Shift + Enter** for different chats. Test your key in the demo before you go live.
 
-The × button closes settings and leaves ReplyHUD running. Click its icon by the Windows clock or reopen the EXE to return. Right-click the icon to see the current shortcuts on the right, or choose **Quit**. A paused or unavailable shortcut is marked in the menu. Under **Controls → Capture & startup**, enable **Start with the overlay only** to keep settings closed when launching ReplyHUD with a linked account. This leaves Windows startup unchanged. If you have an earlier version running, quit it before starting a new build.
+The × button closes settings and leaves ReplyHUD running. Click its icon by the Windows clock or reopen the EXE to return. Right-click the icon to see the current shortcuts on the right, or choose **Quit**. Only active keys appear in the tray menu. Check **Controls** if Windows couldn’t reserve a key. Under **Controls → Capture & startup**, enable **Start with the overlay only** to keep settings closed when launching ReplyHUD with a linked account. This leaves Windows startup unchanged. If you have an earlier version running, quit it before starting a new build.
 
 ## Quiet channels and raids
 
@@ -143,13 +148,32 @@ Twitch pushes chat over a WebSocket. The chat timer stops when the inbox is empt
 
 ### Sound and speech
 
-![Matching filters, separate volume sliders and local voice selection](docs/Audio.png)
+![Independent audio filters and volumes, shortcut setup and speech speed](docs/Audio.png)
 
 In **Audio**, select a tone and a Windows voice. Test each at its own volume. Switching the interface language changes the sample sentence and the word “says”. Choose a voice that speaks the language of your chat. Restart ReplyHUD after installing a Windows voice. Two entries with a similar name, such as Hedda and Hedda Desktop, can be separate Windows voices. Use the test button to compare them.
 
+- Under **Read aloud**, click **Assign shortcut**. Accept the suggested **Ctrl + Shift + F6** or use the pencil to pick another key. Press your shortcut to stop a line immediately. Press again to resume with the last filter. Reading starts off. The first time you enable it with a shortcut, it uses **All messages** unless you chose a filter earlier. Pings stay independent and the overlay briefly shows what changed without taking focus.
+- **Speech speed** applies to the test sentence and incoming messages. Choose **1×** for the voice’s normal speed. The default is about **1.25×**. The exact speed varies by voice.
 - **Mentions only** covers @yourname and replies to your posts. **All messages** also covers the rest of the incoming chat. Your own posts stay silent.
 - Sound and speech use separate timers with the same minimum gap. For example, try a quiet ping for all messages and read only mentions aloud. When four messages arrive in one batch, only the newest match for each filter counts.
-- While the voice is speaking, new lines are skipped. There is no speech backlog. Moderation can stop speech. Muting stops both outputs. Hiding chat leaves audio on.
+- While the voice is speaking, new lines are skipped. There is no speech backlog. Moderation can stop speech. **Mute** silences both outputs and stays on across restarts. The reading shortcut respects mute. You can also assign a separate mute shortcut. Hiding chat leaves audio on.
+
+## Profiles
+
+ReplyHUD saves changes automatically on this PC. To keep different settings for different games, open **Controls → Profiles**.
+
+1. Choose **Save INI as…** and name the file after the game. It stores both overlay positions and sizes, appearance, sound, voice, shortcuts, language and startup settings.
+2. Select **Load INI…** to review another profile. Check the audio and click the number beside **Overlay shortcuts** to review each binding before choosing **Apply profile**. **Cancel** leaves your current settings in place.
+3. Save a new copy to update a profile. Later changes are saved locally and leave the INI file untouched. A missing voice falls back to the Windows default.
+
+Your Twitch login, client ID, capture protection and master mute stay on the current PC. File dialogs can reveal folder names on stream. Choose files before going live.
+
+<details>
+<summary>See the profile controls</summary>
+
+![Automatic settings and manual INI import and export](docs/Profiles.png)
+
+</details>
 
 ## Streaming and privacy
 
@@ -164,7 +188,7 @@ In **Audio**, select a tone and a Windows voice. Test each at its own volume. Sw
 | Symptom | First check |
 | --- | --- |
 | Visible on the desktop only | The overlay does not support exclusive fullscreen. In the game, choose borderless fullscreen or windowed mode. You can still use pings and text-to-speech in exclusive fullscreen. |
-| Missing after a monitor change | Press **Ctrl + Shift + F10**. Check **Controls** for a shortcut conflict or a capture protection warning. |
+| Missing after a monitor change | Right-click the icon by the clock and choose **Bring back to primary display** or use your assigned recovery shortcut. Check **Controls** for a shortcut conflict or a capture protection warning. |
 | No new messages | Check the last signal in **Connection**. Try **Test message** to distinguish display problems from connection problems. Reconnect if needed. |
 | No viewer count | Enable **Viewer count**. A dash means unavailable. **Offline** means the stream is offline. Zero is a live count. |
 

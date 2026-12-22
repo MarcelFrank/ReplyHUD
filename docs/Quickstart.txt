@@ -43,16 +43,21 @@ First run
    Chat and the viewer count belong to the account that you authorize.
    The app checks viewers about every 30 seconds.
 
-Shortcuts
+Optional shortcuts
 
+All shortcuts start unassigned. In Controls > Overlay shortcuts, choose
+Use shortcut on one row or select the pencil and press your own keys.
+Esc cancels. Remove clears an assignment. The app suggests these keys.
+
+Ctrl + Shift + F6    Turn reading aloud on or off without changing pings
 Ctrl + Shift + F7    Open settings
 Ctrl + Shift + F8    Show or hide the overlay
 Ctrl + Shift + F9    Move or lock the overlay
 Ctrl + Shift + F10   Return to the center of the primary display
 Ctrl + Shift + F11   Mute or unmute sound and speech
 
-Under Controls, the Keyboard shortcuts switch applies to all shortcuts.
-Use Overlay shortcuts to change Ctrl + Shift to Ctrl + Alt for F7 to F11.
+In Controls, pause or resume your assigned keys with Keyboard shortcuts.
+Choose Ctrl + Alt for alternative suggestions. Existing keys stay as set.
 Closing settings with × leaves the app in the system tray. Open its icon
 or start the EXE again to return. Right-click the icon to see the current
 shortcuts or quit. Under Controls, Capture & startup, you can hide
@@ -101,8 +106,11 @@ Mentions include @yourname and replies to you. Choose All messages
 for the rest of the incoming chat too. Your own posts stay silent.
 A burst produces at most one ping and one spoken line.
 Each filter uses the newest matching message.
-Sound can continue when the overlay is hidden. Use F11 with the modifiers
-to mute both sound and speech.
+Sound can continue when the overlay is hidden. Mute stops both outputs
+and stays on after a restart. Choose a speech speed from about 0.9x to
+1.55x for both the sample and chat. The default is about 1.25x.
+Your reading shortcut restores the previous filter or All messages if
+you have never picked a filter.
 
 If the overlay disappears
 
@@ -111,9 +119,14 @@ the window, the app keeps it hidden. Missing settings with a saved login
 also hide the window on startup. Review privacy, then show the overlay.
 Check Connection for the most recent chat signal and viewer check.
 Offline means the stream is offline. A dash means the count is unavailable.
-Use Ctrl + Shift + F10 to recover the window. Try borderless fullscreen.
+Use the recovery action in the tray menu. Try borderless fullscreen.
 
 Local data and permissions
+
+Your settings are saved automatically. Controls > Profiles lets you
+save an INI file for each game and preview it before applying it.
+Your account, client ID, capture protection and master mute stay local.
+Choose files off stream to avoid showing folder names.
 
 %LOCALAPPDATA%\InGameChatOverlay holds settings and a sign-in encrypted
 for your Windows user. Disconnect Twitch removes the local session and
@@ -142,7 +155,13 @@ Wähle beim Verbinden „Lesen und schreiben“, um öffentlich zu antworten.
 Tab wählt die Nachricht zum Antworten, Enter sendet öffentlich und Esc
 verwirft den Text. Der Aufnahmeschutz ist anfangs aktiv. Prüfe ihn
 vor dem Stream in einer Testaufnahme. Pausiere die Aufnahme bei der
-Anmeldung. Strg + Umschalt + F10 holt das Fenster zurück.
+Anmeldung. Im Menü neben der Windows-Uhr kannst du das Overlay
+zurückholen. Alle Kürzel sind anfangs frei. Unter „Overlay-Kürzel“
+übernimmst du einen Vorschlag oder belegst mit dem Stift eigene Tasten.
+Für das Vorlesen schlägt die App Strg + Umschalt + F6 vor.
+Das Sprechtempo ist auf etwa 1,25× eingestellt. Änderungen speichert
+die App automatisch. Unter „Steuerung“ und „Profile“ kannst du deine
+Einstellungen zusätzlich als INI speichern und wieder laden.
 Unter „Über“ findest du Version, „Was ist neu?“, Lizenz und Update-Suche.
 Die Suche fragt GitHub auf Klick ab. Die App installiert kein Update.
 Die Nutzung ist auch für monetarisierte Streams kostenlos. Verkauf

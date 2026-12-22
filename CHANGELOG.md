@@ -2,6 +2,14 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.3.4
+
+- All global shortcuts start unassigned. Accept a suggestion, record a different combination or remove one action in **Controls**. Upgrading keeps a reply key you chose. The old F7–F11 defaults are now optional.
+- Toggle reading aloud in game with your own shortcut. The suggestion is **Ctrl + Shift + F6**. Switching off stops the current line. Switching back on restores your last filter. Pings stay independent.
+- Choose one of six reading speeds, from about **0.9×** to **1.55×**. The default is around **1.25×**. Pick **1×** for normal speed.
+- ReplyHUD remembers your master mute after restarting. You can assign a separate key to mute both pings and speech.
+- Save and preview per-game INI files in **Controls → Profiles**. Twitch credentials, the client ID, capture protection and master mute stay out of exported files.
+
 ## 0.3.3
 
 - One Windows x64 download, about 3 MB. **ReplyHUD.exe** uses the [Microsoft .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) installed on your PC. If Windows asks for .NET, install **Desktop Runtime 10.0.x for Windows x64** and open the app again.
