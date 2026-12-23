@@ -1,52 +1,60 @@
 # ![ReplyHUD – In-Game Chat Overlay mit Beispielchat und Zuschauerzahl](Showcase.jpg)
 
-**Lies deinen Twitch-Chat und behalte die Zuschauerzahl im Blick.** Öffne per Tastenkürzel das Antwortfeld, tippe oder diktiere deinen Text und drücke **Enter**. ReplyHUD fordert sofort den Fokus fürs Spiel zurück.
+**Lies deinen Twitch-Chat und behalte die Zuschauerzahl im Blick, während du spielst.** Öffne das Antwortfeld per Kürzel, tippe und drücke **Enter**. ReplyHUD fordert sofort den Fokus fürs Spiel zurück.
 
-[English](../README.md) · [Interaktive Tour](https://marcelfrank.de/replyhud/de/) · [Kurzanleitung](Quickstart.txt) · [Versionsverlauf](../CHANGELOG.md) · [Datenschutz](../SECURITY.md)
+[English](../README.md) · [Kurzanleitung](Quickstart.txt) · [Versionsverlauf](../CHANGELOG.md) · [Datenschutz und Sicherheit](../SECURITY.md)
 
 ## Download
 
-[![Für Windows herunterladen](Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.4.1/ReplyHUD.exe)
+[![Für Windows herunterladen](Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.1/ReplyHUD-0.5.1.exe)
 
-**[ReplyHUD.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.4.1/ReplyHUD.exe) · v0.4.1 · Windows x64 · kostenlos**
+**[ReplyHUD-0.5.1.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.1/ReplyHUD-0.5.1.exe)** · Windows x64 · 3,52 MB · kostenlos
 
-[SHA-256](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.4.1/SHA256SUMS.txt) · [Alle Versionen](https://github.com/MarcelFrank/ReplyHUD/releases)
+[SHA-256](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.1/SHA256SUMS.txt) · [Alle Versionen](https://github.com/MarcelFrank/ReplyHUD/releases) · [Von 0.4.1 wechseln](#updates)
 
-Lade die EXE herunter. Öffnet sie sich, kannst du loslegen. Fragt Windows nach .NET, installiere die **[.NET Desktop Runtime 10.0.x für Windows x64](https://dotnet.microsoft.com/de-de/download/dotnet/10.0)** von Microsoft und starte ReplyHUD erneut. Ein SDK brauchst du nicht.
+Speichere die EXE in einem Ordner mit Schreibzugriff. **Die Datei ist unsigniert.** Windows SmartScreen kann eine Warnung anzeigen. [Prüfe den Download](#download-prüfen) und lass den Windows-Schutz eingeschaltet. Öffne die Datei bei Zweifeln nicht.
 
-Die EXE ist **nicht signiert**. SmartScreen kann eine Warnung anzeigen. Prüfe die Herkunft und [vergleiche die Prüfsumme](#download-prüfen). Lass den Windows-Schutz eingeschaltet. Öffne die Datei im Zweifel nicht.
+Starte die EXE. Fragt Windows nach .NET, installiere die **[.NET 10 Desktop Runtime für Windows x64](https://dotnet.microsoft.com/de-de/download/dotnet/10.0)** von Microsoft und starte ReplyHUD erneut. Ein SDK brauchst du nicht.
 
-## Die erste Runde
+## Deine erste Antwort
 
-1. **Demo ausprobieren.** Wähle unten links **Deutsch**, dann **Overlay anzeigen** und **Positionieren**. Verschiebe das Fenster oder ziehe es größer. Nach **Fertig** erreichen deine Klicks wieder das Spiel.
-2. **Eigenen Kanal verbinden.** Pausiere Stream und Aufnahme. Wähle unter [Konto verbinden](Setup-de.png) **Nur lesen** oder zum Antworten **Lesen und schreiben**. Starte die Verbindung, gib deinen eigenen Code auf [twitch.tv/activate](https://www.twitch.tv/activate) ein und prüfe Konto, App und Rechte. Du brauchst kein Entwicklerkonto.
-3. **Taste festlegen.** Unter [Steuerung → Schnellantwort](QuickReply-de.png) entscheidest du, welche Taste das Eingabefeld öffnet. **Strg + F6** ist ein Vorschlag. Alle Kürzel sind anfangs frei. Probiere sie vor dem Stream im Spiel aus.
+1. **Offline üben.** Wähle [Schnellantwort → Üben](Practice-de.png) und **Testfeld öffnen**. Mit **Tab** wählst du eine Beispielnachricht. Tippe deine Antwort. **Enter** bestätigt den Test lokal, **Esc** verwirft den Text. Klicke vor dem echten Einsatz auf **Übung beenden**.
+2. **Kürzel festlegen.** Unter [Schnellantwort → Kürzel](QuickReply-de.png) kannst du **Strg + F6** übernehmen oder mit dem Stift eigene Tasten wählen. Anfangs ist alles unbelegt. Klicke unter [Eingabefeld](Input-de.png) in die Vorschau und passe Breite und Höhe an. Du siehst sofort, wohin das Feld ausweicht, wenn dort der Chat liegt.
+3. **Konto verbinden.** Stoppe Stream und Aufnahme. Wähle bei der [Twitch-Verbindung](Setup-de.png) **Lesen und schreiben** zum Antworten oder **Nur lesen** für Chat und Zuschauerzahl. Klicke auf **Mit Twitch verbinden**. Gib bei [twitch.tv/activate](https://www.twitch.tv/activate) nur deinen eigenen Code ein. Prüfe App, Konto und Rechte.
+4. **Overlay anzeigen.** Wähle unter [Overlay → Größe und Position](Placement-de.png) Bildschirm und Position. Alternativ klickst du auf **Frei platzieren** und danach auf **Fertig**. Das Antwortkürzel gilt zunächst bei sichtbarem Chat. [Speichere deine Auswahl](Profiles-de.png) unter **Einstellungen → Profile**.
 
-> **Wähle im Spiel randloses Vollbild oder Fenstermodus.** Im exklusiven Vollbild wird das Overlay nicht unterstützt. Ping und Vorlesen funktionieren weiter, wenn sie aktiviert sind.
+![Beispiel einer direkten Antwort auf eine frühere Nachricht](Reply.png)
 
-![Antwortfeld mit einer Beispielnachricht](Reply.png)
+**Das Eingabefeld übernimmt die Tastatur.** Manche Spiele pausieren bis Enter oder Esc. Windows oder das Spiel können den Wechsel zurück verhindern. Probiere das zwischen zwei Runden aus. Deine Nachrichten sind öffentlich. Im Shared Chat können alle beteiligten Kanäle mitlesen.
 
-**Mitten im Spiel antworten.** Drücke dein Kürzel und tippe. Zum [Diktieren](Dictation-de.png) wählst du zuerst Mikrofon und lokale Windows-Spracherkennung. Drücke im leeren Feld dreimal **R** oder klicke aufs Mikrofon. **Tab** wechselt zwischen Antworten auf einzelne Nachrichten und einer neuen Nachricht. Prüfe den Text. **Enter** sendet, **Esc** verwirft ihn. Das Feld übernimmt kurz den Fokus. Windows oder das Spiel können die Rückkehr verhindern. Nachrichten sind öffentlich, im Shared Chat auch in den beteiligten Kanälen.
+> Wähle im Spiel **Fenstermodus oder randloses Vollbild**. Das visuelle Overlay unterstützt kein exklusives Vollbild. Eingeschaltete Hinweistöne und das Vorlesen funktionieren weiter.
 
-## Dein Overlay
+## An deine Spiele anpassen
 
-| Wunsch | Einstellung |
+| Ziel | Einstellung |
 | --- | --- |
-| Die Minikarte freihalten | [Position und Größe](Overlay-de.png) frei wählen. Die Chat-Deckkraft betrifft alles, der Hintergrund nur die Fläche hinter dem Text. [Drei Stile](Styles-de.png) gibt es in Dunkel und [Hell](Light-de.png). |
-| Nur Wichtiges hören | Unter [Audio → Chat](Audio-de.png) stellst du Filter und Lautstärke für Ping und Stimme getrennt ein. Erwähnungen schließen Antworten auf dich ein. Das Vorlesen lässt sich [per Kürzel umschalten](Shortcuts-de.png). |
-| Änderungen der Zuschauerzahl bemerken | Unter [Audio → Zuschauer](Viewers-de.png) wählst du die Schwelle und je einen Ton für Anstieg und Rückgang. Bei ±5 zählt auch der Weg von 13 über 15 auf 18. Twitch liefert etwa alle 30 Sekunden einen Gesamtwert. |
-| Spiel wechseln | ReplyHUD speichert Änderungen automatisch. Unter [Profile](Profiles-de.png) kannst du INI-Dateien sichern und vor dem Laden prüfen. Über das Symbol neben der Uhr holst du das Overlay zurück oder beendest die App. |
+| Platz fürs Spiel lassen | Unter [Overlay](Overlay-de.png) findest du [fünf Stile](Styles-de.png), ein [helles und dunkles Design](Light-de.png) und eine Emote-Vorschau. Die Empfehlung für die Nachrichtenanzahl richtet sich nach dem Platz im Chat. Neue Profile blenden Beiträge nach 60 Sekunden aus. |
+| Nachrichten hören | Unter [Audio → Chat](Audio-de.png) wählst du Filter und Lautstärke für Ping und Stimme getrennt. Das Tempo reicht von 0,50× bis 2,00×. Unter [Steuerung](Shortcuts-de.png) kannst du ein Kürzel zum Pausieren des Vorlesens festlegen. |
+| Zuschauerzahl verfolgen | Unter [Audio → Zuschauer](Viewers-de.png) wählst du Differenz, Pulsieren oder Leuchtrahmen. Nur für die optionalen Töne gilt die Schwelle. Bei ±5 hörst du auf dem Weg von 13 über 16 auf 18 einen Ton. Die Zahl wird etwa alle 30 Sekunden abgefragt. |
+| Experimentelles Diktat testen | [Teste dein Mikrofon](https://support.microsoft.com/de-de/windows/hardware/drivers/how-to-set-up-and-test-microphones-in-windows) und [wähle Gerät und Sprache](Dictation-de.png). Drücke im leeren Feld dreimal **R**, klicke aufs Mikrofon oder lege ein Kürzel fest. Du kannst R ändern. Tippen ist zuverlässiger. Korrigiere den Text vor dem Senden mit Enter. |
+| Spiel wechseln | Unter [Einstellungen → Profile](Profiles-de.png) kannst du **Jetzt speichern**, automatisches Speichern aktivieren oder eine INI exportieren. Beim ersten Start entsteht noch keine Einstellungsdatei. Das Symbol neben der Uhr öffnet die Einstellungen. Per Rechtsklick kannst du ReplyHUD beenden. |
 
 ## Vor dem Stream
 
-Der [Aufnahmeschutz](Controls-de.png) ist anfangs aktiv. OBS erfasst bei Spiel- oder Fensteraufnahme meist nur das Spiel. Bei der Bildschirmaufnahme kann der ganze Desktop sichtbar sein. **Prüfe deine Szene in einer Testaufnahme**, inklusive Textentwurf und Ton. Andere Aufnahmeverfahren, Browser, Mikrofon und Desktop-Audio bleiben mögliche Risiken. Nutze Windows 11 oder ein kompatibles Windows 10 mit [Aufnahmeschutz](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity) ab Version 2004.
+Der [Aufnahmeschutz](Controls-de.png) ist bei jedem Start aktiv. **Aufnahme erlauben** gilt bis zum Beenden von ReplyHUD. OBS zeigt bei Spiel- und Fensteraufnahme meist nur das gewählte Spiel oder Fenster. Die Bildschirmaufnahme kann den ganzen Desktop erfassen. **Mach eine kurze Testaufnahme** mit Übungsantwort, Desktop-Ton und Mikrofon. Andere Aufnahmeverfahren, Browser oder Dateiauswahl können Informationen preisgeben. Verwende Windows 11 x64 oder ein kompatibles Windows 10 x64 mit [Aufnahmeschutz](https://learn.microsoft.com/de-de/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity) ab Version 2004.
 
-Du meldest dich direkt bei Twitch an. ReplyHUD verschlüsselt die gespeicherte Sitzung für dein Windows-Konto und führt kein Chatprotokoll. [Zugriff und Widerruf](../SECURITY.md#what-you-authorize). Die Registrierung bei Twitch ist keine Sicherheitsprüfung der EXE.
+Du meldest dich bei Twitch an. ReplyHUD verschlüsselt die Sitzung für dein Windows-Konto und führt kein Chatprotokoll. Ein Entwicklerkonto brauchst du nicht. Die Twitch-Registrierung ist keine Sicherheitsprüfung der EXE. [Berechtigungen prüfen oder widerrufen](../SECURITY.md#what-you-authorize)
+
+## Updates
+
+**Du nutzt 0.4.1?** Beende ReplyHUD über das Symbol neben der Uhr, behalte die alte Datei und starte direkt 0.5.1. Im selben Windows-Konto bleiben deine gespeicherten Einstellungen und eine gültige Twitch-Freigabe erhalten. Verbinde Twitch erneut, wenn die Freigabe erlischt, du sie widerrufst oder andere Rechte möchtest.
+
+Ab 0.5.1 suchst du unter [Über → Updates](Updates-de.png) selbst nach einer neuen Version. Mit **Laden und starten** prüft ReplyHUD Größe und SHA-256 anhand der GitHub-Angaben, übergibt die Datei zur Prüfung an Windows und startet die neue EXE im selben Ordner. Die bisherige Datei bleibt als Reserve. Passe deine Desktop-Verknüpfungen an.
 
 ## Download prüfen
 
-Öffne PowerShell im Downloadordner und führe `Get-FileHash .\ReplyHUD.exe -Algorithm SHA256` aus. Vergleiche den vollständigen Wert mit der Prüfsumme oben. Der Vergleich prüft die Datei. Die Identität des Herausgebers lässt sich damit allein nicht bestätigen. Bei `dotnet --list-runtimes` erkennst du die passende Desktop Runtime an `Microsoft.WindowsDesktop.App 10.0.` mit Versionsnummer im x64-Ordner.
+Öffne PowerShell im Downloadordner und führe `Get-FileHash .\ReplyHUD-0.5.1.exe -Algorithm SHA256` aus. Vergleiche alle 64 Zeichen mit der Prüfsumme oben. Der Vergleich prüft den Dateiinhalt. Die Identität des Herausgebers lässt sich damit allein nicht bestätigen. Bei `dotnet --list-runtimes` erkennst du die passende Version an `Microsoft.WindowsDesktop.App 10.0.` mit anschließender Versionsnummer im x64-Ordner.
 
-Unter [Über](About-de.png) prüfst du GitHub auf Wunsch auf Updates. Zum Aktualisieren beendest du ReplyHUD über das Symbol neben der Uhr und ersetzt die EXE. Die automatisch erzeugten Quellarchive auf GitHub enthalten nur öffentliche Dokumentation und Bilder.
+**[Freeware-Lizenz](../LICENSE)** · Kostenlos für private und monetarisierte Streams. Teile den offiziellen Downloadlink. Weiterverkauf, Weitergabe und erneutes Hochladen sind ausgeschlossen. Nutzung auf eigene Gefahr. Die automatisch erzeugten GitHub-Archive enthalten Anleitungen und Bilder. Der Quellcode der App bleibt privat.
 
-**[Freeware-Lizenz](../LICENSE)** · Auch für monetarisierte Streams kostenlos. Teile den offiziellen Link. Der Quellcode bleibt privat. Weiterverkauf, Weitergabe und erneutes Hochladen sind nicht gestattet. Nutzung auf eigene Gefahr. Unabhängiges Projekt ohne Verbindung zu Twitch.
+Ein unabhängiges Projekt ohne Verbindung zu Twitch Interactive, Inc.

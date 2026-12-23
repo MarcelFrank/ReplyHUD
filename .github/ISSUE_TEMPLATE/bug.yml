@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: Which build are you using?
-      placeholder: 0.4.1 for Windows x64
+      placeholder: 0.5.1 for Windows x64
     validations:
       required: true
   - type: input
@@ -44,7 +44,8 @@ body:
     attributes:
       label: What have you tried?
       description: |
-        Does Test message appear? Does Ctrl + Shift + F10 bring the overlay back?
+        Does Test message appear? Can you restore the overlay from the tray menu?
         Are the signal and viewer check updating on the Connection page?
         Is capture protection on? Which capture source do you use?
-        For reply problems, what is your shortcut and does the demo restore game focus?
+        For reply problems, does Quick reply → Practice restore focus? Does the game pause only while typing?
+        For updates, report the step and message. Do not paste local paths or links with query strings.

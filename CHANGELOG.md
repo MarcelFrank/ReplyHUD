@@ -2,6 +2,40 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.5.1
+
+**[Version 0.5.1 for Windows x64](https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.1)** · Upgrading from 0.4.1? Quit ReplyHUD from the tray and start 0.5.1 directly. It includes all the changes below.
+
+- Open **Quick reply → Reply box** and click any of nine positions in the [screen preview](docs/Input.png). Resize the box and see where it fits beside chat. The preview follows your selected monitor without capturing your desktop.
+- If chat occupies the chosen spot, the preview shows the nearest free space. On smaller screens it explains when chat will hide while you type.
+- Try your shortcuts in **Practice**, adjust the overlay and sounds, then choose how to save your settings. Your existing Twitch connection carries over if it is still valid on this Windows account.
+
+## 0.5.0
+
+This was a local test build. The following features first shipped to everyone in **0.5.1**. There is no separate 0.5.0 download.
+
+### Quick replies and focus
+
+- **Quick reply** is now the first page. Shortcuts start unassigned. Choose an available combination for typing and, optionally, another for experimental dictation. The other actions live under **Controls**.
+- **Practice** walks through choosing a sample message with Tab, reviewing the text and pressing Enter or Esc. Your shortcuts stay local while this tab is selected, even with a linked account. Leave Practice to post live.
+- Set reply box width, height and position separately from chat. Nine anchors are available. If two windows would overlap, the reply box shifts to a nearby gap. If neither will fit alongside the other, chat hides while you type.
+- The box needs keyboard focus. Some games pause until you finish. ReplyHUD requests the previous window when you release Enter or cancel with Esc, before waiting for Twitch. The game and Windows decide whether the switch succeeds.
+- Dictation is experimental. Test your microphone in Windows and select the spoken language. Triple-tap R in an empty box, change the trigger letter, use the mic icon or assign a dedicated shortcut. Windows gets more time to recognize pauses. Only a fresh Enter sends an edited or typed draft.
+
+### Overlay and sound
+
+- Pick a display by position, resolution and scaling. Place chat in one click or drag it freely. Width and height have their own sliders. A measured suggestion estimates how many sample messages fit. Set up to 60 messages and text as small as 10 px. New profiles hide older lines after 60 seconds.
+- **Compact** and **Spotlight** join Classic, Messenger and Console in both themes. Toggle name colors independently. Type your own preview with sample emotes. This text stays local and silent.
+- Pings and voice have their own volume and filter. Speech speed goes from 0.50× to 2.00× in steps of 0.05. Reset restores 1.25×. Mute chat, viewer tones or all audio without changing the filters.
+- Viewer changes can display a signed difference, pulse the eye or light the frame. The threshold affects sound only. Choose a separate sound in each direction. At ±5, going from 13 to 16 to 18 plays a single rising tone. Both sounds start off.
+
+### Sign-in, settings and updates
+
+- Choose **Read and write** or **Read only** when linking. The read-only choice stays selected until you opt in to posting. Existing Twitch permissions stay in place.
+- Choose **Save now** or turn on automatic saving in **Settings → Profiles**. On a new installation no settings file is created until you choose. Existing settings load, with automatic saving off until you enable it. INI profiles now include the reply layout and new audio choices. Older profiles still load.
+- **Settings → Capture & startup** explains OBS sources and how to start with the settings window hidden. ReplyHUD adds no Windows startup entry. **Allow capture** applies only until you quit. Every launch starts with protection on, including after an upgrade.
+- Look for the new reply-arrow icon and a versioned filename. **About → Updates** can download and start a verified newer build on request. The old file remains alongside it. If the Twitch session is still valid, you can continue on the same Windows account without another sign-in.
+
 ## 0.4.1
 
 - See a brief change beside the viewer count. Choose a threshold of ±1, 5, 10, 25, 50 or 100 and optional sounds for increases and decreases under **Audio → Viewers**. The first count is silent.

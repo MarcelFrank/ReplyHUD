@@ -1,95 +1,123 @@
-ReplyHUD | In-Game Chat Overlay
+ReplyHUD | In-Game Chat Overlay | 0.5.1
 Twitch chat, viewer count and quick replies on Windows x64
 English / Deutsch
 
-GET STARTED
+ENGLISH
 
-1. Check the source and SHA-256 before opening the unsigned EXE.
-   If Windows asks for .NET, install .NET Desktop Runtime 10.0.x
-   for Windows x64 and try again. No SDK needed.
+1. Download ReplyHUD-0.5.1.exe and SHA256SUMS.txt from
+   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.1
+   The EXE is unsigned. Check the source and SHA-256. If unsure,
+   leave the file closed. If Windows asks for .NET, install
+   .NET 10 Desktop Runtime for Windows x64 and start the EXE again.
    https://dotnet.microsoft.com/en-us/download/dotnet/10.0
 
-2. Use borderless fullscreen or windowed mode in your game.
-   Exclusive fullscreen does not support the visual overlay.
-   Pings and read-aloud still work. In the offline demo, select
-   Show overlay, Position, then Done to let clicks pass through.
+2. Try Quick reply > Practice without an account. Open the box.
+   Tab picks a message. Type, then press Enter to confirm locally
+   or Esc to cancel. Choose End practice before posting live.
 
-3. Stop streaming and recording. Select Link account. Choose
-   Read only, or Read and write for replies. Select Connect to Twitch.
-   Enter your own code at https://www.twitch.tv/activate and verify
-   the app, account and permissions. Never share your code.
-   You only need your Twitch account.
+3. In Quick reply > Shortcuts choose your own keys. All start
+   unassigned. Under Reply box, set the size and click the preview
+   to choose a position. It shows where the box fits beside chat.
+   Use Overlay > Size and position to place chat, then Show overlay.
+   Use windowed or borderless fullscreen in the game. Exclusive
+   fullscreen supports audio only. Some games pause while typing.
 
-4. In Controls > Quick reply, assign a shortcut. Ctrl + F6 is a
-   suggestion. No shortcuts are set by default. Show the overlay
-   and press your shortcut. Tab cycles through recent reply targets.
-   Type, review and press Enter to post. Esc discards the draft.
-   ReplyHUD asks Windows to return focus to the game. A game may
-   block it. Live posts are public across Shared Chat channels.
+4. Stop your stream and recording. Link your own account. Choose
+   Read and write for public replies or Read only for viewing.
+   Select Connect to Twitch. Enter your own code at
+   https://www.twitch.tv/activate and verify ReplyHUD and the account.
+   Never share the code. Live replies can reach all Shared Chat channels.
 
-5. To dictate, choose a microphone and installed Windows recognizer
-   in Controls > Dictation. Click the mic or press R three times in
-   an empty reply. Speak, pause and check the draft. Only Enter sends.
+5. Show chat and press your shortcut. Enter sends and requests focus
+   back for the game. Esc cancels. For experimental dictation, test
+   the mic in Windows, choose input and language, then tap R three
+   times in an empty box, use the mic icon or assign a separate key.
+   Typing is more reliable. Correct the draft before pressing Enter.
 
-DURING A STREAM
+BEFORE YOU STREAM
 
-Keep capture protection on. Verify a local recording before going live.
-Display Capture can include the desktop. Game Capture usually shows
-only the game. Check your browser, drafts, mic and desktop audio too.
-Capture exclusion requires compatible Windows 10 (2004+) or Windows 11.
+Use Settings > Profiles to save once, turn on automatic saving or
+export an INI per game. Settings are saved only after you choose.
+The Twitch session is encrypted separately for this Windows account.
+Check OBS with a local test recording. Display Capture can include the
+desktop, browser and file picker. Check sound and mic even with the
+overlay hidden. Protection is on at every launch, but it cannot cover
+all capture methods. Allow capture applies only until you quit.
 
-Audio > Chat controls pings and speech separately. Under Audio > Viewers,
-try a threshold of ±5. A rise from 13 to 18 shows +5. The count updates
-about every 30 seconds. Rising and falling sounds start off.
+Audio > Chat controls pings and speech separately. Under Viewers,
+visual effects can show each change. Only sounds use the threshold.
+At ±5, going from 13 to 16 to 18 plays one tone if enabled.
+Click the tray icon to reopen settings. Right-click it to quit.
 
-Settings save automatically. Controls > Profiles can export an INI.
-The tray icon brings chat back, opens settings and lets you quit.
-About checks GitHub on request. Quit before replacing the EXE.
-To revoke access, disconnect and check twitch.tv/settings/connections.
+UPDATES
+
+Quit 0.4.1 from the tray and open the new EXE yourself. From 0.5.1,
+use About > Updates > Check for updates, then Download and start.
+Keep the previous copy as a fallback. Update your shortcuts.
+A valid Twitch link and saved settings carry over on this PC under
+the same Windows account. Link again for changed permissions or
+expired or revoked access. To revoke, visit Twitch Connections.
+https://www.twitch.tv/settings/connections
+
 
 DEUTSCH
 
-1. Prüfe Quelle und SHA-256 der unsignierten EXE. Fragt Windows nach
-   .NET, installiere die .NET Desktop Runtime 10.0.x für Windows x64.
+1. Lade ReplyHUD-0.5.1.exe und SHA256SUMS.txt von
+   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.1
+   Die EXE ist unsigniert. Prüfe Quelle und SHA-256. Bei Zweifeln
+   lass die Datei geschlossen. Fragt Windows nach .NET, installiere
+   die .NET 10 Desktop Runtime für Windows x64 und starte die EXE erneut.
    https://dotnet.microsoft.com/de-de/download/dotnet/10.0
 
-2. Wähle im Spiel randloses Vollbild oder Fenstermodus. Im exklusiven
-   Vollbild wird das Overlay nicht unterstützt. Ping und Vorlesen
-   funktionieren weiter. Wähle unten links Deutsch. Teste die Demo mit
-   „Overlay anzeigen“, „Positionieren“ und „Fertig“.
+2. Öffne Schnellantwort > Üben und klicke auf Testfeld öffnen.
+   Mit Tab wählst du eine Beispielnachricht. Tippe deine Antwort.
+   Enter bestätigt lokal, Esc bricht ab. Ein Konto brauchst du
+   zum Üben nicht. Klicke vor dem echten Einsatz auf Übung beenden.
 
-3. Pausiere Stream und Aufnahme. Wähle „Konto verbinden“ und „Nur lesen“
-   oder zum Antworten „Lesen und schreiben“. Starte die Verbindung.
-   Gib deinen eigenen Code auf https://www.twitch.tv/activate ein.
-   Prüfe App, Konto und Rechte. Gib den Code niemandem weiter.
+3. Lege unter Schnellantwort > Kürzel deine Tasten fest. Anfangs
+   ist alles unbelegt. Unter Eingabefeld stellst du die Größe ein.
+   Klicke in die Vorschau, um das Feld neben dem Chat zu platzieren.
+   Gehe zu Overlay > Größe und Position und dann zu Overlay anzeigen.
+   Wähle im Spiel Fenster oder randloses Vollbild. Im exklusiven
+   Vollbild bleibt nur der Ton.
+   Manche Spiele pausieren, solange das Eingabefeld offen ist.
 
-4. Lege unter „Steuerung > Schnellantwort“ ein freies Kürzel fest.
-   Strg + F6 ist ein Vorschlag. Alle Tasten sind anfangs frei.
-   Öffne das Feld bei sichtbarem Overlay. Tab wechselt das Antwortziel.
-   Enter sendet öffentlich, im Shared Chat auch an beteiligte Kanäle.
-   Esc verwirft den Text. ReplyHUD versucht sofort, den Fokus ans Spiel
-   zurückzugeben. Windows oder das Spiel können das verhindern.
+4. Stoppe Stream und Aufnahme. Wähle beim Verbinden deines Kontos
+   Lesen und schreiben für öffentliche Antworten oder Nur lesen.
+   Klicke auf Mit Twitch verbinden. Gib deinen eigenen Code auf
+   https://www.twitch.tv/activate ein. Prüfe ReplyHUD und Konto.
+   Halte den Code geheim. Im Shared Chat können alle Kanäle mitlesen.
 
-5. Wähle unter „Steuerung > Diktat“ ein Mikrofon und die lokale
-   Windows-Spracherkennung. Drücke im leeren Feld dreimal R oder
-   klicke aufs Mikrofon. Sprich kurz, prüfe den Text und sende mit Enter.
+5. Blende den Chat ein und drücke dein Kürzel. Enter sendet und
+   fordert den Fokus fürs Spiel zurück. Esc bricht ab. Für das
+   experimentelle Diktat teste das Mikrofon in Windows und wähle
+   Gerät und Sprache. Tippe im leeren Feld dreimal R, klicke aufs
+   Mikrofon oder lege ein eigenes Kürzel fest. Tippen ist zuverlässiger.
+   Prüfe den erkannten Text vor dem Senden mit Enter.
 
-Teste vor dem Stream deine OBS-Szene samt Entwurf, Browser, Mikrofon
-und Desktop-Ton. Der Aufnahmeschutz ist anfangs aktiv. Eine
-Bildschirmaufnahme kann trotzdem den ganzen Desktop erfassen.
-Die Spielaufnahme zeigt meist nur das Spiel.
+VOR DEM STREAM
 
-„Audio > Chat“ regelt Ping und Stimme getrennt. „Audio > Zuschauer“
-zeigt bei ±5 auch den Anstieg von 13 über 15 auf 18 als +5 an.
-Die Zahl wird etwa alle 30 Sekunden abgefragt. Beide Töne sind optional.
+Unter Einstellungen > Profile speicherst du einmalig, aktivierst
+automatisches Speichern oder exportierst pro Spiel eine INI.
+Erst deine Auswahl legt die Einstellungsdatei an. Die Twitch-Anmeldung
+wird für dein Windows-Konto separat verschlüsselt gespeichert.
+Mach in OBS eine Testaufnahme. Bei der Bildschirmaufnahme können
+Desktop, Browser und Dateiauswahl zu sehen sein. Der Aufnahmeschutz
+ist bei jedem Start aktiv. „Aufnahme erlauben“ gilt bis zum Beenden.
+Prüfe auch Desktop-Ton und Mikrofon.
 
-Änderungen werden automatisch gespeichert. „Steuerung > Profile“ sichert
-eine INI-Datei. Über das Symbol neben der Uhr holst du das Overlay zurück
-oder beendest die App. Unter „Über“ kannst du nach Updates suchen.
-Beende ReplyHUD vor dem Austausch der EXE. Trenne zum Widerruf das Konto
-und prüfe https://www.twitch.tv/settings/connections.
+Audio > Chat trennt Ping und Stimme. Unter Zuschauer siehst du jede
+Änderung als Effekt. Nur für Töne gilt die Schwelle. Bei ±5 hörst du
+auf dem Weg von 13 über 16 auf 18 einen Ton, wenn er eingeschaltet ist.
+Das Symbol neben der Uhr öffnet die Einstellungen. Rechtsklick zum Beenden.
 
-Freeware, including monetized streams. Use at your own risk.
-Auch für monetarisierte Streams kostenlos. Nutzung auf eigene Gefahr.
-No resale or redistribution. See About > License.
-https://github.com/MarcelFrank/ReplyHUD/releases
+UPDATES
+
+Beende 0.4.1 über das Symbol neben der Uhr und starte die neue EXE
+selbst. Ab 0.5.1 wählst du Über > Updates > Nach Updates suchen und
+danach Laden und starten. Die alte Datei bleibt als Reserve. Passe
+deine Verknüpfungen an. Eine gültige Twitch-Freigabe und gespeicherte
+Einstellungen bleiben im selben Windows-Konto auf diesem PC erhalten.
+Bei geänderten Rechten, Ablauf oder Widerruf verbindest du Twitch neu.
+Widerrufen kannst du den Zugriff unter
+https://www.twitch.tv/settings/connections
