@@ -1,11 +1,12 @@
-ReplyHUD | In-Game Chat Overlay | 0.5.1
+ReplyHUD | In-Game Chat Overlay | 0.5.2
 Twitch chat, viewer count and quick replies on Windows x64
 English / Deutsch
 
 ENGLISH
 
-1. Download ReplyHUD-0.5.1.exe and SHA256SUMS.txt from
-   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.1
+1. Download ReplyHUD-0.5.2.exe and SHA256SUMS.txt from
+   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.2
+   ReplyHUD is portable. Save the EXE in a writable folder and run it.
    The EXE is unsigned. Check the source and SHA-256. If unsure,
    leave the file closed. If Windows asks for .NET, install
    .NET 10 Desktop Runtime for Windows x64 and start the EXE again.
@@ -18,7 +19,7 @@ ENGLISH
 3. In Quick reply > Shortcuts choose your own keys. All start
    unassigned. Under Reply box, set the size and click the preview
    to choose a position. It shows where the box fits beside chat.
-   Use Overlay > Size and position to place chat, then Show overlay.
+   Use Chat overlay > Size and position to place chat, then Show overlay.
    Use windowed or borderless fullscreen in the game. Exclusive
    fullscreen supports audio only. Some games pause while typing.
 
@@ -28,8 +29,10 @@ ENGLISH
    https://www.twitch.tv/activate and verify ReplyHUD and the account.
    Never share the code. Live replies can reach all Shared Chat channels.
 
-5. Show chat and press your shortcut. Enter sends and requests focus
-   back for the game. Esc cancels. For experimental dictation, test
+5. Use your shortcut and check the heading. "Local test" stays local.
+   "Public chat" posts to your channel even when you are not streaming.
+   Enter sends and requests focus for the game. Esc cancels.
+   Experimental dictation can miss even short phrases. Test
    the mic in Windows, choose input and language, then tap R three
    times in an empty box, use the mic icon or assign a separate key.
    Typing is more reliable. Correct the draft before pressing Enter.
@@ -37,7 +40,9 @@ ENGLISH
 BEFORE YOU STREAM
 
 Use Settings > Profiles to save once, turn on automatic saving or
-export an INI per game. Settings are saved only after you choose.
+export an INI per game. Your first save creates the file
+%LOCALAPPDATA%\ReplyHUD\settings.json. Older INIs still work.
+Export again if you want to include new settings.
 The Twitch session is encrypted separately for this Windows account.
 Check OBS with a local test recording. Display Capture can include the
 desktop, browser and file picker. Check sound and mic even with the
@@ -45,15 +50,20 @@ overlay hidden. Protection is on at every launch, but it cannot cover
 all capture methods. Allow capture applies only until you quit.
 
 Audio > Chat controls pings and speech separately. Under Viewers,
-visual effects can show each change. Only sounds use the threshold.
+set the refresh to 10 (default), 15, 30 or 60 seconds. Twitch may
+report changes late. Only sounds use the threshold.
 At ±5, going from 13 to 16 to 18 plays one tone if enabled.
 Click the tray icon to reopen settings. Right-click it to quit.
 
 UPDATES
 
-Quit 0.4.1 from the tray and open the new EXE yourself. From 0.5.1,
+Switching by hand? Right-click the tray icon by the clock and
+choose Quit. The X only hides settings. Start the new EXE or
+choose Try again. If you have 0.5.1 or later, you can instead
 use About > Updates > Check for updates, then Download and start.
-Keep the previous copy as a fallback. Update your shortcuts.
+The old EXE stays in place. Update your shortcuts. Version 0.5.2
+renames the InGameChatOverlay folder if ReplyHUD does not exist.
+Earlier versions still look in the old folder.
 A valid Twitch link and saved settings carry over on this PC under
 the same Windows account. Link again for changed permissions or
 expired or revoked access. To revoke, visit Twitch Connections.
@@ -62,8 +72,10 @@ https://www.twitch.tv/settings/connections
 
 DEUTSCH
 
-1. Lade ReplyHUD-0.5.1.exe und SHA256SUMS.txt von
-   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.1
+1. Lade ReplyHUD-0.5.2.exe und SHA256SUMS.txt von
+   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.2
+   ReplyHUD ist portabel. Speichere die EXE in einem Ordner mit
+   Schreibzugriff und starte sie direkt, ohne Installation.
    Die EXE ist unsigniert. Prüfe Quelle und SHA-256. Bei Zweifeln
    lass die Datei geschlossen. Fragt Windows nach .NET, installiere
    die .NET 10 Desktop Runtime für Windows x64 und starte die EXE erneut.
@@ -77,7 +89,7 @@ DEUTSCH
 3. Lege unter Schnellantwort > Kürzel deine Tasten fest. Anfangs
    ist alles unbelegt. Unter Eingabefeld stellst du die Größe ein.
    Klicke in die Vorschau, um das Feld neben dem Chat zu platzieren.
-   Gehe zu Overlay > Größe und Position und dann zu Overlay anzeigen.
+   Gehe zu Chat-Overlay > Größe und Position und dann zu Overlay anzeigen.
    Wähle im Spiel Fenster oder randloses Vollbild. Im exklusiven
    Vollbild bleibt nur der Ton.
    Manche Spiele pausieren, solange das Eingabefeld offen ist.
@@ -88,9 +100,11 @@ DEUTSCH
    https://www.twitch.tv/activate ein. Prüfe ReplyHUD und Konto.
    Halte den Code geheim. Im Shared Chat können alle Kanäle mitlesen.
 
-5. Blende den Chat ein und drücke dein Kürzel. Enter sendet und
-   fordert den Fokus fürs Spiel zurück. Esc bricht ab. Für das
-   experimentelle Diktat teste das Mikrofon in Windows und wähle
+5. Drücke dein Kürzel und prüfe die Überschrift. „Lokaler Test“
+   bleibt auf dem PC. Im Feld „Öffentlicher Chat“ postet Enter auch
+   ohne Livestream im Kanal und fordert den Fokus fürs Spiel zurück.
+   Esc bricht ab. Beim experimentellen Diktat versteht Windows oft
+   kurze Sätze falsch. Teste das Mikrofon in Windows und wähle
    Gerät und Sprache. Tippe im leeren Feld dreimal R, klicke aufs
    Mikrofon oder lege ein eigenes Kürzel fest. Tippen ist zuverlässiger.
    Prüfe den erkannten Text vor dem Senden mit Enter.
@@ -99,24 +113,31 @@ VOR DEM STREAM
 
 Unter Einstellungen > Profile speicherst du einmalig, aktivierst
 automatisches Speichern oder exportierst pro Spiel eine INI.
-Erst deine Auswahl legt die Einstellungsdatei an. Die Twitch-Anmeldung
-wird für dein Windows-Konto separat verschlüsselt gespeichert.
+Beim ersten Speichern entsteht die Datei
+%LOCALAPPDATA%\ReplyHUD\settings.json. Alte INIs funktionieren weiter.
+Exportiere sie erneut, wenn du neue Optionen übernehmen möchtest.
+Die Twitch-Anmeldung wird für dein Windows-Konto separat verschlüsselt.
 Mach in OBS eine Testaufnahme. Bei der Bildschirmaufnahme können
 Desktop, Browser und Dateiauswahl zu sehen sein. Der Aufnahmeschutz
 ist bei jedem Start aktiv. „Aufnahme erlauben“ gilt bis zum Beenden.
 Prüfe auch Desktop-Ton und Mikrofon.
 
-Audio > Chat trennt Ping und Stimme. Unter Zuschauer siehst du jede
-Änderung als Effekt. Nur für Töne gilt die Schwelle. Bei ±5 hörst du
+Audio > Chat trennt Ping und Stimme. Unter Zuschauer wählst du
+10 (Standard), 15, 30 oder 60 Sekunden für die Abfrage. Twitch kann
+Änderungen später melden. Die Schwelle gilt für Töne. Bei ±5 hörst du
 auf dem Weg von 13 über 16 auf 18 einen Ton, wenn er eingeschaltet ist.
 Das Symbol neben der Uhr öffnet die Einstellungen. Rechtsklick zum Beenden.
 
 UPDATES
 
-Beende 0.4.1 über das Symbol neben der Uhr und starte die neue EXE
-selbst. Ab 0.5.1 wählst du Über > Updates > Nach Updates suchen und
-danach Laden und starten. Die alte Datei bleibt als Reserve. Passe
-deine Verknüpfungen an. Eine gültige Twitch-Freigabe und gespeicherte
+Manuell wechseln? Klicke mit rechts auf das Symbol neben der Uhr
+und wähle Beenden. Das × blendet nur die Einstellungen aus.
+Starte die neue EXE oder wähle Erneut versuchen. Ab 0.5.1 geht es
+auch über Über > Updates > Nach Updates suchen > Laden und starten.
+Die alte Datei bleibt erhalten. Passe deine Verknüpfungen an.
+0.5.2 benennt den Ordner InGameChatOverlay in ReplyHUD um, wenn das
+Ziel noch nicht existiert. Ältere EXEs nutzen weiter den alten Pfad.
+Eine gültige Twitch-Freigabe und gespeicherte
 Einstellungen bleiben im selben Windows-Konto auf diesem PC erhalten.
 Bei geänderten Rechten, Ablauf oder Widerruf verbindest du Twitch neu.
 Widerrufen kannst du den Zugriff unter

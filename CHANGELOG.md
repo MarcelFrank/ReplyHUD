@@ -2,6 +2,16 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.5.2
+
+**[Version 0.5.2 for Windows x64](https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.2)** · On 0.5.1, choose **About → Updates → Check for updates**, then **Download and start**.
+
+- **See where Enter goes.** The reply box labels a local test and a public channel differently. In public chat, Enter posts even if your stream is offline. The practice box and test messages stay local. The experimental dictation page explains why typing is safer for complete sentences.
+- **Set the viewer refresh interval.** [Audio → Viewers](docs/Viewers.png) offers 10, 15, 30 and 60 seconds. The default is 10. Changing it keeps chat connected. Twitch can report delayed counts or ask the app to wait longer.
+- **Find your setup faster.** [Chat overlay](docs/Overlay.png) opens first, with Quick reply directly below it. A separate save button opens Settings → Profiles. Older INI files still load. Export again to keep the new interval in a profile.
+- **Upgrade without guessing which version opened.** A second copy of this version brings up settings. If a different version is running, the startup notice explains how to quit from the Windows tray and retry. The × only hides settings.
+- **Portable EXE, new folder name.** The app uses `%LOCALAPPDATA%\ReplyHUD`. It renames the previous `InGameChatOverlay` profile if the new folder is absent. Existing folders are never merged. Earlier builds still look in the old location and may need a new sign-in.
+
 ## 0.5.1
 
 **[Version 0.5.1 for Windows x64](https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.1)** · Upgrading from 0.4.1? Quit ReplyHUD from the tray and start 0.5.1 directly. It includes all the changes below.
