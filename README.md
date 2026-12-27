@@ -1,18 +1,20 @@
 # ReplyHUD · In-Game Chat Overlay
 
-Read **Twitch chat**, see the **viewer count** and reply while you play on one monitor. Press your shortcut, type and hit **Enter**. ReplyHUD sends the message and immediately asks Windows to return focus to your game.
+Read **Twitch chat**, see the **viewer count** and reply while you play on one monitor. Press your shortcut, type and hit **Enter**. ReplyHUD asks Windows to return focus to your game before it sends the message to Twitch.
 
 ## Download
 
-[![Download ReplyHUD for Windows x64](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.2/ReplyHUD-0.5.2.exe)
+[![Download ReplyHUD for Windows x64](docs/Download.svg)](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.3/ReplyHUD-0.5.3.exe)
 
-**[Download ReplyHUD-0.5.2.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.2/ReplyHUD-0.5.2.exe)** · Windows x64 · 3.54 MB · Portable · Free, including monetized streams
+**[Download ReplyHUD-0.5.3.exe](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.3/ReplyHUD-0.5.3.exe)** · Windows x64 · 3.55 MB · Portable · Free, including monetized streams
 
-[Deutsch](docs/Deutsch.md) · [SHA-256](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.2/SHA256SUMS.txt) · [What’s new](CHANGELOG.md) · [All releases](https://github.com/MarcelFrank/ReplyHUD/releases) · [Privacy](SECURITY.md)
+[Deutsch](docs/Deutsch.md) · [SHA-256](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.3/SHA256SUMS.txt) · [What’s new](CHANGELOG.md) · [All releases](https://github.com/MarcelFrank/ReplyHUD/releases) · [Privacy](SECURITY.md)
 
 Save the EXE in a writable folder and open it. **No installer.** If Windows asks for .NET, install Microsoft’s **[.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)** and reopen the EXE. This build is unsigned. If SmartScreen warns you, [check the download](#check-the-download) and keep Windows protection enabled.
 
 ![ReplyHUD showing Twitch chat, emotes and the viewer count over a game scene](docs/Overlay.png)
+
+**New in 0.5.3** · Chat reuses lines already on screen. Viewer checks respect Twitch’s retry times, and unmuting no longer triggers a sound for earlier changes. [See all fixes](CHANGELOG.md#053)
 
 ## Your first reply
 
@@ -62,19 +64,21 @@ Click the save status at the top or open [Settings → Profiles](docs/Profiles.p
 
 ## Updates
 
-From 0.5.1, open **About → Updates → Check for updates**. A separate click on **Download and start** verifies the file against GitHub’s size and SHA-256, asks Windows to check it and starts the new EXE in the same folder. The previous file stays in place. Update any desktop shortcuts.
+**Coming from 0.5.2?** Your INI profiles still work. You can keep your settings and a valid Twitch connection on the same Windows account.
+
+On 0.5.1 or later, open **About → Updates → Check for updates**. A separate click on **Download and start** verifies the file against GitHub’s size and SHA-256, asks Windows to check it and starts the new EXE in the same folder. The previous file stays in place. Update any desktop shortcuts.
 
 ![About and Updates with the current version and the manual check button](docs/Updates.png)
 
 **Updating by hand or using 0.4.1?** Right-click ReplyHUD next to the Windows clock and choose **Quit**. The × only hides settings. Start the new EXE, or click **Try again** if it is waiting.
 
-Version 0.5.2 renames the old `InGameChatOverlay` data folder to `ReplyHUD` if the new folder does not exist. Saved settings and a valid Twitch link normally carry over under the same Windows account. Existing folders are never merged. Older builds still use the old location and may need a fresh sign-in. [Local data and updates](SECURITY.md#local-data)
+Since 0.5.2, ReplyHUD renames the old `InGameChatOverlay` data folder to `ReplyHUD` if the new folder does not exist. Existing folders are never merged. Versions through 0.5.1 use the old location and may need a fresh sign-in. [Local data and updates](SECURITY.md#local-data)
 
 ## Check the download
 
-Run `Get-FileHash .\ReplyHUD-0.5.2.exe -Algorithm SHA256` in PowerShell in your download folder. Compare all 64 characters with [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.2/SHA256SUMS.txt). A match checks file integrity. It cannot establish the publisher’s identity. If unsure, leave the file closed. To check for .NET, run `dotnet --list-runtimes` and look for `Microsoft.WindowsDesktop.App 10.0.` followed by a patch number in the x64 installation.
+Run `Get-FileHash .\ReplyHUD-0.5.3.exe -Algorithm SHA256` in PowerShell in your download folder. Compare all 64 characters with [SHA256SUMS.txt](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.3/SHA256SUMS.txt). A match checks file integrity. It cannot establish the publisher’s identity. If unsure, leave the file closed. To check for .NET, run `dotnet --list-runtimes` and look for `Microsoft.WindowsDesktop.App 10.0.` followed by a patch number in the x64 installation.
 
-**[Download ReplyHUD 0.5.2 for Windows x64](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.2/ReplyHUD-0.5.2.exe)** · [Quick guide](docs/Quickstart.txt) · [Freeware license](LICENSE)
+**[Download ReplyHUD 0.5.3 for Windows x64](https://github.com/MarcelFrank/ReplyHUD/releases/download/v0.5.3/ReplyHUD-0.5.3.exe)** · [Quick guide](docs/Quickstart.txt) · [Freeware license](LICENSE)
 
 Free for personal and monetized streams. Please share the official link. No resale, redistribution or re-upload. Use at your own risk. GitHub’s source archives contain the public guides and artwork. The app source is private.
 

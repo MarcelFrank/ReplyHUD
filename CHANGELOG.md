@@ -2,6 +2,16 @@
 
 The [Releases page](https://github.com/MarcelFrank/ReplyHUD/releases) lists public Windows downloads. Earlier development versions are included here for context.
 
+## 0.5.3
+
+**[Version 0.5.3 for Windows x64](https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.3)** · On 0.5.1 or 0.5.2, open **About → Updates → Check for updates**, then choose **Download and start**. Your saved settings, profiles and a valid Twitch sign-in carry over on the same Windows account.
+
+- **Less work while you play.** ReplyHUD reuses chat lines that are still on screen. When both chat and its preview are hidden, it stops requesting new emotes. Once every window is hidden and the last timed message has expired, local window checks pause. Chat and viewer updates stay connected.
+- **More reliable viewer checks.** Changing the interval or renewing your sign-in respects any wait Twitch has requested. A slow response finishes before the next check starts. The default is still 10 seconds.
+- **No delayed viewer sounds.** Changes measured while you are muted, dictating or using zero viewer volume no longer count toward the next sound. Visual changes still work independently.
+- **Safer reconnects and replies.** A revoked permission takes priority during a server switch. If Twitch limits how quickly you can post and supplies a wait time, pressing Enter again during that wait sends no new request. ReplyHUD never queues a blocked reply for later.
+- **Cleaner update cancellation.** Cancel before the new EXE moves into place and ReplyHUD discards the temporary download. Your previous EXE stays available.
+
 ## 0.5.2
 
 **[Version 0.5.2 for Windows x64](https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.2)** · On 0.5.1, choose **About → Updates → Check for updates**, then **Download and start**.

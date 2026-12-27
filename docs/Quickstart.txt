@@ -1,11 +1,11 @@
-ReplyHUD | In-Game Chat Overlay | 0.5.2
+ReplyHUD | In-Game Chat Overlay | 0.5.3
 Twitch chat, viewer count and quick replies on Windows x64
 English / Deutsch
 
 ENGLISH
 
-1. Download ReplyHUD-0.5.2.exe and SHA256SUMS.txt from
-   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.2
+1. Download ReplyHUD-0.5.3.exe and SHA256SUMS.txt from
+   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.3
    ReplyHUD is portable. Save the EXE in a writable folder and run it.
    The EXE is unsigned. Check the source and SHA-256. If unsure,
    leave the file closed. If Windows asks for .NET, install
@@ -61,9 +61,9 @@ Switching by hand? Right-click the tray icon by the clock and
 choose Quit. The X only hides settings. Start the new EXE or
 choose Try again. If you have 0.5.1 or later, you can instead
 use About > Updates > Check for updates, then Download and start.
-The old EXE stays in place. Update your shortcuts. Version 0.5.2
-renames the InGameChatOverlay folder if ReplyHUD does not exist.
-Earlier versions still look in the old folder.
+The old EXE stays in place. Update your shortcuts. INI profiles from
+0.5.2 still work. Since 0.5.2, ReplyHUD renames the InGameChatOverlay
+folder if the new folder is missing. Older builds use the old path.
 A valid Twitch link and saved settings carry over on this PC under
 the same Windows account. Link again for changed permissions or
 expired or revoked access. To revoke, visit Twitch Connections.
@@ -72,8 +72,8 @@ https://www.twitch.tv/settings/connections
 
 DEUTSCH
 
-1. Lade ReplyHUD-0.5.2.exe und SHA256SUMS.txt von
-   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.2
+1. Lade ReplyHUD-0.5.3.exe und SHA256SUMS.txt von
+   https://github.com/MarcelFrank/ReplyHUD/releases/tag/v0.5.3
    ReplyHUD ist portabel. Speichere die EXE in einem Ordner mit
    Schreibzugriff und starte sie direkt, ohne Installation.
    Die EXE ist unsigniert. Prüfe Quelle und SHA-256. Bei Zweifeln
@@ -135,10 +135,10 @@ und wähle Beenden. Das × blendet nur die Einstellungen aus.
 Starte die neue EXE oder wähle Erneut versuchen. Ab 0.5.1 geht es
 auch über Über > Updates > Nach Updates suchen > Laden und starten.
 Die alte Datei bleibt erhalten. Passe deine Verknüpfungen an.
-0.5.2 benennt den Ordner InGameChatOverlay in ReplyHUD um, wenn das
-Ziel noch nicht existiert. Ältere EXEs nutzen weiter den alten Pfad.
-Eine gültige Twitch-Freigabe und gespeicherte
-Einstellungen bleiben im selben Windows-Konto auf diesem PC erhalten.
+INI-Profile aus 0.5.2 funktionieren weiter. Seit 0.5.2 benennt die App
+InGameChatOverlay in ReplyHUD um, wenn das Ziel noch nicht existiert.
+Ältere EXEs nutzen weiter den alten Pfad. Eine gültige Twitch-Freigabe
+und gespeicherte Einstellungen bleiben im selben Windows-Konto erhalten.
 Bei geänderten Rechten, Ablauf oder Widerruf verbindest du Twitch neu.
 Widerrufen kannst du den Zugriff unter
 https://www.twitch.tv/settings/connections
